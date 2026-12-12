@@ -42,7 +42,9 @@ Do not publish credentials, personal information, private incident evidence, or 
 
 ## Automation rule
 
-Automation may draft, classify, and compare reports. It must not bypass the source, corroboration, privacy, or high-impact review gates. Auto-publishing remains disabled until these controls are implemented and tested.
+The scheduled collector may automatically add source-linked records to the **technical advisory feed** after the configured validation checks pass. This is not automatic editorial reporting: it must not create standalone articles, infer Canadian impact, or describe a global catalogue entry as a Canadian incident.
+
+Standalone editorial articles remain subject to human review of the source material, Canadian relevance, evidence, wording, privacy, and defensive recommendations. Automation may assist with drafting, classification, and comparisons, but must not bypass those review gates.
 
 ## Source licensing and attribution
 
