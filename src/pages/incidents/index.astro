@@ -1,11 +1,18 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import incidents from "../../../data/incidents.json";
+
+const records = [...incidents].sort((a, b) =>
+  String(b.first_seen_at ?? "").localeCompare(String(a.first_seen_at ?? ""))
+);
+const dateLabel = (value) => value
+  ? new Date(value).toLocaleDateString("en-CA", { timeZone: "UTC", dateStyle: "medium" })
+  : "Date not supplied";
 ---
 <BaseLayout title="Incident tracker | Canadian Cyber Watch">
   <p class="eyebrow">Incident tracker</p>
   <h1>Canadian incident register</h1>
-  <p class="lede">A record of material incidents and service disruptions. Records distinguish confirmed events from reports awaiting corroboration.</p>
+  <p class="lede">A source-linked record of material cyber incidents, data breaches and cyber-related service interruptions in Canada. A precautionary outage is not automatically a confirmed data breach; each entry identifies what the sources establish and what remains unknown.</p>
 
   <div class="filter-bar">
     <input id="incident-search" type="search" placeholder="Search organization, title, or details" aria-label="Search incidents" />
@@ -21,15 +28,20 @@ import incidents from "../../../data/incidents.json";
       <option value="unverified">Unverified</option>
     </select>
   </div>
-  <p class="meta" id="incident-count">{incidents.length} incident record(s)</p>
+  <p class="meta" id="incident-count">{records.length} incident record(s)</p>
 
-  {incidents.length === 0 ? <section class="panel"><span class="pill">No records yet</span><h2>Register is ready for verified records</h2><p class="muted">No incidents have been added to the public register. Empty results are intentional until there are appropriately sourced records.</p></section> : <div id="incident-list" class="report-grid">
-    {incidents.map((incident) => <article class="panel report-card incident-card" data-search={`${incident.title} ${incident.organization} ${incident.summary}`.toLowerCase()} data-province={incident.province} data-status={incident.confirmation_status}>
-      <span class="pill">{incident.confirmation_status.replaceAll("-", " ")}</span>
+  {records.length === 0 ? <section class="panel"><span class="pill">No records yet</span><h2>Register is ready for verified records</h2><p class="muted">No incidents have been added to the public register. Entries are added only when there is sufficient source material to describe the event responsibly.</p></section> : <div id="incident-list" class="report-grid">
+    {records.map((incident) => <article class="panel report-card incident-card" data-search={`${incident.title} ${incident.organization} ${incident.category} ${incident.summary} ${incident.sources.map((source) => source.title).join(" ")}`.toLowerCase()} data-province={incident.province} data-status={incident.confirmation_status}>
+      <div class="incident-labels">
+        <span class="pill">{incident.category.replaceAll("-", " ")}</span>
+        <span class="pill">{incident.confirmation_status.replaceAll("-", " ")}</span>
+      </div>
       <h2>{incident.title}</h2>
       <p>{incident.summary}</p>
-      <p class="meta">{incident.province} · {incident.organization} · Updated {incident.updated_at}</p>
-      <p class="meta"><a href={incident.sources[0].url} target="_blank" rel="noopener noreferrer">View source ↗</a></p>
+      <p class="meta">{incident.province} · {incident.organization} · First reported {dateLabel(incident.first_seen_at)} · Updated {dateLabel(incident.updated_at)}</p>
+      <ul class="incident-sources">
+        {incident.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a></li>)}
+      </ul>
     </article>)}
   </div>}
 
@@ -57,4 +69,11 @@ import incidents from "../../../data/incidents.json";
     province?.addEventListener("change", applyFilters);
     status?.addEventListener("change", applyFilters);
   </script>
+
+<style>
+  .incident-labels { display:flex; flex-wrap:wrap; gap:7px; }
+  .incident-sources { margin:14px 0 0; padding-left:18px; font-size:12px; line-height:1.55; }
+  .incident-sources li + li { margin-top:5px; }
+  .incident-sources a { color:#087f91; text-decoration:underline; text-underline-offset:2px; }
+</style>
 </BaseLayout>
