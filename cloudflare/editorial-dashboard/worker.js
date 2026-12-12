@@ -67,9 +67,9 @@ function decodeContent(s){return new TextDecoder().decode(Uint8Array.from(atob(s
 function encodeContent(s){const bytes=new TextEncoder().encode(s);let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ let email;try{email=await identity(request,env)}catch(e){return json({error:"Authentication required or not authorized."},401)}
  if(request.method==="GET"&&url.pathname==="/")return new Response(HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow","content-security-policy":"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'","x-content-type-options":"nosniff","referrer-policy":"no-referrer"}});
  if(!url.pathname.startsWith("/api/"))return new Response("Not found",{status:404});
- let email;try{email=await identity(request,env)}catch(e){return json({error:"Authentication required or not authorized."},401)}
  if(request.method==="GET"&&url.pathname==="/api/candidates"){
   try{const file=await gh("/repos/"+REPO+"/contents/"+FILE,env);const candidates=JSON.parse(decodeContent(file.content));return json({email,candidates})}catch(e){return json({error:e.message},502)}
  }
