@@ -11,7 +11,7 @@ const sorted = [...records].sort((a,b) => String(b.incident_date).localeCompare(
   <section class="privacy-note panel"><strong>Why this register is separate</strong><p class="muted">A privacy breach can result from human error or improper handling without any cyber intrusion. Keeping these records separate prevents accidental disclosures from being counted as cyberattacks.</p></section>
   <div class="summary-grid" aria-label="Register summary">
     <div class="panel"><span class="stat-label">Records</span><strong class="stat-value">{sorted.length}</strong></div>
-    <div class="panel"><span class="stat-label">Confirmed disclosures</span><strong class="stat-value>{sorted.filter((r) => r.confirmation_status === "confirmed").length}</strong></div>
+    <div class="panel"><span class="stat-label">Confirmed disclosures</span><strong class="stat-value">{sorted.filter((r) => r.confirmation_status === "confirmed").length}</strong></div>
     <div class="panel"><span class="stat-label">Cyberattacks implied</span><strong class="stat-value">0</strong></div>
   </div>
   <div class="filter-bar">
