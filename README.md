@@ -4,18 +4,24 @@ Independent coverage of Canadian cybersecurity incidents, vulnerabilities, and d
 
 ## Project status
 
-This repository contains the publication platform and automation scaffolding. Automated collection and publishing are not active until source configuration, provider credentials, and editorial validation are reviewed.
+The public Astro site and GitHub Pages deployment are active. A scheduled GitHub Actions collector imports source-linked notices from the Canadian Centre for Cyber Security and CISA's Known Exploited Vulnerabilities catalogue into the technical advisory feed. The collector does not create standalone news articles or infer that a global vulnerability is a Canadian incident.
+
+Editorial articles are written and reviewed separately. The incident register is maintained independently and should contain only appropriately sourced records.
 
 ## Editorial principles
 
+- Maintain two distinct streams: original editorial reporting and the source-linked technical advisory feed.
+- Publish standalone articles only when a development is material and the article adds meaningful Canadian context, impact analysis, or an explanation of a response.
+- Keep routine vulnerability notices in the advisory feed; link to them from articles when relevant rather than duplicating the notices.
 - Publish only new information or material changes; avoid repeating unchanged incidents.
 - Prefer primary sources and distinguish official confirmation from media reporting and unverified claims.
 - Pair plain-language impact summaries with technical context.
 - Record publication and update timestamps, source links, confirmation status, and correction history.
+- Treat CISA KEV entries as global vulnerability intelligence, not proof of Canadian exploitation or compromise.
 - Withhold high-impact allegations and conflicting claims until adequately corroborated.
 - Never publish secrets, personal data, or unsupported attribution.
 
-## Planned technology
+## Technology
 
 - Astro static site
 - GitHub Pages deployment
