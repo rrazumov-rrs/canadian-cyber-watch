@@ -43,10 +43,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/advisories.json data/seen_source_items.json data/collector_status.json
+          git add data/advisories.json data/seen_source_items.json data/collector_status.json \\
+            data/research_candidates.json data/research_seen_source_items.json data/research_collector_status.json
           if git diff --cached --quiet; then
-            echo "No new advisory records or source-status changes."
+            echo "No new advisory records, research leads, or source-status changes."
           else
-            git commit -m "Update official cybersecurity advisory feed"
+            git commit -m "Update cybersecurity advisories and research leads"
             git push
           fi
