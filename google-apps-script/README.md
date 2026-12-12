@@ -45,8 +45,8 @@ This URL is a public endpoint, not a secret. Save the variable, then run the **B
 ## 5. Test the live form
 
 1. Open the deployed [Contact me page](https://rrazumov-rrs.github.io/canadian-cyber-watch/contact-me/).
-2. Submit a test message using an email address you can access.
-3. Confirm the message appears in the private Google Sheet and the notification email arrives.
+2. Submit a test message using an email address you can access. The response opens in a new browser tab.
+3. Confirm the response page says the message was received, then check the private Google Sheet and notification inbox.
 4. Reply to the notification to respond to the sender; the sender's address is set as Reply-To.
 
 Check **Apps Script → Executions** if a test fails. A successful submission is saved to the sheet even when the email notification fails; the sheet's Delivery status column records the outcome.
