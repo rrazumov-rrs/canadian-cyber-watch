@@ -1,0 +1,21 @@
+name: Source suggestion
+description: Suggest an official source or reliable feed for Canadian cyber monitoring.
+title: "[Source] "
+labels: ["source-review"]
+body:
+  - type: input
+    id: organization
+    attributes:
+      label: Organization or publisher
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Website or feed URL
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why is this source relevant?
