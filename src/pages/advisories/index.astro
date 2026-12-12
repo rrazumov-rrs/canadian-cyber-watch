@@ -10,7 +10,7 @@ const categories = [...new Set(items.map((item) => item.category).filter(Boolean
 const categoryLabel = (value) => ({
   "cyber-centre-alert": "Cyber Centre alerts",
   "known-exploited-vulnerability": "Known Exploited Vulnerabilities (KEV)"
-}[value] ?? value.replaceAll("-", " "));
+}[value] ?? value.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" "));
 const categoryTagClass = (value) => ({
   "cyber-centre-alert": "tag-cyber-centre-alert",
   "known-exploited-vulnerability": "tag-known-exploited-vulnerability"
@@ -21,7 +21,6 @@ const categoryTagClass = (value) => ({
   <h1>Vulnerabilities & advisories</h1>
   <p class="lede">Source-linked vulnerability notices and exploited-vulnerability catalogue updates. Routine notices stay in this technical feed rather than becoming standalone news articles. CISA catalogue entries are global vulnerability intelligence, not evidence of a Canadian incident or exploitation. Each item links to its issuing source; this feed is not a substitute for vendor or government remediation instructions.</p>
   {items.length > 0 && <div class="filter-bar advisory-filters">
-    <label for="advisory-type-filter">Show alerts</label>
     <select id="advisory-type-filter" aria-label="Filter alerts by type">
       <option value="">All alerts ({items.length})</option>
       {categories.map((category) => <option value={category}>{categoryLabel(category)} ({items.filter((item) => item.category === category).length})</option>)}
@@ -75,7 +74,6 @@ const categoryTagClass = (value) => ({
 
   <style>
     .advisory-filters { align-items:center; }
-    .advisory-filters label { font-size:13px; font-weight:700; color:#263a50; }
     .advisory-item[hidden] { display:none; }
   </style>
 </BaseLayout>
