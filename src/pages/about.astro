@@ -92,8 +92,9 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
   .contact-panel label { font-size:13px; font-weight:700; color:var(--text); margin-top:5px; }
   .contact-panel input:not([type="hidden"]), .contact-panel textarea { width:100%; border:1px solid var(--field-border); border-radius:9px; padding:11px 12px; font:inherit; color:var(--text); background:var(--surface); }
   .contact-panel textarea { resize:vertical; min-height:130px; }
-  .contact-panel input:focus, .contact-panel textarea:focus { outline:2px solid #7ccbd5; outline-offset:1px; border-color:#087f91; }
-  .contact-panel button { justify-self:start; margin-top:8px; border:0; border-radius:9px; background:#123149; color:white; padding:12px 18px; font:inherit; font-weight:700; cursor:pointer; }
+  .contact-panel input:focus, .contact-panel textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+  .contact-panel button { justify-self:start; margin-top:8px; border:0; border-radius:9px; background:var(--header); color:white; padding:12px 18px; font:inherit; font-weight:700; cursor:pointer; }
+  .contact-panel button:hover { filter:brightness(1.12); }
   .contact-panel button:disabled { opacity:.45; cursor:not-allowed; }
   .form-note, .privacy-note { color:var(--subtle); font-size:12px; line-height:1.5; }
   .privacy-note { border-top:1px solid var(--border); padding-top:14px; margin-top:16px; }
