@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Collect official Canadian cyber advisories and CISA KEV additions.
+
+This collector publishes source-linked advisory metadata only. It does not
+invent incident reports, infer attribution, or rewrite source claims.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE_FILE = ROOT / "data" / "sources.json"
+ADVISORIES_FILE = ROOT / "data" / "advisories.json"
+SEEN_FILE = ROOT / "data" / "seen_source_items.json"
+STATUS_FILE = ROOT / "data" / "collector_status.json"
+USER_AGENT = "CanadianCyberWatch/0.1 (+https://github.com/rrazumov-rrs/canadian-cyber-watch)"
+MAX_BYTES = 8 * 1024 * 1024
+
+
+class PlainText(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
+
+    def text(self) -> str:
+        return re.sub(r"\\s+", " ", " ".join(self.parts)).strip()
+
+
+def clean_text(value: str | None, limit: int = 600) -> str:
+    if not value:
+        return ""
+    parser = PlainText()
+    parser.feed(html.unescape(value))
+    return parser.text()[:limit]
+
+
+def parse_datetime(value: str | None) -> str | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            parsed = parsedate_to_datetime(value)
+        except (TypeError, ValueError, OverflowError):
+            return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def fetch_bytes(url: str) -> bytes:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/atom+xml, application/rss+xml, application/xml, application/json, */*",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=35) as response:
+        body = response.read(MAX_BYTES + 1)
+    if len(body) > MAX_BYTES:
+        raise ValueError(f"Response exceeds {MAX_BYTES} bytes")
+    return body
+
+
+def local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def child_text(element: ET.Element, wanted: set[str]) -> str | None:
+    for child in list(element):
+        if local_name(child.tag) in wanted:
+            value = "".join(child.itertext()).strip()
+            if value:
+                return value
+    return None
+
+
+def find_link(element: ET.Element) -> str | None:
+    for child in list(element):
+        if local_name(child.tag) == "link":
+            href = child.attrib.get("href")
+            rel = child.attrib.get("rel", "alternate")
+            if href and rel in ("alternate", ""):
+                return href.strip()
+            value = (child.text or "").strip()
+            if value:
+                return value
+    return None
+
+
+def parse_feed(source: dict) -> list[dict]:
+    root = ET.fromstring(fetch_bytes(source["url"]))
+    items: list[dict] = []
+    for element in root.iter():
+        kind = local_name(element.tag)
+        if kind not in {"entry", "item"}:
+            continue
+        title = clean_text(child_text(element, {"title"}) or "", 240)
+        link = find_link(element)
+        if not title or not link:
+            continue
+        external_id = child_text(element, {"id", "guid"}) or link
+        published = (
+            child_text(element, {"published", "updated", "pubdate", "date"})
+            or ""
+        )
+        summary = clean_text(
+            child_text(element, {"summary", "description", "content", "encoded"}) or "",
+            500,
+        )
+        items.append({
+            "external_id": external_id.strip(),
+            "title": title,
+            "url": link,
+            "published_at": parse_datetime(published),
+            "summary": summary,
+            "source_id": source["id"],
+            "source_name": source["name"],
+            "source_url": source["source_page"],
+            "category": "cyber-centre-alert",
+            "confirmation_status": "officially-reported",
+        })
+    return items
+
+
+def parse_kev(source: dict) -> list[dict]:
+    payload = json.loads(fetch_bytes(source["url"]).decode("utf-8"))
+    rows = payload.get("vulnerabilities", [])
+    items: list[dict] = []
+    for row in rows:
+        cve = str(row.get("cveID", "")).strip()
+        if not cve:
+            continue
+        vendor = str(row.get("vendorProject", "")).strip()
+        product = str(row.get("product", "")).strip()
+        name = str(row.get("vulnerabilityName", "")).strip()
+        subject = " — ".join(part for part in (vendor, product) if part)
+        title = f"{cve} added to CISA Known Exploited Vulnerabilities"
+        if subject:
+            title += f" ({subject})"
+        items.append({
+            "external_id": cve,
+            "title": title[:240],
+            "url": source["source_page"],
+            "published_at": parse_datetime(str(row.get("dateAdded", ""))),
+            "summary": clean_text(str(row.get("shortDescription", "")), 500),
+            "source_id": source["id"],
+            "source_name": source["name"],
+            "source_url": source["source_page"],
+            "category": "known-exploited-vulnerability",
+            "confirmation_status": "officially-reported",
+            "identifiers": [cve],
+            "vendor": vendor,
+            "product": product,
+            "vulnerability_name": name,
+            "required_action": clean_text(str(row.get("requiredAction", "")), 500),
+            "due_date": str(row.get("dueDate", "")) or None,
+            "known_ransomware_campaign_use": str(row.get("knownRansomwareCampaignUse", "")) or None,
+        })
+    return items
+
+
+def stable_id(source_id: str, external_id: str) -> str:
+    raw = f"{source_id}:{external_id}".encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()[:24]
+
+
+def read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Invalid JSON in {path.relative_to(ROOT)}: {exc}") from exc
+
+
+def write_json(path: Path, payload) -> None:
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--force", action="store_true", help="Run regardless of Toronto local hour.")
+    parser.add_argument("--timezone", default="America/Toronto")
+    parser.add_argument("--target-hour", type=int, default=8)
+    args = parser.parse_args()
+
+    now = datetime.now(timezone.utc)
+    local_now = now.astimezone(ZoneInfo(args.timezone))
+    if not args.force and local_now.hour != args.target_hour:
+        print(f"Scheduled run skipped: Toronto local time is {local_now:%H:%M}, target hour is {args.target_hour:02d}.")
+        return 0
+
+    config = read_json(SOURCE_FILE, {})
+    previous = read_json(SEEN_FILE, {"items": {}})
+    seen = previous.get("items", {})
+    advisories = read_json(ADVISORIES_FILE, [])
+    existing = {item.get("id"): item for item in advisories if item.get("id")}
+    bootstrap_days = int(config.get("bootstrap_window_days", 21))
+    cutoff = now - timedelta(days=bootstrap_days)
+    new_items: list[dict] = []
+    failures: list[dict] = []
+    successful_sources = 0
+
+    sources = [
+        *((source, parse_feed) for source in config.get("feeds", [])),
+        *((source, parse_kev) for source in config.get("json_catalogs", [])),
+    ]
+
+    for source, parser_fn in sources:
+        try:
+            records = parser_fn(source)
+            successful_sources += 1
+            for record in records:
+                item_id = stable_id(record["source_id"], record["external_id"])
+                if item_id in seen:
+                    continue
+
+                # On first deployment, seed historical records without publishing
+                # the entire back catalogue. Future additions are delta-published.
+                seen[item_id] = now.isoformat().replace("+00:00", "Z")
+                timestamp = record.get("published_at")
+                parsed_timestamp = datetime.fromisoformat(timestamp.replace("Z", "+00:00")) if timestamp else None
+                if parsed_timestamp is not None and parsed_timestamp < cutoff:
+                    continue
+
+                record["id"] = item_id
+                record["first_seen_at"] = now.isoformat().replace("+00:00", "Z")
+                record["published_at"] = timestamp or record["first_seen_at"]
+                record["date_added"] = timestamp[:10] if timestamp else None
+                record["source_type"] = "official"
+                new_items.append(record)
+        except (urllib.error.URLError, TimeoutError, ValueError, ET.ParseError, json.JSONDecodeError, KeyError) as exc:
+            failures.append({"source_id": source.get("id", "unknown"), "error": str(exc)[:300]})
+            print(f"WARNING: {source.get('id', 'source')} failed: {exc}", file=sys.stderr)
+
+    if successful_sources == 0 and sources:
+        raise SystemExit("All configured sources failed; leaving public data unchanged.")
+
+    # Retain a bounded, newest-first public advisory list.
+    for item in new_items:
+        existing[item["id"]] = item
+    maximum = int(config.get("max_advisories", 500))
+    ordered = sorted(
+        existing.values(),
+        key=lambda item: item.get("published_at", ""),
+        reverse=True,
+    )[:maximum]
+
+    write_json(ADVISORIES_FILE, ordered)
+    write_json(SEEN_FILE, {"items": seen})
+    write_json(STATUS_FILE, {
+        "checked_at": now.isoformat().replace("+00:00", "Z"),
+        "timezone": args.timezone,
+        "new_items": len(new_items),
+        "successful_sources": successful_sources,
+        "failed_sources": failures,
+    })
+
+    print(f"Sources checked successfully: {successful_sources}/{len(sources)}")
+    print(f"New advisory records: {len(new_items)}")
+    if failures:
+        print(f"Source failures: {len(failures)} (see data/collector_status.json)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
