@@ -13,15 +13,15 @@ sources:
     url: "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2026/nr-c_261210/"
     sourceType: "official"
   - title: "Office of the Privacy Commissioner of Canada — PowerSchool Letter of Commitment (July 2025)"
-    url: "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2026/nr-c_261210/"
+    url: "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2025/let_powerschool_20250715/"
     sourceType: "official"
 history:
-  - date: 2024-12-01
-    note: "The OPC identifies the PowerSchool cyberattack as having occurred in December 2024. This date is month-level context, not a precise incident date."
-  - date: 2025-01-01
-    note: "PowerSchool reported the breach in January 2025, after which the OPC launched an investigation under PIPEDA."
-  - date: 2025-07-01
-    note: "PowerSchool signed a letter of commitment with the OPC, agreeing to additional measures including stronger monitoring and detection tools."
+  - date: 2024-12-19
+    note: "The OPC letter says the threat actor used compromised support credentials to access PowerSource during the period December 19–28, 2024. The letter also notes an earlier access event in August 2024."
+  - date: 2025-01-27
+    note: "PowerSchool reported the breach to the OPC on this date; the Commissioner subsequently investigated under PIPEDA."
+  - date: 2025-07-15
+    note: "PowerSchool signed the OPC letter of commitment, agreeing to provide evidence of additional safeguards and security assessments."
   - date: 2026-12-10
     note: "The OPC announced that PowerSchool had supplied information confirming it met the letter-of-commitment measures and that the OPC's follow-up was concluded."
   - date: 2026-12-12
