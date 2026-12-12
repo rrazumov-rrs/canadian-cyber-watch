@@ -33,8 +33,8 @@ When source details materially change, the collector refreshes source fields but
 2. Confirm the publication date, affected organization/service, and what the source actually says.
 3. Determine whether there is a material Canadian cyber consequence.
 4. Check for an existing incident or article before creating anything new.
-5. Mark the candidate accepted, rejected, or duplicate, and record a short reason.
-6. For an accepted item, manually create or update the relevant record or article using the editorial policy.
+5. Decide the destination as well as the status: incident register, privacy register, follow-up article, source/reference only, or duplicate. A candidate can be rejected for the incident register but accepted for another editorial destination.
+6. Record a short, evidence-based reason. For accepted items, create or update the relevant register record or article using the editorial policy. Do not count follow-up developments as new incidents.
 7. To record a decision, edit the candidate JSON fields `review_status` and `review_note` and commit the change. The scheduled collector preserves these fields when it refreshes a source item.
 
 Do not copy confidential evidence, credentials, victim personal information, or sensitive investigative details into this queue.
