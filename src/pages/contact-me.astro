@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const contactEmail = (import.meta.env.PUBLIC_CONTACT_EMAIL ?? "").trim();
+const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").trim();
 ---
 <BaseLayout title="Contact me | Canadian Cyber Watch" description="Learn about the person behind Canadian Cyber Watch and send a message.">
   <p class="eyebrow">About the editor</p>
@@ -21,7 +21,13 @@ const contactEmail = (import.meta.env.PUBLIC_CONTACT_EMAIL ?? "").trim();
       <h2 id="contact-heading">Send me a message</h2>
       <p class="muted">Have a question, a correction, or a source worth reviewing? Send a note using the form.</p>
 
-      <form id="contact-form" data-recipient={contactEmail}>
+      <form
+        id="contact-form"
+        action={contactEndpoint || undefined}
+        method="POST"
+        target="contact-response"
+        data-configured={contactEndpoint ? "true" : "false"}
+      >
         <label for="sender-name">Your name</label>
         <input id="sender-name" name="name" type="text" maxlength="100" autocomplete="name" required />
 
@@ -34,14 +40,22 @@ const contactEmail = (import.meta.env.PUBLIC_CONTACT_EMAIL ?? "").trim();
         <label for="message-body">Message</label>
         <textarea id="message-body" name="message" rows="6" maxlength="5000" required></textarea>
 
-        <button id="send-message" type="submit" disabled={!contactEmail}>Open email to send</button>
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input id="form-started-at" name="startedAt" type="hidden" />
+        <input id="submission-token" name="token" type="hidden" />
+
+        <button id="send-message" type="submit" disabled={!contactEndpoint}>Send message</button>
         <p class="form-note" id="contact-status" role="status" aria-live="polite">
-          {contactEmail
-            ? "Your email app will open with your message ready to send. You will need to press Send in that app."
-            : "The contact form is ready, but its destination email has not been configured yet."}
+          {contactEndpoint
+            ? "Your message will be sent securely for email notification and saved in a private Google Sheet."
+            : "The Google contact service has not been connected yet. The form will become available after setup."}
         </p>
       </form>
-      <p class="privacy-note">This static website does not store or transmit your message. The form opens your own email application; nothing is sent until you choose to send it.</p>
+      <p class="privacy-note">When you submit this form, your name, email address, subject, and message are sent to the site owner and saved in a private Google Sheet. Do not include passwords or other sensitive information.</p>
+      <iframe class="response-frame" name="contact-response" id="contact-response" title="Contact form submission response" aria-hidden="true" tabindex="-1"></iframe>
     </section>
   </div>
 </BaseLayout>
@@ -52,47 +66,70 @@ const contactEmail = (import.meta.env.PUBLIC_CONTACT_EMAIL ?? "").trim();
   .contact-panel h2 { margin:8px 0; }
   .contact-panel form { display:grid; gap:9px; margin-top:18px; }
   .contact-panel label { font-size:13px; font-weight:700; color:#263a50; margin-top:5px; }
-  .contact-panel input, .contact-panel textarea { width:100%; border:1px solid #cad5e1; border-radius:9px; padding:11px 12px; font:inherit; color:#172334; background:#fff; }
+  .contact-panel input:not([type="hidden"]), .contact-panel textarea { width:100%; border:1px solid #cad5e1; border-radius:9px; padding:11px 12px; font:inherit; color:#172334; background:#fff; }
   .contact-panel textarea { resize:vertical; min-height:130px; }
   .contact-panel input:focus, .contact-panel textarea:focus { outline:2px solid #7ccbd5; outline-offset:1px; border-color:#087f91; }
   .contact-panel button { justify-self:start; margin-top:8px; border:0; border-radius:9px; background:#123149; color:white; padding:12px 18px; font:inherit; font-weight:700; cursor:pointer; }
   .contact-panel button:disabled { opacity:.45; cursor:not-allowed; }
   .form-note, .privacy-note { color:#637489; font-size:12px; line-height:1.5; }
   .privacy-note { border-top:1px solid #e4eaf0; padding-top:14px; margin-top:16px; }
+  .honeypot { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+  .response-frame { position:absolute; width:1px; height:1px; border:0; opacity:0; pointer-events:none; }
   @media(max-width:800px) { .about-grid { grid-template-columns:1fr; } }
 </style>
 
 <script>
   const form = document.querySelector<HTMLFormElement>("#contact-form");
   const status = document.querySelector<HTMLElement>("#contact-status");
+  const submitButton = document.querySelector<HTMLButtonElement>("#send-message");
+  const responseFrame = document.querySelector<HTMLIFrameElement>("#contact-response");
+  const tokenInput = document.querySelector<HTMLInputElement>("#submission-token");
+  const startedAtInput = document.querySelector<HTMLInputElement>("#form-started-at");
+  let responseTimeout: number | undefined;
+  let activeToken = "";
 
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const recipient = form.dataset.recipient?.trim();
+  function makeToken(): string {
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes, (value) => value.toString(16).padStart(2, "0")).join("");
+  }
 
-    if (!recipient) {
-      if (status) status.textContent = "The contact email has not been configured yet.";
-      return;
+  form?.addEventListener("submit", () => {
+    if (form.dataset.configured !== "true" || !tokenInput || !startedAtInput || !submitButton || !status) return;
+
+    activeToken = makeToken();
+    tokenInput.value = activeToken;
+    startedAtInput.value = String(Date.now());
+    submitButton.disabled = true;
+    status.textContent = "Sending your message…";
+
+    if (responseTimeout) window.clearTimeout(responseTimeout);
+    responseTimeout = window.setTimeout(() => {
+      if (submitButton && status) {
+        submitButton.disabled = false;
+        status.textContent = "No confirmation was received. Your message may still have been processed. Check again before submitting a duplicate.";
+      }
+    }, 20000);
+  });
+
+  window.addEventListener("message", (event: MessageEvent) => {
+    if (!responseFrame || event.source !== responseFrame.contentWindow) return;
+    const data = event.data as { type?: string; token?: string; ok?: boolean; notified?: boolean } | null;
+    if (!data || data.type !== "ccw-contact-form-response" || data.token !== activeToken) return;
+
+    if (responseTimeout) window.clearTimeout(responseTimeout);
+    if (submitButton) submitButton.disabled = false;
+
+    if (data.ok) {
+      form?.reset();
+      if (status) {
+        status.textContent = data.notified
+          ? "Thank you. Your message was received, saved, and an email notification was sent."
+          : "Thank you. Your message was received and saved, but the email notification could not be sent automatically.";
+      }
+      activeToken = "";
+    } else if (status) {
+      status.textContent = "We could not process your message. Please try again later.";
     }
-
-    const values = new FormData(form);
-    const senderName = String(values.get("name") ?? "").trim();
-    const senderEmail = String(values.get("email") ?? "").trim();
-    const subject = String(values.get("subject") ?? "").trim();
-    const message = String(values.get("message") ?? "").trim();
-
-    const body = [
-      message,
-      "",
-      "—",
-      `Name: ${senderName}`,
-      `Reply-to: ${senderEmail}`,
-      "",
-      "Sent from Canadian Cyber Watch."
-    ].join("\n");
-
-    const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-    if (status) status.textContent = "Your email application should open with the message prepared. Review it and press Send.";
   });
 </script>
