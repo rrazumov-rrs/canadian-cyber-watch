@@ -1,11 +1,28 @@
 {
   "schema_version": 1,
-  "editorial_policy": {
-    "primary_sources_first": true,
-    "require_at_least_one_source_url": true,
-    "publish_only_material_changes": true,
-    "hold_high_impact_unverified_claims": true,
-    "distinguish_official_confirmation_from_media_reporting": true
-  },
-  "sources": []
+  "bootstrap_window_days": 21,
+  "max_advisories": 500,
+  "feeds": [
+    {
+      "id": "canadian-cyber-centre-alerts",
+      "name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+      "url": "https://www.cyber.gc.ca/api/cccs/atom/v1/get?feed=alerts_advisories&lang=en",
+      "source_page": "https://www.cyber.gc.ca/en/alerts-advisories",
+      "format": "atom",
+      "source_type": "official",
+      "country": "Canada"
+    }
+  ],
+  "json_catalogs": [
+    {
+      "id": "cisa-known-exploited-vulnerabilities",
+      "name": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "source_page": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "format": "json",
+      "source_type": "official",
+      "country": "United States",
+      "scope_note": "Global vulnerability intelligence. Canadian relevance should be assessed before using as a Canadian incident report."
+    }
+  ]
 }
