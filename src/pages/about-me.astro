@@ -1,16 +1,16 @@
 ---
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const contactUrl = `${base}contact-me/`;
+const aboutUrl = `${base}about/`;
 ---
 <!doctype html>
 <html lang="en-CA">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content={`0;url=${contactUrl}`} />
-    <link rel="canonical" href={contactUrl} />
-    <title>Contact me | Canadian Cyber Watch</title>
+    <meta http-equiv="refresh" content={`0;url=${aboutUrl}`} />
+    <link rel="canonical" href={aboutUrl} />
+    <title>About & Contact | Canadian Cyber Watch</title>
   </head>
   <body>
-    <p>This page has moved. <a href={contactUrl}>Go to Contact me</a>.</p>
+    <p>This page has moved. <a href={aboutUrl}>Go to About & Contact</a>.</p>
   </body>
 </html>
