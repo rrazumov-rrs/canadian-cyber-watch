@@ -1,0 +1,24 @@
+name: Daily research pipeline (manual preflight only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate incident register
+        run: python3 scripts/validate_data.py
+      - name: Confirm research pipeline remains gated
+        run: |
+          echo "Research and auto-publication are not enabled."
+          echo "Connect and validate source feeds, implement corroboration/change detection, and configure the approved AI provider secret before activating a schedule."
