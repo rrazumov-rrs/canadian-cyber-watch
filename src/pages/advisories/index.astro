@@ -1,9 +1,31 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import advisories from "../../../data/advisories.json";
+
+const items = [...advisories].sort((a, b) =>
+  String(b.published_at ?? "").localeCompare(String(a.published_at ?? ""))
+);
+const dateLabel = (value) => value ? new Date(value).toLocaleString("en-CA", { timeZone: "UTC" }) + " UTC" : "Date not supplied";
 ---
 <BaseLayout title="Advisories | Canadian Cyber Watch">
   <p class="eyebrow">Security advisories</p>
   <h1>Vulnerabilities & advisories</h1>
-  <p class="lede">Canadian-relevant vulnerability disclosures, vendor advisories, and exploitation developments, with a focus on actionable defensive context.</p>
-  <section class="panel" style="margin-top:28px"><span class="pill">Feed configuration pending</span><h2>Advisory sources are not connected</h2><p class="muted">This section will display sourced advisories after feed validation, duplicate detection, and editorial checks are enabled.</p></section>
+  <p class="lede">New official alerts and exploited-vulnerability catalogue additions. Each item links to its issuing source; this stream is not a substitute for vendor or government remediation instructions.</p>
+  <section style="margin-top:28px">
+    {items.length ? <div class="report-grid">
+      {items.map((item) => <article class="panel report-card">
+        <span class="pill">{item.category.replaceAll("-", " ")}</span>
+        <h2><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a></h2>
+        {item.summary && <p class="muted">{item.summary}</p>}
+        {item.identifiers?.length > 0 && <p class="meta">Identifiers: {item.identifiers.join(", ")}</p>}
+        {item.vendor && <p class="meta">Vendor: {item.vendor}{item.product ? ` · Product: ${item.product}` : ""}</p>}
+        {item.required_action && <p><strong>Issuing authority's required action:</strong> {item.required_action}</p>}
+        <p class="meta">{item.source_name} · {dateLabel(item.published_at)}</p>
+      </article>)}
+    </div> : <section class="panel">
+      <span class="pill">Collector configured</span>
+      <h2>No advisory items collected yet</h2>
+      <p class="muted">The collector will add new official advisories when the scheduled source check is enabled and successful. Older catalogue entries are not backfilled as new news.</p>
+    </section>}
+  </section>
 </BaseLayout>
