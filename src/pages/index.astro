@@ -1,0 +1,47 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+const articles = (await getCollection("articles", ({ data }) => data.status === "published"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 6);
+const areas = [
+  { title: "Government & public services", text: "Federal, provincial, and municipal systems Canadians rely on." },
+  { title: "Critical infrastructure", text: "Healthcare, utilities, telecommunications, finance, and transport." },
+  { title: "Threats & vulnerabilities", text: "Canadian breaches, ransomware developments, and actively exploited vulnerabilities." }
+];
+---
+<BaseLayout title="Canadian Cyber Watch | Canada's cybersecurity briefing">
+  <section class="hero">
+    <p class="eyebrow">Independent Canadian coverage</p>
+    <h1>Know what’s happening<br />across Canada’s digital landscape.</h1>
+    <p class="lede">Cybersecurity incidents, service disruptions, and vulnerabilities affecting Canadian organizations — explained clearly, sourced carefully, and updated when the facts change.</p>
+  </section>
+
+  <section style="margin-top:38px">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+      <div><p class="eyebrow">Latest reporting</p><h2 style="margin:8px 0 0">What's changed</h2></div>
+      <a href={`${base}incidents/`} style="color:#087f91;font-weight:700">View incident tracker →</a>
+    </div>
+    {articles.length > 0 ? <div class="report-grid">
+      {articles.map((article) => <article class="panel report-card">
+        <span class="pill">{article.data.confirmationStatus.replaceAll("-", " ")}</span>
+        <h2><a href={`${base}reports/${article.id}/`}>{article.data.title}</a></h2>
+        <p class="muted">{article.data.description}</p>
+        <p class="meta">{article.data.organization} · {article.data.province} · {article.data.pubDate.toLocaleDateString("en-CA", { timeZone: "UTC", dateStyle: "medium" })}</p>
+      </article>)}
+    </div> : <section class="panel" style="margin-top:18px">
+      <span class="pill">Launch foundation</span>
+      <h2>Reporting pipeline is being configured</h2>
+      <p class="muted">No reports have been published yet. We will not display invented or unverified placeholder incidents. Published reports will include source links, confirmation status, and update history.</p>
+    </section>}
+  </section>
+
+  <section style="margin-top:42px">
+    <p class="eyebrow">Coverage areas</p>
+    <div class="grid">
+      {areas.map((area) => <article class="panel"><h2>{area.title}</h2><p class="muted">{area.text}</p></article>)}
+    </div>
+  </section>
+</BaseLayout>
