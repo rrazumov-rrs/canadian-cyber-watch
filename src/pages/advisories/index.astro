@@ -6,15 +6,32 @@ const items = [...advisories].sort((a, b) =>
   String(b.published_at ?? "").localeCompare(String(a.published_at ?? ""))
 );
 const dateLabel = (value) => value ? new Date(value).toLocaleString("en-CA", { timeZone: "UTC" }) + " UTC" : "Date not supplied";
+const categories = [...new Set(items.map((item) => item.category).filter(Boolean))].sort();
+const categoryLabel = (value) => ({
+  "cyber-centre-alert": "Cyber Centre alerts",
+  "known-exploited-vulnerability": "Known Exploited Vulnerabilities (KEV)"
+}[value] ?? value.replaceAll("-", " "));
+const categoryTagClass = (value) => ({
+  "cyber-centre-alert": "tag-cyber-centre-alert",
+  "known-exploited-vulnerability": "tag-known-exploited-vulnerability"
+}[value] ?? "tag-neutral");
 ---
 <BaseLayout title="Advisories | Canadian Cyber Watch">
   <p class="eyebrow">Security advisories</p>
   <h1>Vulnerabilities & advisories</h1>
   <p class="lede">Source-linked vulnerability notices and exploited-vulnerability catalogue updates. Routine notices stay in this technical feed rather than becoming standalone news articles. CISA catalogue entries are global vulnerability intelligence, not evidence of a Canadian incident or exploitation. Each item links to its issuing source; this feed is not a substitute for vendor or government remediation instructions.</p>
+  {items.length > 0 && <div class="filter-bar advisory-filters">
+    <label for="advisory-type-filter">Show alerts</label>
+    <select id="advisory-type-filter" aria-label="Filter alerts by type">
+      <option value="">All alerts ({items.length})</option>
+      {categories.map((category) => <option value={category}>{categoryLabel(category)} ({items.filter((item) => item.category === category).length})</option>)}
+    </select>
+  </div>}
+  <p class="meta" id="advisory-count" aria-live="polite">{items.length > 0 ? `Showing all ${items.length} alerts` : "No alerts available"}</p>
   <section style="margin-top:28px">
-    {items.length ? <div class="report-grid">
-      {items.map((item) => <article class="panel report-card">
-        <span class="pill">{item.category.replaceAll("-", " ")}</span>
+    {items.length ? <div class="report-grid" id="advisory-list">
+      {items.map((item) => <article class="panel report-card advisory-item" data-category={item.category}>
+        <span class={`pill tag ${categoryTagClass(item.category)}`}>{categoryLabel(item.category)}</span>
         <h2><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a></h2>
         {item.summary && <p class="muted">{item.summary}</p>}
         {item.identifiers?.length > 0 && <p class="meta">Identifiers: {item.identifiers.join(", ")}</p>}
@@ -22,10 +39,43 @@ const dateLabel = (value) => value ? new Date(value).toLocaleString("en-CA", { t
         {item.required_action && <p><strong>Issuing authority's required action:</strong> {item.required_action}</p>}
         <p class="meta"><a href={item.source_url} target="_blank" rel="noopener noreferrer">{item.source_name}</a> · {dateLabel(item.published_at)}{item.change_type === "material_update" ? " · Material source update" : ""}</p>
       </article>)}
-    </div> : <section class="panel">
+    </div><p class="muted" id="advisory-empty" hidden>No alerts match this type.</p> : <section class="panel">
       <span class="pill">Collector configured</span>
       <h2>No advisory items collected yet</h2>
       <p class="muted">The collector will add new official advisories when the scheduled source check is enabled and successful. Older catalogue entries are not backfilled as new news.</p>
     </section>}
   </section>
+
+  <script>
+    const typeFilter = document.querySelector<HTMLSelectElement>("#advisory-type-filter");
+    const alertCards = [...document.querySelectorAll<HTMLElement>(".advisory-item")];
+    const alertCount = document.querySelector<HTMLElement>("#advisory-count");
+    const emptyMessage = document.querySelector<HTMLElement>("#advisory-empty");
+
+    function applyAdvisoryFilter() {
+      const selectedType = typeFilter?.value ?? "";
+      let visible = 0;
+
+      for (const card of alertCards) {
+        const matches = !selectedType || card.dataset.category === selectedType;
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      }
+
+      if (alertCount) {
+        alertCount.textContent = selectedType
+          ? `Showing ${visible} of ${alertCards.length} alerts`
+          : `Showing all ${alertCards.length} alerts`;
+      }
+      if (emptyMessage) emptyMessage.hidden = visible !== 0;
+    }
+
+    typeFilter?.addEventListener("change", applyAdvisoryFilter);
+  </script>
+
+  <style>
+    .advisory-filters { align-items:center; }
+    .advisory-filters label { font-size:13px; font-weight:700; color:#263a50; }
+    .advisory-item[hidden] { display:none; }
+  </style>
 </BaseLayout>
