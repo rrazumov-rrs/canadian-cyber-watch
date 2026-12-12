@@ -13,6 +13,7 @@ DATA = ROOT / "data"
 INCIDENTS = DATA / "incidents.json"
 ADVISORIES = DATA / "advisories.json"
 SOURCES = DATA / "sources.json"
+RESEARCH_CANDIDATES = DATA / "research_candidates.json"
 
 REQUIRED_INCIDENT_FIELDS = {
     "id", "title", "summary", "organization", "province",
@@ -179,6 +180,50 @@ def validate_advisories() -> int:
     return len(records)
 
 
+def validate_research_candidates() -> int:
+    records = read_json(RESEARCH_CANDIDATES)
+    if not isinstance(records, list):
+        raise SystemExit("research_candidates.json must contain a JSON array")
+
+    allowed_review_status = {"new", "reviewing", "accepted", "rejected", "duplicate"}
+    seen = set()
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            raise SystemExit(f"Research candidate at index {index} must be an object")
+        required = {
+            "id", "title", "summary", "url", "source_id", "source_name",
+            "source_url", "category", "first_seen_at", "updated_at",
+            "review_status", "review_note",
+        }
+        missing = required - set(record)
+        if missing:
+            raise SystemExit(f"Research candidate {index}: missing fields: {sorted(missing)}")
+        candidate_id = record["id"]
+        if not non_empty_string(candidate_id) or candidate_id in seen:
+            raise SystemExit(f"Research candidate {index}: id must be non-empty and unique")
+        seen.add(candidate_id)
+        for field in ("title", "source_id", "source_name", "review_status"):
+            if not non_empty_string(record.get(field)):
+                raise SystemExit(f"{candidate_id}: {field} must be a non-empty string")
+        if not is_http_url(record.get("url")) or not is_http_url(record.get("source_url")):
+            raise SystemExit(f"{candidate_id}: url and source_url must be absolute HTTP(S)")
+        category = record.get("category")
+        if not non_empty_string(category) or not CATEGORY_SLUG.fullmatch(category):
+            raise SystemExit(f"{candidate_id}: category must be a lowercase kebab-case slug")
+        if record["review_status"] not in allowed_review_status:
+            raise SystemExit(f"{candidate_id}: invalid review_status")
+        first_seen = parse_iso_datetime(record["first_seen_at"], f"{candidate_id}.first_seen_at")
+        updated = parse_iso_datetime(record["updated_at"], f"{candidate_id}.updated_at")
+        if updated < first_seen:
+            raise SystemExit(f"{candidate_id}: updated_at cannot be earlier than first_seen_at")
+        if record.get("published_at") is not None:
+            parse_iso_datetime(record["published_at"], f"{candidate_id}.published_at")
+        if not isinstance(record.get("summary"), str) or not isinstance(record.get("review_note"), str):
+            raise SystemExit(f"{candidate_id}: summary and review_note must be strings")
+
+    return len(records)
+
+
 def validate_sources() -> int:
     config = read_json(SOURCES)
     if not isinstance(config, dict):
@@ -186,7 +231,7 @@ def validate_sources() -> int:
 
     seen = set()
     count = 0
-    for group in ("feeds", "json_catalogs"):
+    for group in ("feeds", "json_catalogs", "research_feeds", "research_pages"):
         entries = config.get(group, [])
         if not isinstance(entries, list):
             raise SystemExit(f"sources.json: {group} must be a list")
@@ -206,6 +251,12 @@ def validate_sources() -> int:
                 raise SystemExit(
                     f"sources.json: {source_id} category must be a lowercase kebab-case slug"
                 )
+            if group in {"research_feeds", "research_pages"}:
+                keywords = source.get("keywords")
+                if not isinstance(keywords, list) or not keywords or not all(non_empty_string(word) for word in keywords):
+                    raise SystemExit(f"sources.json: {source_id} needs a non-empty keywords list")
+                if group == "research_pages" and not non_empty_string(source.get("allowed_host")):
+                    raise SystemExit(f"sources.json: {source_id} needs an allowed_host")
             for field in ("url", "source_page"):
                 if not is_http_url(source.get(field)):
                     raise SystemExit(
@@ -222,10 +273,12 @@ def main() -> None:
     incident_count = validate_incidents()
     advisory_count = validate_advisories()
     source_count = validate_sources()
+    research_candidate_count = validate_research_candidates()
     print(
         "Validated "
         f"{incident_count} qualifying incident(s), "
-        f"{advisory_count} advisory record(s), and "
+        f"{advisory_count} advisory record(s), "
+        f"{research_candidate_count} research candidate(s), and "
         f"{source_count} collector source(s)."
     )
 
