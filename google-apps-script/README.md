@@ -55,6 +55,7 @@ Check **Apps Script → Executions** if a test fails. A successful submission is
 
 - If you update `Code.gs` in the GitHub repository, copy the complete updated file into your Apps Script editor, save it, then open **Deploy → Manage deployments**, edit the existing web app deployment, select **New version**, and deploy again. Keep the same deployment URL if you edit the existing deployment.
 - The script includes a hidden honeypot field, submission-timing checks, input validation, spreadsheet formula-injection protection, a best-effort per-sender limit (four submissions per hour), and a best-effort site-wide limit (thirty submissions per hour). Apps Script cache limits are abuse controls, not guaranteed security boundaries or a substitute for CAPTCHA and monitoring.
+- The About page temporarily retains a randomly generated, token-shaped form field for compatibility with an older deployed script version. The older server checked only its format, so this field is **not** authentication or CSRF protection. The current `Code.gs` no longer requires or relies on it.
 - Messages are stored in your Google Sheet and emailed to the configured recipient. Set a retention period and periodically delete messages you no longer need.
 - Do not ask visitors to send passwords, authentication codes, financial details, or sensitive personal information.
 - Apps Script email quotas vary by account type and may change. See Google's [Apps Script quotas page](https://developers.google.com/apps-script/guides/services/quotas).
