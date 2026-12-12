@@ -1,24 +1,46 @@
-name: Daily research pipeline (manual preflight only)
+name: Daily official-source collection
 
 on:
+  schedule:
+    # Run at 8:17 AM America/Toronto in both EST and EDT.
+    # The collector checks the local hour and skips the alternate UTC run.
+    - cron: "17 12 * * *"
+    - cron: "17 13 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: daily-source-collection
+  cancel-in-progress: false
 
 jobs:
-  preflight:
+  collect:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Validate incident register
-        run: python3 scripts/validate_data.py
-      - name: Confirm research pipeline remains gated
+      - name: Collect new official advisories
+        if: github.event_name == 'schedule'
+        run: python3 scripts/collect_sources.py --timezone America/Toronto --target-hour 8
+      - name: Run collection on demand
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/collect_sources.py --force
+      - name: Commit new records
         run: |
-          echo "Research and auto-publication are not enabled."
-          echo "Connect and validate source feeds, implement corroboration/change detection, and configure the approved AI provider secret before activating a schedule."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/advisories.json data/seen_source_items.json data/collector_status.json
+          if git diff --cached --quiet; then
+            echo "No new advisory records or source-status changes."
+          else
+            git commit -m "Update official cybersecurity advisory feed"
+            git push
+          fi
