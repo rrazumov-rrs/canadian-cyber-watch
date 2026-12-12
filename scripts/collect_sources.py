@@ -27,6 +27,9 @@ SOURCE_FILE = ROOT / "data" / "sources.json"
 ADVISORIES_FILE = ROOT / "data" / "advisories.json"
 SEEN_FILE = ROOT / "data" / "seen_source_items.json"
 STATUS_FILE = ROOT / "data" / "collector_status.json"
+RESEARCH_FILE = ROOT / "data" / "research_candidates.json"
+RESEARCH_SEEN_FILE = ROOT / "data" / "research_seen_source_items.json"
+RESEARCH_STATUS_FILE = ROOT / "data" / "research_collector_status.json"
 USER_AGENT = "CanadianCyberWatch/0.1 (+https://github.com/rrazumov-rrs/canadian-cyber-watch)"
 MAX_BYTES = 8 * 1024 * 1024
 
@@ -41,6 +44,31 @@ class PlainText(HTMLParser):
 
     def text(self) -> str:
         return re.sub(r"\s+", " ", " ".join(self.parts)).strip()
+
+
+class ResearchPageLinks(HTMLParser):
+    """Collect readable anchor text and hrefs from a monitored public page."""
+    def __init__(self) -> None:
+        super().__init__()
+        self.links: list[tuple[str, str]] = []
+        self.current_href: str | None = None
+        self.current_text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        if tag.lower() == "a":
+            values = dict(attrs)
+            self.current_href = values.get("href")
+            self.current_text = []
+
+    def handle_data(self, data: str) -> None:
+        if self.current_href:
+            self.current_text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "a" and self.current_href:
+            self.links.append((self.current_href, " ".join(self.current_text)))
+            self.current_href = None
+            self.current_text = []
 
 
 def clean_text(value: str | None, limit: int = 600) -> str:
@@ -261,6 +289,183 @@ def write_json(path: Path, payload) -> None:
     temporary.replace(path)
 
 
+def keyword_match(text: str, keywords: list[str]) -> bool:
+    haystack = text.casefold()
+    return any(str(keyword).casefold() in haystack for keyword in keywords if str(keyword).strip())
+
+
+def parse_research_page(source: dict) -> list[dict]:
+    """Monitor a public listing page by title links; matches are review leads only."""
+    allowed_host = source.get("allowed_host")
+    if not non_empty_string(allowed_host):
+        raise ValueError(f"Missing allowed_host for research page {source.get('id', 'unknown')}")
+    parser = ResearchPageLinks()
+    parser.feed(fetch_bytes(source["url"]).decode("utf-8", errors="replace"))
+    parser.close()
+
+    items: list[dict] = []
+    for raw_link, raw_title in parser.links:
+        link = urljoin(source["url"], raw_link)
+        if not is_http_url(link):
+            continue
+        parsed = urlsplit(link)
+        if (parsed.hostname or "").lower() != allowed_host.lower():
+            continue
+        title = clean_text(raw_title, 240)
+        if len(title) < 12:
+            continue
+        if not keyword_match(title, source.get("keywords", [])):
+            continue
+        items.append({
+            "external_id": link,
+            "title": title,
+            "url": link,
+            "published_at": None,
+            "summary": "",
+            "source_id": source["id"],
+            "source_name": source["name"],
+            "source_url": source.get("source_page", source["url"]),
+            "category": source_category(source, "research-lead"),
+        })
+    return items
+
+
+def research_fingerprint(record: dict) -> str:
+    relevant = {
+        key: record.get(key)
+        for key in ("title", "url", "published_at", "summary", "category")
+    }
+    payload = json.dumps(relevant, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def collect_research_candidates(config: dict, now: datetime, timezone_name: str) -> None:
+    """Collect keyword-matched official-source items into a separate review queue.
+
+    This queue is deliberately separate from the public advisory and incident data.
+    A match is a research lead, never an automatically confirmed incident.
+    """
+    previous = read_json(RESEARCH_SEEN_FILE, {"items": {}})
+    seen = previous.get("items", {})
+    existing_records = read_json(RESEARCH_FILE, [])
+    if not isinstance(existing_records, list):
+        raise SystemExit("research_candidates.json must contain a JSON array")
+    existing = {item.get("id"): item for item in existing_records if isinstance(item, dict) and item.get("id")}
+    cutoff = now - timedelta(days=int(config.get("research_bootstrap_window_days", 14)))
+    sources = [
+        *((source, parse_feed) for source in config.get("research_feeds", [])),
+        *((source, parse_research_page) for source in config.get("research_pages", [])),
+    ]
+    successful_sources = 0
+    failures: list[dict] = []
+    new_count = 0
+    updated_count = 0
+
+    for source, parser_fn in sources:
+        try:
+            records = parser_fn(source)
+            successful_sources += 1
+            for record in records:
+                if not keyword_match(
+                    f"{record.get('title', '')} {record.get('summary', '')}",
+                    source.get("keywords", []),
+                ):
+                    continue
+
+                timestamp = record.get("published_at")
+                parsed_timestamp = (
+                    datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+                    if timestamp else None
+                )
+                candidate_id = stable_id(record["source_id"], record.get("external_id") or record["url"])
+                fingerprint = research_fingerprint(record)
+                prior = seen.get(candidate_id)
+                detected_at = now.isoformat().replace("+00:00", "Z")
+
+                if prior is None and parsed_timestamp is not None and parsed_timestamp < cutoff:
+                    seen[candidate_id] = {
+                        "fingerprint": fingerprint,
+                        "first_seen_at": detected_at,
+                    }
+                    continue
+
+                old = existing.get(candidate_id)
+                if old and prior and prior.get("fingerprint") == fingerprint:
+                    continue
+
+                if old:
+                    candidate = dict(old)
+                    candidate.update({
+                        "title": record["title"],
+                        "summary": record.get("summary", ""),
+                        "url": record["url"],
+                        "published_at": timestamp,
+                        "source_name": record["source_name"],
+                        "source_url": record["source_url"],
+                        "category": record["category"],
+                        "updated_at": detected_at,
+                    })
+                    candidate.setdefault("review_status", "new")
+                    candidate.setdefault("review_note", "")
+                    updated_count += 1
+                else:
+                    candidate = {
+                        "id": candidate_id,
+                        "title": record["title"],
+                        "summary": record.get("summary", ""),
+                        "url": record["url"],
+                        "published_at": timestamp,
+                        "source_id": record["source_id"],
+                        "source_name": record["source_name"],
+                        "source_url": record["source_url"],
+                        "category": record["category"],
+                        "first_seen_at": detected_at,
+                        "updated_at": detected_at,
+                        "review_status": "new",
+                        "review_note": "",
+                    }
+                    new_count += 1
+
+                # Preserve editor decisions if the source item changes later.
+                candidate["source_id"] = record["source_id"]
+                existing[candidate_id] = candidate
+                seen[candidate_id] = {
+                    "fingerprint": fingerprint,
+                    "first_seen_at": candidate.get("first_seen_at", detected_at),
+                }
+
+        except (
+            urllib.error.URLError, TimeoutError, ValueError, ET.ParseError,
+            json.JSONDecodeError, KeyError, UnicodeDecodeError,
+        ) as exc:
+            failures.append({"source_id": source.get("id", "unknown"), "error": str(exc)[:300]})
+            print(f"WARNING: research source {source.get('id', 'source')} failed: {exc}", file=sys.stderr)
+
+    if successful_sources:
+        maximum = int(config.get("max_research_candidates", 1000))
+        ordered = sorted(
+            existing.values(),
+            key=lambda item: item.get("published_at") or item.get("first_seen_at", ""),
+            reverse=True,
+        )[:maximum]
+        write_json(RESEARCH_FILE, ordered)
+        write_json(RESEARCH_SEEN_FILE, {"items": seen})
+
+    write_json(RESEARCH_STATUS_FILE, {
+        "checked_at": now.isoformat().replace("+00:00", "Z"),
+        "timezone": timezone_name,
+        "successful_sources": successful_sources,
+        "configured_sources": len(sources),
+        "new_candidates": new_count,
+        "updated_candidates": updated_count,
+        "failed_sources": failures,
+    })
+    print(
+        f"Research sources checked successfully: {successful_sources}/{len(sources)}; "
+        f"new leads: {new_count}; updated leads: {updated_count}"
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true", help="Run regardless of Toronto local hour.")
@@ -360,6 +565,8 @@ def main() -> int:
         "successful_sources": successful_sources,
         "failed_sources": failures,
     })
+
+    collect_research_candidates(config, now, args.timezone)
 
     print(f"Sources checked successfully: {successful_sources}/{len(sources)}")
     print(f"New advisory records: {len(new_items)}")
