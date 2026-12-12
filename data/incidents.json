@@ -384,5 +384,107 @@
         "note": "Added to the register. No public affected-client or file count was located in the sources reviewed."
       }
     ]
+  },
+  {
+    "id": "town-of-orangeville-ransomware-data-breach-2025",
+    "title": "Orangeville Ransomware Breach Exposed Personal Information of About 1,193 People",
+    "summary": "The Ontario IPC's report, in a letter dated November 16, 2026 and published on its website on December 2, documents a ransomware incident at the Town of Orangeville. The Town identified suspicious activity on February 27, 2025; forensic findings traced the earliest evidence of unauthorized activity to January 22. A threat actor accessed the network through a VPN, encrypted core servers and exfiltrated approximately 365 GB of data from one file server. The Town identified personal information relating to approximately 1,193 individuals, including government identifiers and financial information. The IPC found that the Town's safeguards at the time were not reasonable, but was satisfied with the Town's containment, notification, investigation and remediation efforts.",
+    "organization": "Corporation of the Town of Orangeville",
+    "province": "Ontario",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2025-02-28T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "Information and Privacy Commissioner of Ontario — Town of Orangeville breach involving unauthorized access to personal information (published December 2, 2026)",
+        "url": "https://www.ipc.on.ca/en/resources/town-orangeville-breach-involving-unauthorized-access-personal-information"
+      },
+      {
+        "title": "Information and Privacy Commissioner of Ontario — Reported Breach MR25-00048 (letter dated November 16, 2026, PDF)",
+        "url": "https://www.ipc.on.ca/en/media/6862/download?attachment="
+      }
+    ],
+    "history": [
+      {
+        "date": "2025-01-22",
+        "note": "The Town's forensic findings identified this as the earliest evidence of unauthorized activity, involving a VPN connection from an unknown IP address."
+      },
+      {
+        "date": "2025-02-27",
+        "note": "The Town received endpoint security notifications, identified suspicious activity and reported the incident to the OPP Cyber Crimes Unit."
+      },
+      {
+        "date": "2025-02-28",
+        "note": "The Town's public-notice timeline, as recorded in the IPC report, identifies a public notice on this date."
+      },
+      {
+        "date": "2025-03-26",
+        "note": "The Town completed an e-discovery analysis that identified personal information relating to approximately 1,193 individuals in the exfiltrated data."
+      },
+      {
+        "date": "2025-04-23",
+        "note": "The Town reported the breach to the Information and Privacy Commissioner of Ontario."
+      },
+      {
+        "date": "2026-11-16",
+        "note": "The IPC issued its letter on Reported Breach MR25-00048, finding the Town's pre-incident safeguards were not reasonable in the circumstances and that its response and remediation were adequate overall."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "The IPC's public webpage for the Orangeville breach was published."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Added to the Canadian Cyber Watch Incident Tracker following review of the IPC letter and public report page."
+      }
+    ]
+  },
+  {
+    "id": "kingston-police-ransomware-data-breach-2025",
+    "title": "IPC Finds Kingston Police Board Lacked Reasonable Safeguards Before Major Ransomware Breach",
+    "summary": "The IPC's December 4, 2026 investigation report confirms that a threat actor accessed Kingston Police's network through an employee VPN account on January 1, 2025. Police detected suspicious activity on January 3. The attack encrypted systems and exfiltrated approximately 160 GB of data across 2,700 folders. Police estimated that 310,000 to 380,000 people might have been affected, although the exact number could not reasonably be determined. The records included highly sensitive policing and court information. The IPC found that the police board lacked reasonable documented safeguards to prevent unauthorized access and protect records at the time of the breach, while finding that its response was adequate overall.",
+    "organization": "Kingston Police Service Board / Kingston Police",
+    "province": "Ontario",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2025-01-06T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "Information and Privacy Commissioner of Ontario — IPC investigation report: Kingston Police cyberattack exposes inadequate safeguards for protecting sensitive personal information and police records (December 4, 2026)",
+        "url": "https://www.ipc.on.ca/en/cases-of-note/kingston-police-service-board-cyberattack"
+      },
+      {
+        "title": "Information and Privacy Commissioner of Ontario — Privacy Complaint Report MR25-00001, Kingston Police Service Board (PDF)",
+        "url": "https://www.ipc.on.ca/en/media/6877/download?attachment="
+      }
+    ],
+    "history": [
+      {
+        "date": "2025-01-01",
+        "note": "The IPC report says the threat actor first accessed the police network through an employee VPN account on this date."
+      },
+      {
+        "date": "2025-01-03",
+        "note": "Kingston Police detected suspicious network activity and disconnected the network from the internet."
+      },
+      {
+        "date": "2025-01-06",
+        "note": "The police issued the first of several public media releases about the cyber incident."
+      },
+      {
+        "date": "2026-10-02",
+        "note": "Kingston Police issued revised public and staff notices following the IPC's review of earlier notification materials."
+      },
+      {
+        "date": "2026-12-04",
+        "note": "The IPC published Privacy Complaint Report MR25-00001. It found that reasonable safeguards were not in place at the time of the breach, but that the response was adequate overall, and made five recommendations."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Added to the Canadian Cyber Watch Incident Tracker following review of the IPC report. The potential affected-person estimate remains 310,000 to 380,000; an exact count was not established."
+      }
+    ]
   }
 ]
