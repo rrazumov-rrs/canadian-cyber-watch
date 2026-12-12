@@ -32,6 +32,23 @@ Every article should provide:
 - Recommended defensive actions only when supported by an authoritative source.
 - Publication time, latest update time, sources, status, and update history.
 
+## Incident register admission standard
+
+Add a record only when all of the following are true:
+
+- The event has a material cyber-security consequence for a Canadian organization, service, or community, or materially disrupted a Canadian-facing service.
+- The event is supported by a named primary source, an attributable statement from the affected organization or responsible authority, or credible reporting that clearly identifies its evidence and is independently corroborated where practical.
+- The record can explain what is known, what is not known, the affected organization or service, and the current response or restoration status where disclosed.
+- The record can link directly to the source material.
+
+Keep confirmed data breaches, other cyber incidents, and cyber-related service disruptions distinct. A precautionary shutdown may qualify as a service-disruption record when it materially affects service, but must not be labelled a data breach unless data compromise is supported. An unverified allegation does not qualify for the public register.
+
+Routine CVEs, vendor patches, general threat warnings, and catalogue additions remain in the technical advisory feed. Promote an advisory into the incident register only when credible evidence establishes a material real-world event or service impact with Canadian relevance. The existence of a vulnerability, its inclusion in CISA KEV, or generic exploitation elsewhere does not by itself establish a Canadian incident.
+
+Use the least assertive confirmation label supported by the evidence. When only credible media reporting is available, use `media-reported`; do not imply direct organizational confirmation. Keep distinct events separate unless authoritative evidence establishes that they are connected.
+
+Review open records when a material new statement appears, update the `updated_at` value and append a dated history note, and retain the original publication/disclosure date as `first_seen_at`. Do not create a new article for a routine status check. Update an existing article or register entry only when impact, response, affected scope, or remediation materially changes.
+
 ## Corrections
 
 Correct material errors promptly and preserve an update-history entry describing what changed. Do not silently rewrite a material factual error.
