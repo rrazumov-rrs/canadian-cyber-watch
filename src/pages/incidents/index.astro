@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import incidents from "../../../data/incidents.json";
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title="Incident tracker | Canadian Cyber Watch">
+  <p class="eyebrow">Incident tracker</p>
+  <h1>Canadian incident register</h1>
+  <p class="lede">A record of material incidents and service disruptions. Records distinguish confirmed events from reports awaiting corroboration.</p>
+
+  <div class="filter-bar">
+    <input id="incident-search" type="search" placeholder="Search organization, title, or details" aria-label="Search incidents" />
+    <select id="province-filter" aria-label="Filter by province">
+      <option value="">All provinces and territories</option>
+      {["Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland and Labrador","Northwest Territories","Nova Scotia","Nunavut","Ontario","Prince Edward Island","Quebec","Saskatchewan","Yukon","Federal"].map((province) => <option value={province}>{province}</option>)}
+    </select>
+    <select id="status-filter" aria-label="Filter by confirmation status">
+      <option value="">All confirmation statuses</option>
+      <option value="confirmed">Confirmed</option>
+      <option value="officially-reported">Officially reported</option>
+      <option value="media-reported">Media reported</option>
+      <option value="unverified">Unverified</option>
+    </select>
+  </div>
+  <p class="meta" id="incident-count">{incidents.length} incident record(s)</p>
+
+  {incidents.length === 0 ? <section class="panel"><span class="pill">No records yet</span><h2>Register is ready for verified records</h2><p class="muted">No incidents have been added to the public register. Empty results are intentional until there are appropriately sourced records.</p></section> : <div id="incident-list" class="report-grid">
+    {incidents.map((incident) => <article class="panel report-card incident-card" data-search={`${incident.title} ${incident.organization} ${incident.summary}`.toLowerCase()} data-province={incident.province} data-status={incident.confirmation_status}>
+      <span class="pill">{incident.confirmation_status.replaceAll("-", " ")}</span>
+      <h2>{incident.title}</h2>
+      <p>{incident.summary}</p>
+      <p class="meta">{incident.province} · {incident.organization} · Updated {incident.updated_at}</p>
+      <p class="meta"><a href={incident.sources[0].url} target="_blank" rel="noopener noreferrer">View source ↗</a></p>
+    </article>)}
+  </div>}
+
+  <script>
+    const search = document.querySelector("#incident-search");
+    const province = document.querySelector("#province-filter");
+    const status = document.querySelector("#status-filter");
+    const cards = [...document.querySelectorAll(".incident-card")];
+    const count = document.querySelector("#incident-count");
+    function applyFilters() {
+      const term = search?.value.trim().toLowerCase() ?? "";
+      const selectedProvince = province?.value ?? "";
+      const selectedStatus = status?.value ?? "";
+      let visible = 0;
+      for (const card of cards) {
+        const matches = (card.dataset.search ?? "").includes(term)
+          && (!selectedProvince || card.dataset.province === selectedProvince)
+          && (!selectedStatus || card.dataset.status === selectedStatus);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      }
+      if (count) count.textContent = `${visible} matching incident record(s)`;
+    }
+    search?.addEventListener("input", applyFilters);
+    province?.addEventListener("change", applyFilters);
+    status?.addEventListener("change", applyFilters);
+  </script>
+</BaseLayout>
