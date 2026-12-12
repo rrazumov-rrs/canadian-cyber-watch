@@ -64,11 +64,9 @@ function doGet() {
 
 function doPost(event) {
   var parameters = event && event.parameter ? event.parameter : {};
-  var token = String(parameters.token || "");
-
   // A filled honeypot receives a generic success response and is discarded.
   if (String(parameters.website || "").trim()) {
-    return responsePage_(true, false);
+    return responsePage_(true, false, true);
   }
 
   var startedAt = Number(parameters.startedAt || 0);
@@ -77,10 +75,6 @@ function doPost(event) {
   }
 
   try {
-    if (!/^[a-f0-9]{32}$/.test(token)) {
-      throw new Error("Invalid submission token.");
-    }
-
     var name = singleLine_(parameters.name, 100);
     var email = singleLine_(parameters.email, 254).toLowerCase();
     var subject = singleLine_(parameters.subject, 140);
@@ -148,9 +142,15 @@ function doPost(event) {
       console.error("Contact email notification failed: " + mailError);
     }
 
-    sheet.getRange(rowNumber, 6).setValue(
-      notificationSent ? "Received — email notification sent" : "Received — email notification failed"
-    );
+    // The message is already stored. A status-cell update must not turn a
+    // successful submission into a misleading failure response.
+    try {
+      sheet.getRange(rowNumber, 6).setValue(
+        notificationSent ? "Received — email notification sent" : "Received — email notification failed"
+      );
+    } catch (statusError) {
+      console.error("Could not update contact delivery status: " + statusError);
+    }
 
     return responsePage_(true, notificationSent);
   } catch (error) {
@@ -171,16 +171,25 @@ function isRateLimited_(email) {
   }).join("");
 
   var cache = CacheService.getScriptCache();
-  var key = "contact-rate-" + digestHex;
+  var senderKey = "contact-rate-sender-" + digestHex;
+  var globalKey = "contact-rate-global";
   var lock = LockService.getScriptLock();
 
+  // Cache operations are protected by a script lock so simultaneous requests
+  // cannot all pass the same limit before the counters are updated.
   lock.waitLock(5000);
   try {
-    var count = Number(cache.get(key) || "0");
-    if (count >= 4) {
+    var senderCount = Number(cache.get(senderKey) || "0");
+    var globalCount = Number(cache.get(globalKey) || "0");
+
+    // Best-effort sliding-hour limits: four submissions per sender and
+    // thirty submissions across the public form.
+    if (senderCount >= 4 || globalCount >= 30) {
       return true;
     }
-    cache.put(key, String(count + 1), 3600);
+
+    cache.put(senderKey, String(senderCount + 1), 3600);
+    cache.put(globalKey, String(globalCount + 1), 3600);
     return false;
   } finally {
     lock.releaseLock();
@@ -212,14 +221,16 @@ function safeSheetText_(value) {
   return /^[\s\u00A0]*[=+\-@]/.test(text) ? "'" + text : text;
 }
 
-function responsePage_(ok, notified) {
+function responsePage_(ok, notified, discarded) {
   var title = ok ? "Message received" : "Message not received";
   var heading = ok ? "Thank you for getting in touch." : "We could not process your message.";
-  var description = ok
-    ? (notified
-        ? "Your message has been saved, and an email notification was sent to the site owner."
-        : "Your message has been saved. The email notification could not be sent automatically, but the site owner can review the message in the private response sheet.")
-    : "Your message was not saved. Return to the Contact me page and try again. If the problem continues, please try again later.";
+  var description = discarded
+    ? "Thank you. You can close this tab."
+    : ok
+      ? (notified
+          ? "Your message has been saved, and an email notification was sent to the site owner."
+          : "Your message has been saved. The email notification could not be sent automatically, but the site owner can review the message in the private response sheet.")
+      : "Your message was not saved. Return to the About page and try again. If the problem continues, please try again later.";
 
   var html =
     "<!doctype html><html lang=\"en\"><head>" +
@@ -238,7 +249,7 @@ function responsePage_(ok, notified) {
     "<p class=\"eyebrow\">Canadian Cyber Watch</p>" +
     "<h1>" + heading + "</h1>" +
     "<p>" + description + "</p>" +
-    "<a class=\"button\" href=\"https://rrazumov-rrs.github.io/canadian-cyber-watch/contact-me/\">Return to Contact me</a>" +
+    "<a class=\"button\" href=\"https://rrazumov-rrs.github.io/canadian-cyber-watch/about/\">Return to About</a>" +
     "<p class=\"note\">You can close this tab after reading the result. Please do not submit the same message again if this page confirms that it was received.</p>" +
     "</main></body></html>";
 
