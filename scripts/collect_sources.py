@@ -81,6 +81,14 @@ def is_http_url(value: object) -> bool:
         return False
 
 
+def source_category(source: dict, default: str) -> str:
+    """Return a configured advisory category, falling back to the source-type default."""
+    category = source.get("category", default)
+    if not isinstance(category, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", category):
+        raise ValueError(f"Invalid advisory category for {source.get('id', 'unknown')}: {category!r}")
+    return category
+
+
 def fetch_bytes(url: str) -> bytes:
     if not is_http_url(url):
         raise ValueError(f"Refusing non-HTTP(S) source URL: {url!r}")
@@ -164,7 +172,7 @@ def parse_feed(source: dict) -> list[dict]:
             "source_id": source["id"],
             "source_name": source["name"],
             "source_url": source["source_page"],
-            "category": "cyber-centre-alert",
+            "category": source_category(source, "cyber-centre-alert"),
             "confirmation_status": "officially-reported",
         })
     return items
@@ -201,7 +209,7 @@ def parse_kev(source: dict) -> list[dict]:
             "source_id": source["id"],
             "source_name": source["name"],
             "source_url": source["source_page"],
-            "category": "known-exploited-vulnerability",
+            "category": source_category(source, "known-exploited-vulnerability"),
             "confirmation_status": "officially-reported",
             "identifiers": [cve],
             "vendor": vendor,
