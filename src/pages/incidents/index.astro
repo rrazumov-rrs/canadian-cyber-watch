@@ -20,18 +20,23 @@ const dateLabel = (value) => value
       <option value="">All provinces and territories</option>
       {["Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland and Labrador","Northwest Territories","Nova Scotia","Nunavut","Ontario","Prince Edward Island","Quebec","Saskatchewan","Yukon","Federal"].map((province) => <option value={province}>{province}</option>)}
     </select>
+    <select id="category-filter" aria-label="Filter by incident category">
+      <option value="">All incident types</option>
+      <option value="data-breach">Data breaches</option>
+      <option value="service-disruption">Service disruptions</option>
+      <option value="cyber-incident">Other cyber incidents</option>
+    </select>
     <select id="status-filter" aria-label="Filter by confirmation status">
       <option value="">All confirmation statuses</option>
       <option value="confirmed">Confirmed</option>
       <option value="officially-reported">Officially reported</option>
       <option value="media-reported">Media reported</option>
-      <option value="unverified">Unverified</option>
     </select>
   </div>
-  <p class="meta" id="incident-count">{records.length} incident record(s)</p>
+  <p class="meta" id="incident-count" aria-live="polite">{records.length} incident record(s)</p>
 
   {records.length === 0 ? <section class="panel"><span class="pill">No records yet</span><h2>Register is ready for verified records</h2><p class="muted">No incidents have been added to the public register. Entries are added only when there is sufficient source material to describe the event responsibly.</p></section> : <div id="incident-list" class="report-grid">
-    {records.map((incident) => <article class="panel report-card incident-card" data-search={`${incident.title} ${incident.organization} ${incident.category} ${incident.summary} ${incident.sources.map((source) => source.title).join(" ")}`.toLowerCase()} data-province={incident.province} data-status={incident.confirmation_status}>
+    {records.map((incident) => <article class="panel report-card incident-card" data-search={`${incident.title} ${incident.organization} ${incident.category} ${incident.summary} ${incident.sources.map((source) => source.title).join(" ")}`.toLowerCase()} data-province={incident.province} data-status={incident.confirmation_status} data-category={incident.category}>
       <div class="incident-labels">
         <span class="pill">{incident.category.replaceAll("-", " ")}</span>
         <span class="pill">{incident.confirmation_status.replaceAll("-", " ")}</span>
@@ -49,17 +54,20 @@ const dateLabel = (value) => value
     const search = document.querySelector("#incident-search");
     const province = document.querySelector("#province-filter");
     const status = document.querySelector("#status-filter");
+    const category = document.querySelector("#category-filter");
     const cards = [...document.querySelectorAll(".incident-card")];
     const count = document.querySelector("#incident-count");
     function applyFilters() {
       const term = search?.value.trim().toLowerCase() ?? "";
       const selectedProvince = province?.value ?? "";
       const selectedStatus = status?.value ?? "";
+      const selectedCategory = category?.value ?? "";
       let visible = 0;
       for (const card of cards) {
         const matches = (card.dataset.search ?? "").includes(term)
           && (!selectedProvince || card.dataset.province === selectedProvince)
-          && (!selectedStatus || card.dataset.status === selectedStatus);
+          && (!selectedStatus || card.dataset.status === selectedStatus)
+          && (!selectedCategory || card.dataset.category === selectedCategory);
         card.hidden = !matches;
         if (matches) visible += 1;
       }
@@ -68,6 +76,7 @@ const dateLabel = (value) => value
     search?.addEventListener("input", applyFilters);
     province?.addEventListener("change", applyFilters);
     status?.addEventListener("change", applyFilters);
+    category?.addEventListener("change", applyFilters);
   </script>
 
 <style>
