@@ -11,7 +11,7 @@ const sorted = [...records].sort((a,b) => String(b.incident_date).localeCompare(
   <section class="privacy-note panel"><strong>Why this register is separate</strong><p class="muted">A privacy breach can result from human error or improper handling without any cyber intrusion. Keeping these records separate prevents accidental disclosures from being counted as cyberattacks.</p></section>
   <div class="summary-grid" aria-label="Register summary">
     <div class="panel"><span class="stat-label">Records</span><strong class="stat-value">{sorted.length}</strong></div>
-    <div class="panel"><span class="stat-label">Confirmed disclosures</span><strong class="stat-value">{sorted.filter((r) => r.confirmation_status === "confirmed").length}</strong></div>
+    <div class="panel"><span class="stat-label">Confirmed privacy events</span><strong class="stat-value">{sorted.filter((r) => r.confirmation_status === "confirmed").length}</strong></div>
     <div class="panel"><span class="stat-label">Cyberattacks implied</span><strong class="stat-value">0</strong></div>
   </div>
   <div class="filter-bar">
@@ -23,13 +23,13 @@ const sorted = [...records].sort((a,b) => String(b.incident_date).localeCompare(
   <p class="muted" id="privacy-empty" hidden>No records match the selected filters.</p>
   <div class="record-list" id="privacy-list">
     {sorted.map((record) => <article class="panel privacy-card" data-search={`${record.title} ${record.organization} ${record.summary} ${record.information_exposed}`.toLowerCase()} data-province={record.province} data-type={record.classification}>
-      <div class="record-topline"><span class="pill tag tag-neutral">Privacy disclosure</span><span class="pill tag tag-confirmed">Confirmed</span><span class="severity severity-low">Low assessed harm risk</span></div>
+      <div class="record-topline"><span class="pill tag tag-neutral">Privacy disclosure</span><span class="pill tag tag-confirmed">Confirmed</span><span class:list={["severity", record.severity === "low" ? "severity-low" : "severity-neutral"]}>{record.severity === "low" ? "Low assessed harm risk" : record.severity === "not-assessed" ? "Harm risk not assessed" : "Risk assessment not supplied"}</span></div>
       <h2>{record.title}</h2><p>{record.summary}</p>
       <dl class="record-details">
         <div><dt>Organization</dt><dd>{record.organization}</dd></div>
         <div><dt>Incident date</dt><dd>{dateLabel(record.incident_date)}</dd></div>
         <div><dt>Regulator report</dt><dd>{dateLabel(record.published_at)}</dd></div>
-        <div><dt>People / recipients</dt><dd>{record.affected_count.toLocaleString("en-CA")}</dd></div>
+        <div><dt>People / recipients</dt><dd>{record.affected_count != null ? record.affected_count.toLocaleString("en-CA") : "Not specified"}</dd></div>
         <div><dt>Information exposed</dt><dd>{record.information_exposed}</dd></div>
         <div><dt>Response</dt><dd>{record.response}</dd></div>
       </dl>
@@ -54,7 +54,7 @@ const sorted = [...records].sort((a,b) => String(b.incident_date).localeCompare(
     .summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 24px}
     .stat-label{display:block;color:var(--muted);font-size:12px;font-weight:700}.stat-value{display:block;margin-top:8px;color:var(--heading);font-size:clamp(24px,4vw,34px)}
     .record-list{display:grid;gap:16px;margin-top:18px}.record-topline{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-    .severity{font-size:11px;font-weight:700;border-radius:999px;padding:5px 9px}.severity-low{color:#21643a;background:#e2f4e8;border:1px solid #c0e4cd}
+    .severity{font-size:11px;font-weight:700;border-radius:999px;padding:5px 9px}.severity-low{color:#21643a;background:#e2f4e8;border:1px solid #c0e4cd}.severity-neutral{color:var(--muted);background:var(--surface-soft);border:1px solid var(--border)}
     [data-theme="dark"] .severity-low{color:#b8f0c9;background:#1d3f2b;border-color:#326b47}
     .privacy-card h2{font-size:clamp(19px,2.5vw,24px);line-height:1.3;margin:14px 0 8px}.privacy-card p{line-height:1.65}
     .record-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
