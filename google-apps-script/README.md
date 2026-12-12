@@ -40,7 +40,7 @@ In the GitHub repository, open **Settings → Secrets and variables → Actions 
 - **Name:** `PUBLIC_GOOGLE_APPS_SCRIPT_URL`
 - **Value:** the deployed Apps Script web app URL ending in `/exec`
 
-This URL is a public endpoint, not a secret. Save the variable, then run the **Build and deploy site** workflow from the repository's **Actions** tab (or push a commit to `main`). The About form remains disabled until this variable is available to the build.
+This URL is a public endpoint, not a secret. The current deployment workflow includes the configured endpoint as a fallback, so the repository variable is optional. Setting `PUBLIC_GOOGLE_APPS_SCRIPT_URL` is still recommended because it lets you change the endpoint without editing the workflow. After saving the variable, run the **Build and deploy site** workflow from the repository's **Actions** tab (or push a commit to `main`).
 
 ## 5. Test the live form
 
@@ -54,7 +54,7 @@ Check **Apps Script → Executions** if a test fails. A successful submission is
 ## Maintenance and security notes
 
 - If you update `Code.gs` in the GitHub repository, copy the complete updated file into your Apps Script editor, save it, then open **Deploy → Manage deployments**, edit the existing web app deployment, select **New version**, and deploy again. Keep the same deployment URL if you edit the existing deployment.
-- The script includes a hidden honeypot field, submission-timing checks, input validation, spreadsheet formula-injection protection, and a best-effort per-sender rate limit. These are basic anti-abuse controls, not a guarantee against spam.
+- The script includes a hidden honeypot field, submission-timing checks, input validation, spreadsheet formula-injection protection, a best-effort per-sender limit (four submissions per hour), and a best-effort site-wide limit (thirty submissions per hour). Apps Script cache limits are abuse controls, not guaranteed security boundaries or a substitute for CAPTCHA and monitoring.
 - Messages are stored in your Google Sheet and emailed to the configured recipient. Set a retention period and periodically delete messages you no longer need.
 - Do not ask visitors to send passwords, authentication codes, financial details, or sensitive personal information.
 - Apps Script email quotas vary by account type and may change. See Google's [Apps Script quotas page](https://developers.google.com/apps-script/guides/services/quotas).
