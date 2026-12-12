@@ -33,8 +33,14 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         <span class="brand-mark">CCW</span>
         <span>CANADIAN <strong>CYBER WATCH</strong></span>
       </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href={base}>Briefing</a>
+        <a href={`${base}incidents/`}>Incident tracker</a>
+        <a href={`${base}advisories/`}>Advisories</a>
+        <a href={`${base}about/`}>About</a>
+      </nav>
       <div class="header-actions">
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle main navigation" aria-controls="site-nav" aria-expanded="false">
           <span class="menu-icon" aria-hidden="true">☰</span>
           <span>Menu</span>
         </button>
