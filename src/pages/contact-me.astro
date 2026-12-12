@@ -82,7 +82,6 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
   const form = document.querySelector<HTMLFormElement>("#contact-form");
   const status = document.querySelector<HTMLElement>("#contact-status");
   const submitButton = document.querySelector<HTMLButtonElement>("#send-message");
-  const responseFrame = document.querySelector<HTMLIFrameElement>("#contact-response");
   const tokenInput = document.querySelector<HTMLInputElement>("#submission-token");
   const startedAtInput = document.querySelector<HTMLInputElement>("#form-started-at");
   let responseTimeout: number | undefined;
@@ -129,7 +128,7 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
     const trustedGoogleOrigin =
       senderHost === "script.google.com" ||
       senderHost === "script.googleusercontent.com" ||
-      senderHost.endsWith(".script.googleusercontent.com");
+      senderHost.endsWith("script.googleusercontent.com");
     if (!trustedGoogleOrigin) return;
 
     const data = event.data as { type?: string; token?: string; ok?: boolean; notified?: boolean } | null;
