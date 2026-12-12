@@ -29,7 +29,7 @@ const categoryTagClass = (value) => ({
   </div>}
   <p class="meta" id="advisory-count" aria-live="polite">{items.length > 0 ? `Showing all ${items.length} alerts` : "No alerts available"}</p>
   <section style="margin-top:28px">
-    {items.length ? <div class="report-grid" id="advisory-list">
+    {items.length ? <><div class="report-grid" id="advisory-list">
       {items.map((item) => <article class="panel report-card advisory-item" data-category={item.category}>
         <span class={`pill tag ${categoryTagClass(item.category)}`}>{categoryLabel(item.category)}</span>
         <h2><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a></h2>
@@ -39,7 +39,7 @@ const categoryTagClass = (value) => ({
         {item.required_action && <p><strong>Issuing authority's required action:</strong> {item.required_action}</p>}
         <p class="meta"><a href={item.source_url} target="_blank" rel="noopener noreferrer">{item.source_name}</a> · {dateLabel(item.published_at)}{item.change_type === "material_update" ? " · Material source update" : ""}</p>
       </article>)}
-    </div><p class="muted" id="advisory-empty" hidden>No alerts match this type.</p> : <section class="panel">
+    </div><p class="muted" id="advisory-empty" hidden>No alerts match this type.</p></> : <section class="panel">
       <span class="pill">Collector configured</span>
       <h2>No advisory items collected yet</h2>
       <p class="muted">The collector will add new official advisories when the scheduled source check is enabled and successful. Older catalogue entries are not backfilled as new news.</p>
