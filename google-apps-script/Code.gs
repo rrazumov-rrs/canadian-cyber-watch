@@ -224,7 +224,7 @@ function responsePage_(token, ok, notified) {
   var html =
     "<!doctype html><html><head><meta charset=\"utf-8\"><title>Contact form response</title></head>" +
     "<body><p>Submission response received.</p>" +
-    "<script>window.parent.postMessage(" + payload + ", \"*\");</script>" +
+    "<script>(function(){var message=" + payload + ";try{window.top.postMessage(message, \"https://rrazumov-rrs.github.io\");}catch(error){window.parent.postMessage(message, \"https://rrazumov-rrs.github.io\");}})();</script>" +
     "</body></html>";
 
   return HtmlService.createHtmlOutput(html)
