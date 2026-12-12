@@ -1,6 +1,6 @@
 # Google Apps Script contact form
 
-This project powers the About & Contact form on Canadian Cyber Watch. It sends submitted messages to the inbox you configure and stores each submission in a private Google Sheet owned by the account that deploys the script.
+This project powers the About form on Canadian Cyber Watch. It sends submitted messages to the inbox you configure and stores each submission in a private Google Sheet owned by the account that deploys the script.
 
 ## 1. Create the Apps Script project
 
@@ -40,11 +40,11 @@ In the GitHub repository, open **Settings → Secrets and variables → Actions 
 - **Name:** `PUBLIC_GOOGLE_APPS_SCRIPT_URL`
 - **Value:** the deployed Apps Script web app URL ending in `/exec`
 
-This URL is a public endpoint, not a secret. Save the variable, then run the **Build and deploy site** workflow from the repository's **Actions** tab (or push a commit to `main`). The About & Contact form remains disabled until this variable is available to the build.
+This URL is a public endpoint, not a secret. Save the variable, then run the **Build and deploy site** workflow from the repository's **Actions** tab (or push a commit to `main`). The About form remains disabled until this variable is available to the build.
 
 ## 5. Test the live form
 
-1. Open the deployed [About & Contact page](https://rrazumov-rrs.github.io/canadian-cyber-watch/about/).
+1. Open the deployed [About page](https://rrazumov-rrs.github.io/canadian-cyber-watch/about/).
 2. Submit a test message using an email address you can access. The response opens in a new browser tab.
 3. Confirm the response page says the message was received, then check the private Google Sheet and notification inbox.
 4. Reply to the notification to respond to the sender; the sender's address is set as Reply-To.
