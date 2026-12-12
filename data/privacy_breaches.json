@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ontario-mto-ferry-email-disclosure-2025",
+    "title": "Ontario Ministry of Transportation Email Disclosure Exposed 476 Ferry-Alert Recipients",
+    "organization": "Ontario Ministry of Transportation",
+    "province": "Ontario",
+    "incident_date": "2025-12-06",
+    "published_at": "2026-11-26",
+    "severity": "low",
+    "classification": "accidental-disclosure",
+    "confirmation_status": "confirmed",
+    "affected_count": 476,
+    "information_exposed": "Email addresses of all recipients and the first and last names of some individuals.",
+    "summary": "The Ministry sent a ferry-service disruption notice to 476 recipients with their addresses in the visible To field instead of Bcc. The IPC describes this as an isolated incident caused by human error. The available report does not establish malicious access, ransomware, or a cyberattack. The IPC assessed the risk of significant harm as low.",
+    "response": "The Ministry notified affected individuals and introduced additional staff training and email-handling procedures.",
+    "sources": [{"title":"Information and Privacy Commissioner of Ontario — Ministry of Transportation Breach: Assessing the Real Risk of Significant Harm Threshold under FIPPA (November 26, 2026)","url":"https://www.ipc.on.ca/en/resources/advice-and-submissions/ministry-transportation-breach-assessing-real-risk-significant-harm-threshold-under-fippa"}]
+  }
+]
