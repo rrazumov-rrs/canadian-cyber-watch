@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +40,7 @@ class PlainText(HTMLParser):
         self.parts.append(data)
 
     def text(self) -> str:
-        return re.sub(r"\\s+", " ", " ".join(self.parts)).strip()
+        return re.sub(r"\s+", " ", " ".join(self.parts)).strip()
 
 
 def clean_text(value: str | None, limit: int = 600) -> str:
@@ -47,6 +48,7 @@ def clean_text(value: str | None, limit: int = 600) -> str:
         return ""
     parser = PlainText()
     parser.feed(html.unescape(value))
+    parser.close()
     return parser.text()[:limit]
 
 
@@ -65,7 +67,24 @@ def parse_datetime(value: str | None) -> str | None:
     return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def is_http_url(value: object) -> bool:
+    """Accept only absolute HTTP(S) links before publishing or requesting them."""
+    try:
+        parsed = urlsplit(str(value or "").strip())
+        return (
+            parsed.scheme.lower() in {"http", "https"}
+            and bool(parsed.netloc)
+            and not parsed.username
+            and not parsed.password
+        )
+    except ValueError:
+        return False
+
+
 def fetch_bytes(url: str) -> bytes:
+    if not is_http_url(url):
+        raise ValueError(f"Refusing non-HTTP(S) source URL: {url!r}")
+
     request = urllib.request.Request(
         url,
         headers={
@@ -107,6 +126,9 @@ def find_link(element: ET.Element) -> str | None:
 
 
 def parse_feed(source: dict) -> list[dict]:
+    if not is_http_url(source.get("source_page")):
+        raise ValueError(f"Invalid source_page for {source.get('id', 'unknown')}")
+
     root = ET.fromstring(fetch_bytes(source["url"]))
     items: list[dict] = []
     for element in root.iter():
@@ -114,9 +136,16 @@ def parse_feed(source: dict) -> list[dict]:
         if kind not in {"entry", "item"}:
             continue
         title = clean_text(child_text(element, {"title"}) or "", 240)
-        link = find_link(element)
-        if not title or not link:
+        raw_link = find_link(element)
+        if not title or not raw_link:
             continue
+
+        # RSS/Atom links may be relative. Resolve them against the feed URL,
+        # then reject javascript:, data:, and other non-web schemes.
+        link = urljoin(source["url"], raw_link)
+        if not is_http_url(link):
+            continue
+
         external_id = child_text(element, {"id", "guid"}) or link
         published = (
             child_text(element, {"published", "updated", "pubdate", "date"})
@@ -142,8 +171,15 @@ def parse_feed(source: dict) -> list[dict]:
 
 
 def parse_kev(source: dict) -> list[dict]:
+    if not is_http_url(source.get("source_page")):
+        raise ValueError(f"Invalid source_page for {source.get('id', 'unknown')}")
+
     payload = json.loads(fetch_bytes(source["url"]).decode("utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("CISA catalog response must be a JSON object")
     rows = payload.get("vulnerabilities", [])
+    if not isinstance(rows, list):
+        raise ValueError("CISA catalog vulnerabilities field must be a list")
     items: list[dict] = []
     for row in rows:
         cve = str(row.get("cveID", "")).strip()
@@ -208,7 +244,13 @@ def read_json(path: Path, default):
 
 
 def write_json(path: Path, payload) -> None:
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    """Write complete JSON atomically so interrupted runs cannot truncate data."""
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(path)
 
 
 def main() -> int:
