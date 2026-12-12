@@ -1,47 +1,59 @@
 /**
- * Canadian Cyber Watch contact form endpoint.
+ * Canadian Cyber Watch public contact-form endpoint.
  *
- * Run setupContactForm() once from the Apps Script editor before deploying.
- * The script creates a private response spreadsheet and stores the executing
- * Google account as the notification recipient. Both settings can be changed
- * in Project Settings > Script Properties.
+ * Required one-time setup:
+ * 1. Add CONTACT_RECIPIENT_EMAIL in Project Settings > Script Properties.
+ * 2. Run setupContactForm() and approve Sheets + email permissions.
+ * 3. Deploy as a web app that executes as the owner and allows anyone to access it.
+ *
+ * The public endpoint accepts submissions only. It never returns spreadsheet
+ * contents or the configured recipient address.
  */
 
 function setupContactForm() {
   var properties = PropertiesService.getScriptProperties();
-  var recipient = properties.getProperty("CONTACT_RECIPIENT_EMAIL");
-  if (!recipient) {
-    recipient = Session.getEffectiveUser().getEmail();
-    if (!recipient) {
-      throw new Error(
-        "Google did not return the executing account email. Add CONTACT_RECIPIENT_EMAIL in Project Settings > Script Properties, then run setupContactForm() again."
-      );
-    }
-    properties.setProperty("CONTACT_RECIPIENT_EMAIL", recipient);
+  var recipient = String(properties.getProperty("CONTACT_RECIPIENT_EMAIL") || "").trim();
+
+  if (!isValidEmail_(recipient)) {
+    throw new Error(
+      "Before setup, open Project Settings > Script Properties and add CONTACT_RECIPIENT_EMAIL with the inbox address that should receive contact messages."
+    );
   }
 
   var spreadsheetId = properties.getProperty("CONTACT_SPREADSHEET_ID");
   var spreadsheet;
+
   if (spreadsheetId) {
     spreadsheet = SpreadsheetApp.openById(spreadsheetId);
   } else {
     spreadsheet = SpreadsheetApp.create("Canadian Cyber Watch — Contact messages");
-    var sheet = spreadsheet.getSheets()[0];
-    sheet.setName("Messages");
+    spreadsheetId = spreadsheet.getId();
+    properties.setProperty("CONTACT_SPREADSHEET_ID", spreadsheetId);
+  }
+
+  var sheet = spreadsheet.getSheetByName("Messages");
+  if (!sheet) {
+    var sheets = spreadsheet.getSheets();
+    if (sheets.length === 1 && sheets[0].getLastRow() === 0) {
+      sheet = sheets[0];
+      sheet.setName("Messages");
+    } else {
+      sheet = spreadsheet.insertSheet("Messages");
+    }
+  }
+
+  if (sheet.getLastRow() === 0) {
     sheet.appendRow(["Received at", "Name", "Email", "Subject", "Message", "Delivery status"]);
     sheet.setFrozenRows(1);
     sheet.getRange(1, 1, 1, 6).setFontWeight("bold");
     sheet.autoResizeColumns(1, 6);
-    properties.setProperty("CONTACT_SPREADSHEET_ID", spreadsheet.getId());
   }
 
-  Logger.log("Contact notification recipient: " + recipient);
+  Logger.log("Contact notification recipient is configured.");
   Logger.log("Private response spreadsheet: " + spreadsheet.getUrl());
   Logger.log("Setup complete. Deploy this project as a web app.");
-  return {
-    recipient: recipient,
-    spreadsheetUrl: spreadsheet.getUrl()
-  };
+
+  return { spreadsheetUrl: spreadsheet.getUrl() };
 }
 
 function doGet() {
@@ -54,7 +66,7 @@ function doPost(event) {
   var parameters = event && event.parameter ? event.parameter : {};
   var token = String(parameters.token || "");
 
-  // A filled honeypot receives a generic response but is not processed.
+  // A filled honeypot receives a generic success response and is discarded.
   if (String(parameters.website || "").trim()) {
     return responsePage_(token, true, false);
   }
@@ -74,7 +86,7 @@ function doPost(event) {
     var subject = singleLine_(parameters.subject, 140);
     var message = multiLine_(parameters.message, 5000);
 
-    if (!name || !subject || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!name || !subject || !message || !isValidEmail_(email)) {
       throw new Error("Please provide valid contact details and a message.");
     }
 
@@ -83,9 +95,10 @@ function doPost(event) {
     }
 
     var properties = PropertiesService.getScriptProperties();
-    var recipient = properties.getProperty("CONTACT_RECIPIENT_EMAIL");
+    var recipient = String(properties.getProperty("CONTACT_RECIPIENT_EMAIL") || "").trim();
     var spreadsheetId = properties.getProperty("CONTACT_SPREADSHEET_ID");
-    if (!recipient || !spreadsheetId) {
+
+    if (!isValidEmail_(recipient) || !spreadsheetId) {
       throw new Error("The contact service has not been initialized. Run setupContactForm() in the Apps Script editor.");
     }
 
@@ -117,6 +130,7 @@ function doPost(event) {
       if (MailApp.getRemainingDailyQuota() < 1) {
         throw new Error("Daily email quota is exhausted.");
       }
+
       MailApp.sendEmail({
         to: recipient,
         subject: "[Canadian Cyber Watch] " + subject,
@@ -159,6 +173,7 @@ function isRateLimited_(email) {
   var cache = CacheService.getScriptCache();
   var key = "contact-rate-" + digestHex;
   var lock = LockService.getScriptLock();
+
   lock.waitLock(5000);
   try {
     var count = Number(cache.get(key) || "0");
@@ -172,6 +187,10 @@ function isRateLimited_(email) {
   }
 }
 
+function isValidEmail_(value) {
+  return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(String(value || ""));
+}
+
 function singleLine_(value, maxLength) {
   return String(value || "")
     .replace(/[\r\n\t]+/g, " ")
@@ -183,14 +202,14 @@ function singleLine_(value, maxLength) {
 function multiLine_(value, maxLength) {
   return String(value || "")
     .replace(/\r\n?/g, "\n")
-    .replace(/\u0000/g, "")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .trim()
     .slice(0, maxLength);
 }
 
 function safeSheetText_(value) {
   var text = String(value || "");
-  return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
+  return /^[\s\u00A0]*[=+\-@]/.test(text) ? "'" + text : text;
 }
 
 function responsePage_(token, ok, notified) {
