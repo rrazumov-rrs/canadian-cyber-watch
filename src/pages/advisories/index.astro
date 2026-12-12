@@ -10,7 +10,7 @@ const dateLabel = (value) => value ? new Date(value).toLocaleString("en-CA", { t
 <BaseLayout title="Advisories | Canadian Cyber Watch">
   <p class="eyebrow">Security advisories</p>
   <h1>Vulnerabilities & advisories</h1>
-  <p class="lede">New official alerts and exploited-vulnerability catalogue additions. Each item links to its issuing source; this stream is not a substitute for vendor or government remediation instructions.</p>
+  <p class="lede">Source-linked vulnerability notices and exploited-vulnerability catalogue updates. Routine notices stay in this technical feed rather than becoming standalone news articles. CISA catalogue entries are global vulnerability intelligence, not evidence of a Canadian incident or exploitation. Each item links to its issuing source; this feed is not a substitute for vendor or government remediation instructions.</p>
   <section style="margin-top:28px">
     {items.length ? <div class="report-grid">
       {items.map((item) => <article class="panel report-card">
