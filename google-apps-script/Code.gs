@@ -54,13 +54,14 @@ function doPost(event) {
   var parameters = event && event.parameter ? event.parameter : {};
   var token = String(parameters.token || "");
 
-  // A filled honeypot or implausibly fast automated submission is ignored.
+  // A filled honeypot receives a generic response but is not processed.
   if (String(parameters.website || "").trim()) {
     return responsePage_(token, true, false);
   }
+
   var startedAt = Number(parameters.startedAt || 0);
   if (!startedAt || Date.now() - startedAt < 900 || Date.now() - startedAt > 86400000) {
-    return responsePage_(token, true, false);
+    return responsePage_(token, false, false);
   }
 
   try {
@@ -120,11 +121,11 @@ function doPost(event) {
         to: recipient,
         subject: "[Canadian Cyber Watch] " + subject,
         body:
-          "A new message was submitted through Canadian Cyber Watch.\\n\\n" +
-          "Name: " + name + "\\n" +
-          "Email: " + email + "\\n" +
-          "Subject: " + subject + "\\n\\n" +
-          "Message:\\n" + message + "\\n",
+          "A new message was submitted through Canadian Cyber Watch.\n\n" +
+          "Name: " + name + "\n" +
+          "Email: " + email + "\n" +
+          "Subject: " + subject + "\n\n" +
+          "Message:\n" + message + "\n",
         replyTo: email,
         name: "Canadian Cyber Watch"
       });
@@ -202,9 +203,9 @@ function responsePage_(token, ok, notified) {
   }).replace(/</g, "\\u003c");
 
   var html =
-    "<!doctype html><html><head><meta charset=\\"utf-8\\"><title>Contact form response</title></head>" +
+    "<!doctype html><html><head><meta charset=\"utf-8\"><title>Contact form response</title></head>" +
     "<body><p>Submission response received.</p>" +
-    "<script>window.parent.postMessage(" + payload + ", \\"*\\");</script>" +
+    "<script>window.parent.postMessage(" + payload + ", \"*\");</script>" +
     "</body></html>";
 
   return HtmlService.createHtmlOutput(html)
