@@ -54,6 +54,16 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
   .panel { background:white; border:1px solid #e0e7ef; border-radius:14px; padding:24px; box-shadow:0 8px 28px rgba(20,39,61,.04); }
   .muted { color:#637489; }
   .pill { display:inline-block; border-radius:999px; padding:5px 10px; background:#eaf1f7; color:#425a72; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  .pill.tag { border:1px solid transparent; }
+  .pill.tag-data-breach { background:#fde8e8; color:#982f35; border-color:#f6c8ca; }
+  .pill.tag-service-disruption { background:#fff1d8; color:#83500b; border-color:#f3d9a8; }
+  .pill.tag-cyber-incident { background:#eee8ff; color:#563a91; border-color:#d8cdf6; }
+  .pill.tag-confirmed { background:#e2f4e8; color:#21643a; border-color:#c0e4cd; }
+  .pill.tag-officially-reported { background:#e6efff; color:#244c88; border-color:#c8d9f5; }
+  .pill.tag-media-reported { background:#f0eafa; color:#64458b; border-color:#ded0ef; }
+  .pill.tag-cyber-centre-alert { background:#e1f5f3; color:#075d61; border-color:#b8e4df; }
+  .pill.tag-known-exploited-vulnerability { background:#fff0df; color:#8d4a0b; border-color:#f1d2ad; }
+  .pill.tag-neutral { background:#edf1f5; color:#4b5b6b; border-color:#d7e0e8; }
   .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
   .report-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:22px; }
   .report-card h2 { margin:12px 0 8px; font-size:21px; }
