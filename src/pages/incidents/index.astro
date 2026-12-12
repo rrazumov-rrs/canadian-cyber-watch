@@ -36,7 +36,6 @@ const statusTagClass = (value) => ({
       <option value="">All provinces and territories</option>
       {["Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland and Labrador","Northwest Territories","Nova Scotia","Nunavut","Ontario","Prince Edward Island","Quebec","Saskatchewan","Yukon","Federal"].map((province) => <option value={province}>{province}</option>)}
     </select>
-    <label for="category-filter">Show alerts</label>
     <select id="category-filter" aria-label="Filter alerts by incident type">
       <option value="">All alerts ({records.length})</option>
       {incidentCategories.map((category) => <option value={category}>{categoryLabel(category)} ({records.filter((record) => record.category === category).length})</option>)}
