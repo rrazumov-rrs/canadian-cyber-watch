@@ -24,9 +24,9 @@ REQUIRED_ADVISORY_FIELDS = {
     "source_name", "source_url", "category", "confirmation_status",
 }
 ALLOWED_STATUS = {"confirmed", "officially-reported", "media-reported", "unverified"}
-# Incident alert types are extensible. New categories must use a lowercase kebab-case
-# slug; routine vulnerability notices still belong in the separate advisory feed.
-INCIDENT_CATEGORY_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# Incident and advisory categories are extensible lowercase kebab-case slugs.
+# Routine vulnerability notices belong in the separate advisory feed, not incidents.
+CATEGORY_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ALLOWED_INCIDENT_STATUS = {"confirmed", "officially-reported", "media-reported"}
 
 
@@ -94,7 +94,7 @@ def validate_incidents() -> int:
                 raise SystemExit(f"{incident_id}: {field} must be a non-empty string")
 
         category = record["category"]
-        if not non_empty_string(category) or not INCIDENT_CATEGORY_SLUG.fullmatch(category):
+        if not non_empty_string(category) or not CATEGORY_SLUG.fullmatch(category):
             raise SystemExit(
                 f"{incident_id}: category must be a lowercase kebab-case slug "
                 "(for example, data-breach or service-disruption); "
@@ -163,7 +163,7 @@ def validate_advisories() -> int:
         seen.add(advisory_id)
 
         category = record["category"]
-        if not non_empty_string(category) or not INCIDENT_CATEGORY_SLUG.fullmatch(category):
+        if not non_empty_string(category) or not CATEGORY_SLUG.fullmatch(category):
             raise SystemExit(
                 f"{advisory_id}: category must be a lowercase kebab-case slug"
             )
@@ -201,7 +201,7 @@ def validate_sources() -> int:
             seen.add(source_id)
             category = source.get("category")
             if category is not None and (
-                not non_empty_string(category) or not INCIDENT_CATEGORY_SLUG.fullmatch(category)
+                not non_empty_string(category) or not CATEGORY_SLUG.fullmatch(category)
             ):
                 raise SystemExit(
                     f"sources.json: {source_id} category must be a lowercase kebab-case slug"
