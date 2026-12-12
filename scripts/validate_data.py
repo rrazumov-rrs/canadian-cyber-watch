@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from datetime import datetime
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +24,9 @@ REQUIRED_ADVISORY_FIELDS = {
     "source_name", "source_url", "category", "confirmation_status",
 }
 ALLOWED_STATUS = {"confirmed", "officially-reported", "media-reported", "unverified"}
-# The incident register is for material events, not routine vulnerability notices.
-ALLOWED_INCIDENT_CATEGORIES = {"data-breach", "service-disruption", "cyber-incident"}
+# Incident alert types are extensible. New categories must use a lowercase kebab-case
+# slug; routine vulnerability notices still belong in the separate advisory feed.
+INCIDENT_CATEGORY_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ALLOWED_INCIDENT_STATUS = {"confirmed", "officially-reported", "media-reported"}
 
 
@@ -92,10 +94,11 @@ def validate_incidents() -> int:
                 raise SystemExit(f"{incident_id}: {field} must be a non-empty string")
 
         category = record["category"]
-        if category not in ALLOWED_INCIDENT_CATEGORIES:
+        if not non_empty_string(category) or not INCIDENT_CATEGORY_SLUG.fullmatch(category):
             raise SystemExit(
-                f"{incident_id}: category must be one of "
-                f"{sorted(ALLOWED_INCIDENT_CATEGORIES)}; routine vulnerability notices belong in advisories"
+                f"{incident_id}: category must be a lowercase kebab-case slug "
+                "(for example, data-breach or service-disruption); "
+                "routine vulnerability notices belong in advisories"
             )
 
         status = record["confirmation_status"]
