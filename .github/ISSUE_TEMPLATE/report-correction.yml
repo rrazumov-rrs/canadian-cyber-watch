@@ -1,0 +1,25 @@
+name: Report correction
+description: Request a factual correction or material update to a Canadian Cyber Watch report.
+title: "[Correction] "
+labels: ["editorial"]
+body:
+  - type: input
+    id: article
+    attributes:
+      label: Article or incident URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What should be corrected?
+      description: Include a source link supporting the correction.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Supporting source URL
+    validations:
+      required: true
