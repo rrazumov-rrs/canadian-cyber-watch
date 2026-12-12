@@ -183,6 +183,21 @@ def stable_id(source_id: str, external_id: str) -> str:
     return hashlib.sha256(raw).hexdigest()[:24]
 
 
+
+def record_fingerprint(record: dict) -> str:
+    """Hash only fields whose changes should create an updated public record."""
+    relevant = {
+        key: record.get(key)
+        for key in (
+            "title", "url", "published_at", "summary", "category",
+            "identifiers", "vendor", "product", "vulnerability_name",
+            "required_action", "due_date", "known_ransomware_campaign_use",
+        )
+    }
+    payload = json.dumps(relevant, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def read_json(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -231,22 +246,43 @@ def main() -> int:
             successful_sources += 1
             for record in records:
                 item_id = stable_id(record["source_id"], record["external_id"])
-                if item_id in seen:
-                    continue
-
-                # On first deployment, seed historical records without publishing
-                # the entire back catalogue. Future additions are delta-published.
-                seen[item_id] = now.isoformat().replace("+00:00", "Z")
+                fingerprint = record_fingerprint(record)
                 timestamp = record.get("published_at")
                 parsed_timestamp = datetime.fromisoformat(timestamp.replace("Z", "+00:00")) if timestamp else None
-                if parsed_timestamp is not None and parsed_timestamp < cutoff:
-                    continue
+                prior = seen.get(item_id)
+                first_seen = now.isoformat().replace("+00:00", "Z")
+
+                if prior is None:
+                    # On first deployment, seed historical records without publishing
+                    # the entire back catalogue.
+                    if parsed_timestamp is not None and parsed_timestamp < cutoff:
+                        seen[item_id] = {"fingerprint": fingerprint, "first_seen_at": first_seen}
+                        continue
+                    record["change_type"] = "new"
+                else:
+                    prior_fingerprint = prior.get("fingerprint") if isinstance(prior, dict) else None
+                    prior_first_seen = prior.get("first_seen_at") if isinstance(prior, dict) else str(prior)
+                    if prior_fingerprint == fingerprint:
+                        continue
+                    # Existing source entries are republished only when relevant
+                    # source fields change. Preserve the original first-seen time.
+                    record["change_type"] = "material_update" if prior_fingerprint else "new"
+                    first_seen = prior_first_seen or first_seen
+                    old_record = existing.get(item_id, {})
+                    history = list(old_record.get("history", []))
+                    history.append({
+                        "date": now.isoformat().replace("+00:00", "Z"),
+                        "note": "Material source-field change detected; record refreshed from issuing source."
+                    })
+                    record["history"] = history
+                    record["updated_at"] = now.isoformat().replace("+00:00", "Z")
 
                 record["id"] = item_id
-                record["first_seen_at"] = now.isoformat().replace("+00:00", "Z")
-                record["published_at"] = timestamp or record["first_seen_at"]
+                record["first_seen_at"] = first_seen
+                record["published_at"] = timestamp or first_seen
                 record["date_added"] = timestamp[:10] if timestamp else None
                 record["source_type"] = "official"
+                seen[item_id] = {"fingerprint": fingerprint, "first_seen_at": first_seen}
                 new_items.append(record)
         except (urllib.error.URLError, TimeoutError, ValueError, ET.ParseError, json.JSONDecodeError, KeyError) as exc:
             failures.append({"source_id": source.get("id", "unknown"), "error": str(exc)[:300]})
