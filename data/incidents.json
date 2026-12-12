@@ -1,1 +1,388 @@
-[]
+[
+  {
+    "id": "interac-data-security-incident-2026",
+    "title": "Interac Discloses Unauthorized Access to Administrative Reporting Tools",
+    "summary": "Interac says an unauthorized party accessed non-critical administrative reporting tools on November 23, 2026. The company estimates the information related to fewer than 3,600 financial-institution customers and fewer than 4,300 financial-institution employees; accessed information included basic contact details. Interac says the incident was contained within 24 hours and that Interac Debit, Interac e-Transfer, Interac Verified and other customer-facing services were not affected.",
+    "organization": "Interac",
+    "province": "Federal",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-05T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "Interac statement on data security incident (December 5, 2026)",
+        "url": "https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/"
+      },
+      {
+        "title": "Global News — Interac says some customer data was exposed in AI-assisted cyberattack",
+        "url": "https://globalnews.ca/news/12181781/interac-ai-cyberattack/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-23",
+        "note": "Interac says it detected the data security incident on this date."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "Interac publicly disclosed the incident and described the affected administrative tools and approximate upper bounds for affected groups."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Added to the incident register after review of Interac's statement. No impact to customer-facing payment and verification services is reported."
+      }
+    ]
+  },
+  {
+    "id": "ircc-access-card-system-breach-2026",
+    "title": "IRCC Confirms Breach of Employee Access-Card System Affecting About 18,000 People",
+    "summary": "Immigration, Refugees and Citizenship Canada confirmed to CBC News that it became aware of a breach of the system used to manage and issue employee access cards on November 5, 2026. CBC reported, citing an internal departmental memo, that names, ID-card photographs, dates of birth and security levels were among the information exposed for about 18,000 cardholders. IRCC said affected cardholders were notified and that the incident is separate from the Global Affairs Canada NEXCOL breach.",
+    "organization": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "province": "Federal",
+    "category": "data-breach",
+    "confirmation_status": "officially-reported",
+    "first_seen_at": "2026-12-04T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "CBC News — Hack of Immigration Department's access card system compromises data of 18,000 workers",
+        "url": "https://www.cbc.ca/news/politics/cyber-attack-immigration-refugees-citizenship-canada-9.7449183"
+      },
+      {
+        "title": "The Canadian Press / CityNews — Immigration department says personal data of about 18,000 people hit by cyberattack",
+        "url": "https://vancouver.citynews.ca/2026/12/07/immigration-department-says-personal-data-of-about-18000-people-hit-by-cyberattack/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-05",
+        "note": "IRCC told CBC News that it became aware of the access-card system incident on this date."
+      },
+      {
+        "date": "2026-12-04",
+        "note": "CBC News reported IRCC's confirmation of the breach and the approximate number of affected cardholders."
+      },
+      {
+        "date": "2026-12-07",
+        "note": "The Canadian Press reported that the department confirmed the incident and said affected people had been notified."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Added to the register as a separate incident; IRCC says it is unrelated to the Global Affairs Canada breach."
+      }
+    ]
+  },
+  {
+    "id": "doordash-customer-information-incident-2026",
+    "title": "DoorDash Confirms Unauthorized Access to Customer Contact and Delivery Information",
+    "summary": "DoorDash says unauthorized actors used automated AI tools to access user information during an incident discovered in November 2026. The company says the affected information was predominantly names, email addresses, phone numbers and delivery addresses or drop-off locations. DoorDash says no full bank-account information, payment-card information or passwords were accessed, affected users were notified, and the unauthorized access was shut down and the systems patched. The number of affected Canadian accounts has not been disclosed.",
+    "organization": "DoorDash",
+    "province": "Federal",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-03T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "DoorDash Help Centre — What to know about a recent DoorDash security incident",
+        "url": "https://help.doordash.com/en-ca/consumers/article/november-2026-security-incident"
+      },
+      {
+        "title": "CityNews — DoorDash says some customer information breached in cybersecurity incident",
+        "url": "https://toronto.citynews.ca/2026/12/03/doordash-says-some-customer-information-breached-in-cybersecurity-incident/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-10-22",
+        "note": "DoorDash's public explanation identifies October 22 to November 25 as the period during which information was accessed."
+      },
+      {
+        "date": "2026-11-25",
+        "note": "End of the access period identified in DoorDash's public explanation."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "DoorDash's statement and Canadian media reporting disclosed the incident and the types of information involved."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Reviewed against DoorDash's Canadian Help Centre notice. The number of affected Canadian accounts remains undisclosed."
+      }
+    ]
+  },
+  {
+    "id": "globe-and-mail-customer-contact-data-incident-2026",
+    "title": "The Globe and Mail Reports Unauthorized Access to Subscriber Contact Information",
+    "summary": "The Globe and Mail told subscribers that an unauthorized third party accessed an internal system containing customer contact information on November 22, 2026. The Canadian Press reported that the information included some subscribers' names, email addresses, phone numbers, cities and postal codes. The company said payment-card numbers and passwords were not affected. The number of affected subscribers has not been disclosed.",
+    "organization": "The Globe and Mail",
+    "province": "Federal",
+    "category": "data-breach",
+    "confirmation_status": "media-reported",
+    "first_seen_at": "2026-12-03T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "The Canadian Press / CityNews — Globe and Mail says customers' contact info exposed in recent cybersecurity breach",
+        "url": "https://toronto.citynews.ca/2026/12/03/globe-and-mail-says-customers-contact-info-exposed-in-recent-cybersecurity-breach/"
+      },
+      {
+        "title": "Global News — The Globe and Mail says some customer data was impacted in hack",
+        "url": "https://globalnews.ca/news/12177583/globe-and-mail-data-breach/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-22",
+        "note": "The Globe and Mail's subscriber notice, as reported by The Canadian Press, identifies this as the date of unauthorized access."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The Globe and Mail notified subscribers and the incident was reported by The Canadian Press and other outlets."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Added to the register. The affected-subscriber count has not been publicly disclosed in the sources reviewed."
+      }
+    ]
+  },
+  {
+    "id": "caf-recruitment-portal-precautionary-shutdown-2026",
+    "title": "Canadian Armed Forces Recruitment Portal Taken Offline as a Precaution; No Data Breach Found",
+    "summary": "The Canadian Centre for Cyber Security said the government took the Canadian Armed Forces recruitment portal offline as a precaution after suspicious activity was detected. Further analysis found that no data breach had occurred. National Defence later referred to a recent cyber incident affecting Defence recruitment websites. This entry records the precautionary service interruption, not a confirmed data compromise.",
+    "organization": "Canadian Armed Forces recruitment portal",
+    "province": "Federal",
+    "category": "service-disruption",
+    "confirmation_status": "officially-reported",
+    "first_seen_at": "2026-12-03T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "Canadian Centre for Cyber Security — Update on Canada's Cyber Security Environment (December 3, 2026)",
+        "url": "https://www.cyber.gc.ca/en/news-events/update-canadas-cyber-security-environment"
+      },
+      {
+        "title": "National Defence — DM/CDS Message: Strengthening cyber security accountability across Defence (December 7, 2026)",
+        "url": "https://www.canada.ca/en/department-national-defence/maple-leaf/defence/2026/12/dm-cds-message.html"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "note": "The Cyber Centre publicly described the precautionary shutdown and said subsequent analysis found no data breach."
+      },
+      {
+        "date": "2026-12-07",
+        "note": "National Defence referred to a recent cyber incident affecting Defence recruitment websites."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Added as a service-disruption record only. It is not classified as a data breach."
+      }
+    ]
+  },
+  {
+    "id": "global-affairs-nexcol-breach-2026",
+    "title": "Global Affairs Canada Confirms NEXCOL Breach Affecting About 4,600 People and Organizations",
+    "summary": "Global Affairs Canada says it became aware of a cyber security breach involving its New Export Controls Online (NEXCOL) system on November 25, 2026. NEXCOL services were temporarily taken offline and restored on November 28. In a December 2 update, the department said approximately 4,600 individuals or organizations and approximately 125,000 documents were affected, and that affected parties had been contacted. The department and Cyber Centre describe the incident as contained; no threat actor has been publicly identified.",
+    "organization": "Global Affairs Canada — New Export Controls Online (NEXCOL)",
+    "province": "Federal",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-11-30T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "Global Affairs Canada — Statement by Minister of Foreign Affairs on cyber security breach (November 30, 2026)",
+        "url": "https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html"
+      },
+      {
+        "title": "Global Affairs Canada — Update on the Global Affairs Canada Cyber Security Breach (December 2, 2026)",
+        "url": "https://www.canada.ca/en/global-affairs/news/2026/12/update-on-the-global-affairs-canada-cyber-security-breach.html"
+      },
+      {
+        "title": "Canadian Centre for Cyber Security — Update on Canada's Cyber Security Environment (December 3, 2026)",
+        "url": "https://www.cyber.gc.ca/en/news-events/update-canadas-cyber-security-environment"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-25",
+        "note": "Global Affairs Canada says it became aware of the breach involving NEXCOL on this date."
+      },
+      {
+        "date": "2026-11-28",
+        "note": "Global Affairs Canada says NEXCOL services were safely restored after temporary protective downtime."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "The Minister of Foreign Affairs publicly disclosed the breach."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "Global Affairs Canada reported approximately 4,600 affected individuals or organizations and approximately 125,000 affected documents."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Reviewed against the latest Global Affairs Canada statement and Cyber Centre update. The department says affected parties were notified."
+      }
+    ]
+  },
+  {
+    "id": "easydns-customer-data-breach-2026",
+    "title": "easyDNS Discloses AWS Account Intrusion and Exposure of Customer Data",
+    "summary": "easyDNS says it discovered an unauthorized login to its AWS account on November 26, 2026, followed by misuse of some customer-supplied AWS keys stored for its easyRoute53 integration. The company says affected customer information varied and could include contact and limited billing details; easyMail users may also have had unsalted SHA-256 password hashes exposed. easyDNS says full credit-card numbers, control-panel passwords, REST API keys and dynamic-DNS tokens were not exposed. Its post described containment work and service changes, while its November 30 update described an improved password-hashing configuration for easyMail.",
+    "organization": "easyDNS Technologies",
+    "province": "Ontario",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-11-27T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "easyDNS — easyDNS Data Breach (November 27, 2026; updated November 30)",
+        "url": "https://easydns.com/blog/2026/11/27/easydns-data-breach/"
+      },
+      {
+        "title": "easyDNS — Blog and security notices",
+        "url": "https://easydns.com/blog/category/alerts/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-26",
+        "note": "easyDNS says it became aware of an unauthorized login to its AWS account and reports of customer-supplied AWS keys being misused."
+      },
+      {
+        "date": "2026-11-27",
+        "note": "The company publicly disclosed the data exposure and described the types of information that could be affected."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "easyDNS posted an update describing remediation steps, including a changed easyMail password-hashing configuration."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Added to the register using the company's own incident disclosure. The company's investigation and post-mortem were still described as ongoing in its initial notice."
+      }
+    ]
+  },
+  {
+    "id": "bell-customer-information-breach-2026",
+    "title": "Bell Discloses Unauthorized Access to an Internal System Containing Customer Information",
+    "summary": "Bell says an unknown party gained unauthorized access to an internal system on November 17, 2026. The information that may have been affected includes customer names, mailing addresses, phone numbers, email addresses and account details such as account number, products and the date and amount of the last payment. Bell says credit-card and bank-account information were not affected, that it removed the unauthorized party, and that it engaged the RCMP's cybercrime unit to investigate.",
+    "organization": "Bell Canada",
+    "province": "Federal",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-11-21T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "Bell — Important Cyber Security Update",
+        "url": "https://www.bell.ca/Residential_services/cybernotice"
+      },
+      {
+        "title": "Bell — Important Cyber Security Update for PC Mobile and no name services",
+        "url": "https://www.bell.ca/Residential_services/cyberupdate"
+      },
+      {
+        "title": "Bell Business — Important Cyber Security Update",
+        "url": "https://business.bell.ca/shop/medium-large/cybersecurity/cybernotice"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-17",
+        "note": "Bell identifies this as the date an unknown party gained unauthorized access to an internal system."
+      },
+      {
+        "date": "2026-11-21",
+        "note": "The incident was publicly reported and Bell's customer-facing security notice became available."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Reviewed against Bell's current notice. Bell says credit-card and bank-account information were not affected and the RCMP cybercrime unit was engaged."
+      }
+    ]
+  },
+  {
+    "id": "staples-print-customer-data-breach-2026",
+    "title": "Staples Canada Confirms Breach of Staples Print Website",
+    "summary": "Staples Canada said an unknown party gained unauthorized access to staplesprint.ca between November 1 and November 5, 2026. The company told customers that affected information included names, email addresses, shipping and billing addresses, order summaries and encrypted passwords. Staples said no financial information was exposed, that it secured affected accounts, and that impacted customers would be prompted to reset passwords.",
+    "organization": "Staples Canada — Staples Print",
+    "province": "Federal",
+    "category": "data-breach",
+    "confirmation_status": "officially-reported",
+    "first_seen_at": "2026-11-20T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "Global News — Staples customers' personal information compromised in website hack",
+        "url": "https://globalnews.ca/news/12160464/staples-print-hack/"
+      },
+      {
+        "title": "The Canadian Press / CityNews — Staples Canada says customer information accessed in data breach",
+        "url": "https://toronto.citynews.ca/2026/11/21/staples-canada-says-customer-information-accessed-in-data-breach/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-01",
+        "note": "Start of the access period identified by Staples in its customer communication."
+      },
+      {
+        "date": "2026-11-05",
+        "note": "End of the access period identified by Staples in its customer communication."
+      },
+      {
+        "date": "2026-11-20",
+        "note": "Global News reported the incident and information provided by a Staples spokesperson."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Added to the register using company statements quoted by Global News and The Canadian Press."
+      }
+    ]
+  },
+  {
+    "id": "kpmg-canada-client-tax-document-breach-2026",
+    "title": "KPMG Canada Confirms Unauthorized Access to Some Client Tax Documents",
+    "summary": "KPMG Canada confirmed that a third party gained unauthorized access to some client tax documents in a cybersecurity incident disclosed on November 18, 2026. The firm said it contained the incident, secured its systems and was contacting affected clients. KPMG has not disclosed how many clients or files were affected or how the intrusion occurred. Its spokesperson said ongoing monitoring had not found the affected information available online or being misused.",
+    "organization": "KPMG Canada",
+    "province": "Federal",
+    "category": "data-breach",
+    "confirmation_status": "officially-reported",
+    "first_seen_at": "2026-11-18T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "sources": [
+      {
+        "title": "Reuters — KPMG Canada confirms cyber incident, unauthorized access to some clients' tax documents",
+        "url": "https://www.reuters.com/world/americas/client-files-kpmg-canada-compromised-data-breach-globe-mail-reports-2026-11-18/"
+      },
+      {
+        "title": "Global News / The Canadian Press — KPMG Canada says client documents accessed in cybersecurity breach",
+        "url": "https://globalnews.ca/news/12157485/kpmg-canada-breach/"
+      },
+      {
+        "title": "Bloomberg — KPMG Canada Clients' Tax Data Accessed Amid Spate of Hacks",
+        "url": "https://news.bloomberglaw.com/daily-tax-report/kpmg-canada-clients-tax-data-accessed-amid-spate-of-hacks"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-18",
+        "note": "KPMG Canada's confirmation was reported by Reuters and other media. The firm said it had contained the incident and was contacting affected clients."
+      },
+      {
+        "date": "2026-11-19",
+        "note": "Further Canadian Press reporting reiterated that the firm had not provided the scope or nature of the incident."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "Added to the register. No public affected-client or file count was located in the sources reviewed."
+      }
+    ]
+  }
+]
