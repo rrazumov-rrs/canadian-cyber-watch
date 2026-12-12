@@ -12,7 +12,7 @@
     "first_seen_at": "2026-12-12T02:43:12.317201Z",
     "updated_at": "2026-12-12T02:43:12.317201Z",
     "review_status": "rejected",
-    "review_note": "Main page for the incident site"
+    "review_note": "Rejected as an incident candidate because this is an IPC collection/index page rather than a distinct event. Use it as a discovery source and assess each linked case separately."
   },
   {
     "id": "f7e0f634b1d6ffd6ce56cdb8",
@@ -57,7 +57,7 @@
     "first_seen_at": "2026-12-12T02:43:12.317201Z",
     "updated_at": "2026-12-12T02:43:12.317201Z",
     "review_status": "rejected",
-    "review_note": "Rejected for the current cyber-incident register. The IPC describes an accidental disclosure caused by human error when 476 recipients were placed in the visible To field of a ferry-service email. No cyberattack, unauthorized system access, or cyber-related service disruption is established. Retain as a privacy-governance reference, not a cyber incident."
+    "review_note": "Rejected for the cyber-incident register. The IPC describes an accidental email disclosure caused by human error, with no cyberattack or unauthorized system access established. Retained in the separate privacy register as a confirmed accidental disclosure."
   },
   {
     "id": "b4a760ebda601445d0530481",
@@ -71,8 +71,8 @@
     "category": "privacy-regulator-update",
     "first_seen_at": "2026-12-12T02:43:12.317201Z",
     "updated_at": "2026-12-12T02:43:12.317201Z",
-    "review_status": "rejected",
-    "review_note": "Not current incident, fallout of previous incident"
+    "review_status": "accepted",
+    "review_note": "Accepted for the separate privacy register as an unauthorized-access / insider-misuse regulatory finding, not as a cyberattack. Added as PHIPA Decision 353; IPC summary published November 2, 2026. The public summary does not specify an affected-person count."
   },
   {
     "id": "3bad4b46e386ead3b0832f1a",
@@ -86,7 +86,7 @@
     "category": "privacy-regulator-update",
     "first_seen_at": "2026-12-12T02:43:12.317201Z",
     "updated_at": "2026-12-12T02:43:12.317201Z",
-    "review_status": "rejected",
-    "review_note": "Not current incident, fallout of previous incident"
+    "review_status": "accepted",
+    "review_note": "Accepted for a follow-up editorial report, not as a new incident. The OPC's December 10, 2026 release says PowerSchool fulfilled its July 2025 letter-of-commitment measures and the OPC's follow-up is concluded. The underlying December 2024 cyberattack remains a single incident."
   }
 ]
