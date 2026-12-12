@@ -297,7 +297,7 @@ def keyword_match(text: str, keywords: list[str]) -> bool:
 def parse_research_page(source: dict) -> list[dict]:
     """Monitor a public listing page by title links; matches are review leads only."""
     allowed_host = source.get("allowed_host")
-    if not non_empty_string(allowed_host):
+    if not isinstance(allowed_host, str) or not allowed_host.strip():
         raise ValueError(f"Missing allowed_host for research page {source.get('id', 'unknown')}")
     parser = ResearchPageLinks()
     parser.feed(fetch_bytes(source["url"]).decode("utf-8", errors="replace"))
