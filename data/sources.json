@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "editorial_policy": {
+    "primary_sources_first": true,
+    "require_at_least_one_source_url": true,
+    "publish_only_material_changes": true,
+    "hold_high_impact_unverified_claims": true,
+    "distinguish_official_confirmation_from_media_reporting": true
+  },
+  "sources": []
+}
