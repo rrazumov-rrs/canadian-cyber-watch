@@ -41,6 +41,6 @@ No license has been selected. Until one is added, default copyright rules apply.
 
 ## About page contact form
 
-The personal About page reads the GitHub Actions repository variable `PUBLIC_CONTACT_EMAIL` at build time. Set it under Settings → Secrets and variables → Actions → Variables. This address is public in the generated static site because the form uses a `mailto:` link.
+The Contact me page reads the GitHub Actions repository variable `PUBLIC_CONTACT_EMAIL` at build time. Set it under Settings → Secrets and variables → Actions → Variables. This address is public in the generated static site because the form uses a `mailto:` link.
 
-The contact form opens the visitor's configured email application with the message prefilled. It does not send or store messages on the website server. A hosted form service would be needed for direct server-side delivery.
+The contact form on the Contact me page opens the visitor's configured email application with the message prefilled. It does not send or store messages on the website server. A hosted form service would be needed for direct server-side delivery.
