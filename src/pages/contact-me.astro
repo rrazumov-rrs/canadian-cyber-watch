@@ -111,13 +111,27 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
     responseTimeout = window.setTimeout(() => {
       if (submitButton && status) {
         submitButton.disabled = false;
-        status.textContent = "No confirmation was received. Your message may still have been processed. Check again before submitting a duplicate.";
+        status.textContent = "No confirmation was received after 45 seconds. The message may still have been saved. Check your Google Sheet and Apps Script Executions before trying again.";
       }
-    }, 20000);
+    }, 45000);
   });
 
   window.addEventListener("message", (event: MessageEvent) => {
-    if (!responseFrame || event.source !== responseFrame.contentWindow) return;
+    // HtmlService runs inside Google's own sandbox iframe. Its response can
+    // originate from a nested Google frame, so validate the Google origin and
+    // one-time token rather than requiring the outer iframe as event.source.
+    let senderHost = "";
+    try {
+      senderHost = new URL(event.origin).hostname.toLowerCase();
+    } catch {
+      return;
+    }
+    const trustedGoogleOrigin =
+      senderHost === "script.google.com" ||
+      senderHost === "script.googleusercontent.com" ||
+      senderHost.endsWith(".script.googleusercontent.com");
+    if (!trustedGoogleOrigin) return;
+
     const data = event.data as { type?: string; token?: string; ok?: boolean; notified?: boolean } | null;
     if (!data || data.type !== "ccw-contact-form-response" || data.token !== activeToken) return;
 
