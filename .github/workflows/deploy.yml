@@ -35,7 +35,7 @@ jobs:
         run: python3 scripts/validate_data.py
       - name: Build Astro site
         env:
-          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
+          PUBLIC_GOOGLE_APPS_SCRIPT_URL: \${{ vars.PUBLIC_GOOGLE_APPS_SCRIPT_URL }}
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v6
@@ -53,7 +53,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
