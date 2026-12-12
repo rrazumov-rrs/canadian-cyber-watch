@@ -20,7 +20,7 @@ const dateLabel = (value) => value ? new Date(value).toLocaleString("en-CA", { t
         {item.identifiers?.length > 0 && <p class="meta">Identifiers: {item.identifiers.join(", ")}</p>}
         {item.vendor && <p class="meta">Vendor: {item.vendor}{item.product ? ` · Product: ${item.product}` : ""}</p>}
         {item.required_action && <p><strong>Issuing authority's required action:</strong> {item.required_action}</p>}
-        <p class="meta">{item.source_name} · {dateLabel(item.published_at)}</p>
+        <p class="meta"><a href={item.source_url} target="_blank" rel="noopener noreferrer">{item.source_name}</a> · {dateLabel(item.published_at)}{item.change_type === "material_update" ? " · Material source update" : ""}</p>
       </article>)}
     </div> : <section class="panel">
       <span class="pill">Collector configured</span>
