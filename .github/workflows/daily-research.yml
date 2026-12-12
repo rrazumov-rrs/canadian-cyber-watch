@@ -1,6 +1,12 @@
 name: Daily official-source collection
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daily-research.yml"
+      - "scripts/collect_sources.py"
+      - "data/sources.json"
   schedule:
     # Run at 8:17 AM America/Toronto in both EST and EDT.
     # The collector checks the local hour and skips the alternate UTC run.
@@ -27,13 +33,13 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Collect new official advisories
+      - name: Collect scheduled official advisories
         if: github.event_name == 'schedule'
         run: python3 scripts/collect_sources.py --timezone America/Toronto --target-hour 8
-      - name: Run collection on demand
-        if: github.event_name == 'workflow_dispatch'
+      - name: Collect for manual or source-code validation run
+        if: github.event_name != 'schedule'
         run: python3 scripts/collect_sources.py --force
-      - name: Commit new records
+      - name: Commit new or materially updated records
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
