@@ -41,7 +41,7 @@ const areas = [
     </div> : <section class="panel" style="margin-top:18px">
       <span class="pill">Launch foundation</span>
       <h2>Reporting pipeline is being configured</h2>
-      <p class="muted">No reports have been published yet. We will not display invented or unverified placeholder incidents. Published reports will include source links, confirmation status, and update history.</p>
+      <p class="muted">No original reports are currently published. Standalone articles are added only when a material development meets the editorial verification standard.</p>
     </section>}
   </section>
 
@@ -63,7 +63,7 @@ const areas = [
           <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a></h3>
           <p class="meta">{item.source_name} · {advisoryDate(item.published_at)}</p>
         </div>
-        {item.summary && <p class="muted advisory-summary">{item.summary}</p>}
+        {item.summary && <p class="muted advisory-summary">{item.summary.length > 240 ? `${item.summary.slice(0, 237).trimEnd()}…` : item.summary}</p>}
       </article>)}
     </div> : <section class="panel">
       <h3>No advisory notices are currently available.</h3>
