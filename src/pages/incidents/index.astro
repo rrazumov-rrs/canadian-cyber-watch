@@ -8,6 +8,12 @@ const records = [...incidents].sort((a, b) =>
 const dateLabel = (value) => value
   ? new Date(value).toLocaleDateString("en-CA", { timeZone: "UTC", dateStyle: "medium" })
   : "Date not supplied";
+const incidentCategories = [...new Set(records.map((record) => record.category).filter(Boolean))].sort();
+const categoryLabel = (value) => ({
+  "data-breach": "Data breach alerts",
+  "service-disruption": "Service disruption alerts",
+  "cyber-incident": "Other cyber-incident alerts"
+}[value] ?? value.replaceAll("-", " "));
 const categoryTagClass = (value) => ({
   "data-breach": "tag-data-breach",
   "service-disruption": "tag-service-disruption",
@@ -30,11 +36,10 @@ const statusTagClass = (value) => ({
       <option value="">All provinces and territories</option>
       {["Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland and Labrador","Northwest Territories","Nova Scotia","Nunavut","Ontario","Prince Edward Island","Quebec","Saskatchewan","Yukon","Federal"].map((province) => <option value={province}>{province}</option>)}
     </select>
-    <select id="category-filter" aria-label="Filter by incident category">
-      <option value="">All incident types</option>
-      <option value="data-breach">Data breaches</option>
-      <option value="service-disruption">Service disruptions</option>
-      <option value="cyber-incident">Other cyber incidents</option>
+    <label for="category-filter">Show alerts</label>
+    <select id="category-filter" aria-label="Filter alerts by incident type">
+      <option value="">All alerts ({records.length})</option>
+      {incidentCategories.map((category) => <option value={category}>{categoryLabel(category)} ({records.filter((record) => record.category === category).length})</option>)}
     </select>
     <select id="status-filter" aria-label="Filter by confirmation status">
       <option value="">All confirmation statuses</option>
@@ -43,7 +48,8 @@ const statusTagClass = (value) => ({
       <option value="media-reported">Media reported</option>
     </select>
   </div>
-  <p class="meta" id="incident-count" aria-live="polite">{records.length} incident record(s)</p>
+  <p class="meta" id="incident-count" aria-live="polite">Showing all {records.length} alerts</p>
+  <p class="muted" id="incident-empty" hidden>No alerts match the selected filters.</p>
 
   {records.length === 0 ? <section class="panel"><span class="pill">No records yet</span><h2>Register is ready for verified records</h2><p class="muted">No incidents have been added to the public register. Entries are added only when there is sufficient source material to describe the event responsibly.</p></section> : <div id="incident-list" class="report-grid">
     {records.map((incident) => <article class="panel report-card incident-card" data-search={`${incident.title} ${incident.organization} ${incident.category} ${incident.summary} ${incident.sources.map((source) => source.title).join(" ")}`.toLowerCase()} data-province={incident.province} data-status={incident.confirmation_status} data-category={incident.category}>
@@ -67,6 +73,7 @@ const statusTagClass = (value) => ({
     const category = document.querySelector("#category-filter");
     const cards = [...document.querySelectorAll(".incident-card")];
     const count = document.querySelector("#incident-count");
+    const emptyMessage = document.querySelector("#incident-empty");
     function applyFilters() {
       const term = search?.value.trim().toLowerCase() ?? "";
       const selectedProvince = province?.value ?? "";
@@ -81,7 +88,8 @@ const statusTagClass = (value) => ({
         card.hidden = !matches;
         if (matches) visible += 1;
       }
-      if (count) count.textContent = `${visible} matching incident record(s)`;
+      if (count) count.textContent = `Showing ${visible} of ${cards.length} alerts`;
+      if (emptyMessage) emptyMessage.hidden = visible !== 0;
     }
     search?.addEventListener("input", applyFilters);
     province?.addEventListener("change", applyFilters);
@@ -91,6 +99,7 @@ const statusTagClass = (value) => ({
 
 <style>
   .incident-labels { display:flex; flex-wrap:wrap; gap:7px; }
+  .incident-card[hidden] { display:none; }
   .incident-sources { margin:14px 0 0; padding-left:18px; font-size:12px; line-height:1.55; }
   .incident-sources li + li { margin-top:5px; }
   .incident-sources a { color:#087f91; text-decoration:underline; text-underline-offset:2px; }
