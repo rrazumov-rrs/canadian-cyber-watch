@@ -21,7 +21,7 @@ This project powers the Contact me form on Canadian Cyber Watch. It sends submit
 5. Review Google's authorization prompt and allow the script to create a spreadsheet and send email notifications.
 6. Check the execution log. The setup function reports the private response spreadsheet URL it created. Open it from your Google account and keep it private.
 
-The script does not read your Gmail inbox. It only uses Google's mail-sending service to notify you about incoming form submissions. The sender's email is placed in the notification's Reply-To field so you can reply directly. The response page posts its one-time result token to the top-level Canadian Cyber Watch page because Apps Script HTML Service runs inside Google's own sandbox iframe.
+The script does not read your Gmail inbox. It only uses Google's mail-sending service to notify you about incoming form submissions. The sender's email is placed in the notification's Reply-To field so you can reply directly. The website submits the form into a new browser tab, where Apps Script displays a visible success or failure result. It does not embed the Apps Script web app in a hidden iframe.
 
 ## 3. Deploy as a public web app
 
