@@ -23,6 +23,9 @@ REQUIRED_ADVISORY_FIELDS = {
     "source_name", "source_url", "category", "confirmation_status",
 }
 ALLOWED_STATUS = {"confirmed", "officially-reported", "media-reported", "unverified"}
+# The incident register is for material events, not routine vulnerability notices.
+ALLOWED_INCIDENT_CATEGORIES = {"data-breach", "service-disruption", "cyber-incident"}
+ALLOWED_INCIDENT_STATUS = {"confirmed", "officially-reported", "media-reported"}
 
 
 def read_json(path: Path):
@@ -52,6 +55,18 @@ def is_http_url(value) -> bool:
         return False
 
 
+def parse_iso_datetime(value, label: str) -> datetime:
+    if not non_empty_string(value):
+        raise SystemExit(f"{label} must be a non-empty ISO 8601 timestamp")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise SystemExit(f"{label} is not a valid ISO 8601 timestamp") from exc
+    if parsed.tzinfo is None:
+        raise SystemExit(f"{label} must include a timezone")
+    return parsed
+
+
 def validate_incidents() -> int:
     records = read_json(INCIDENTS)
     if not isinstance(records, list):
@@ -72,19 +87,54 @@ def validate_incidents() -> int:
             raise SystemExit(f"Duplicate incident id: {incident_id}")
         seen.add(incident_id)
 
-        if record["confirmation_status"] not in ALLOWED_STATUS:
-            raise SystemExit(f"{incident_id}: invalid confirmation_status")
-        if not isinstance(record["sources"], list) or not record["sources"]:
+        for field in ("title", "summary", "organization", "province"):
+            if not non_empty_string(record.get(field)):
+                raise SystemExit(f"{incident_id}: {field} must be a non-empty string")
+
+        category = record["category"]
+        if category not in ALLOWED_INCIDENT_CATEGORIES:
+            raise SystemExit(
+                f"{incident_id}: category must be one of "
+                f"{sorted(ALLOWED_INCIDENT_CATEGORIES)}; routine vulnerability notices belong in advisories"
+            )
+
+        status = record["confirmation_status"]
+        if status not in ALLOWED_INCIDENT_STATUS:
+            raise SystemExit(
+                f"{incident_id}: incident register does not accept {status!r}; "
+                "use confirmed, officially-reported, or media-reported records only"
+            )
+
+        first_seen = parse_iso_datetime(record["first_seen_at"], f"{incident_id}.first_seen_at")
+        updated = parse_iso_datetime(record["updated_at"], f"{incident_id}.updated_at")
+        if updated < first_seen:
+            raise SystemExit(f"{incident_id}: updated_at cannot be earlier than first_seen_at")
+
+        sources = record["sources"]
+        if not isinstance(sources, list) or not sources:
             raise SystemExit(f"{incident_id}: at least one source is required")
-
-        for source in record["sources"]:
+        for source_index, source in enumerate(sources):
             if not isinstance(source, dict) or not non_empty_string(source.get("title")):
-                raise SystemExit(f"{incident_id}: every source needs a title")
+                raise SystemExit(f"{incident_id}: source {source_index} needs a title")
             if not is_http_url(source.get("url")):
-                raise SystemExit(f"{incident_id}: source URLs must be absolute HTTP(S) URLs")
+                raise SystemExit(f"{incident_id}: source {source_index} URL must be absolute HTTP(S)")
 
-        if not isinstance(record["history"], list) or not record["history"]:
+        history = record["history"]
+        if not isinstance(history, list) or not history:
             raise SystemExit(f"{incident_id}: history must include an initial entry")
+        prior_history_date = None
+        for history_index, entry in enumerate(history):
+            if not isinstance(entry, dict) or not non_empty_string(entry.get("note")):
+                raise SystemExit(f"{incident_id}: history entry {history_index} needs a note")
+            entry_date = parse_iso_datetime(
+                f"{entry.get('date')}T00:00:00Z" if non_empty_string(entry.get("date")) else None,
+                f"{incident_id}.history[{history_index}].date",
+            )
+            if prior_history_date and entry_date < prior_history_date:
+                raise SystemExit(f"{incident_id}: history entries must be chronological")
+            if entry_date > updated:
+                raise SystemExit(f"{incident_id}: history date cannot be later than updated_at")
+            prior_history_date = entry_date
 
     return len(records)
 
@@ -115,13 +165,7 @@ def validate_advisories() -> int:
             if not is_http_url(record[field]):
                 raise SystemExit(f"{advisory_id}: {field} must be an absolute HTTP(S) URL")
 
-        published_at = record["published_at"]
-        if not non_empty_string(published_at):
-            raise SystemExit(f"{advisory_id}: published_at must be a non-empty timestamp")
-        try:
-            datetime.fromisoformat(published_at.replace("Z", "+00:00"))
-        except ValueError as exc:
-            raise SystemExit(f"{advisory_id}: invalid published_at timestamp") from exc
+        parse_iso_datetime(record["published_at"], f"{advisory_id}.published_at")
 
     return len(records)
 
@@ -164,7 +208,7 @@ def main() -> None:
     source_count = validate_sources()
     print(
         "Validated "
-        f"{incident_count} incident(s), "
+        f"{incident_count} qualifying incident(s), "
         f"{advisory_count} advisory record(s), and "
         f"{source_count} collector source(s)."
     )
