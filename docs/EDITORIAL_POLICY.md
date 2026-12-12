@@ -32,3 +32,11 @@ Do not publish credentials, personal information, private incident evidence, or 
 ## Automation rule
 
 Automation may draft, classify, and compare reports. It must not bypass the source, corroboration, privacy, or high-impact review gates. Auto-publishing remains disabled until these controls are implemented and tested.
+
+## Source licensing and attribution
+
+The Government of Canada's general terms permit reproduction of its website material for non-commercial purposes, subject to accuracy, attribution, and linking conditions. Commercial redistribution generally requires prior written permission unless a specific licence says otherwise. Review the terms applying to each source and any third-party material before reuse. See the [Government of Canada terms and conditions](https://www.canada.ca/en/transparency/terms.html).
+
+The Canadian Cyber Centre feed is currently classified as non-commercial reuse only in this project's source registry. Do not use its reproduced titles, summaries, or other feed content in an advertising-, subscription-, sponsorship-, or otherwise commercial publication until the relevant written permission or licence is confirmed. Continue to link readers to the official source.
+
+Credit the Canadian Centre for Cyber Security and link to the original advisory. CISA KEV records must likewise link to CISA's official catalogue, and global vulnerability information must not be misrepresented as a Canadian incident.
