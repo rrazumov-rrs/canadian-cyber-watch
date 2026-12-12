@@ -13,6 +13,36 @@
     "information_exposed": "Email addresses of all recipients and the first and last names of some individuals.",
     "summary": "The Ministry sent a ferry-service disruption notice to 476 recipients with their addresses in the visible To field instead of Bcc. The IPC describes this as an isolated incident caused by human error. The available report does not establish malicious access, ransomware, or a cyberattack. The IPC assessed the risk of significant harm as low.",
     "response": "The Ministry notified affected individuals and introduced additional staff training and email-handling procedures.",
-    "sources": [{"title":"Information and Privacy Commissioner of Ontario — Ministry of Transportation Breach: Assessing the Real Risk of Significant Harm Threshold under FIPPA (November 26, 2026)","url":"https://www.ipc.on.ca/en/resources/advice-and-submissions/ministry-transportation-breach-assessing-real-risk-significant-harm-threshold-under-fippa"}]
+    "sources": [
+      {
+        "title": "Information and Privacy Commissioner of Ontario — Ministry of Transportation Breach: Assessing the Real Risk of Significant Harm Threshold under FIPPA (November 26, 2026)",
+        "url": "https://www.ipc.on.ca/en/resources/advice-and-submissions/ministry-transportation-breach-assessing-real-risk-significant-harm-threshold-under-fippa"
+      }
+    ]
+  },
+  {
+    "id": "ontario-phipa-decision-353-unauthorized-access-2026",
+    "title": "PHIPA Decision 353: Physician Penalized for Unauthorized Access to Patient Records",
+    "organization": "Ontario physician (identified in IPC decision)",
+    "province": "Ontario",
+    "incident_date": null,
+    "published_at": "2026-11-02",
+    "severity": "not-assessed",
+    "classification": "unauthorized-access",
+    "confirmation_status": "confirmed",
+    "affected_count": null,
+    "information_exposed": "Patients' personal health information. The IPC's public summary does not specify the number of patients or the precise information accessed.",
+    "summary": "The Information and Privacy Commissioner of Ontario ordered a physician to pay an administrative monetary penalty of $56,644.36 for unauthorized access to patients' personal health information for personal financial gain. This is a confirmed privacy and insider-misuse regulatory finding; the public summary does not describe a network intrusion or cyberattack.",
+    "response": "The IPC imposed an administrative monetary penalty of $56,644.36 under PHIPA Decision 353.",
+    "sources": [
+      {
+        "title": "Information and Privacy Commissioner of Ontario — Administrative Monetary Penalty: PHIPA 353 (November 2, 2026)",
+        "url": "https://www.ipc.on.ca/en/resources/administrative-monetary-penalty-phipa-353"
+      },
+      {
+        "title": "Information and Privacy Commissioner of Ontario — PHIPA Decision 353",
+        "url": "https://norma.lexum.com/ipc-cipvp/phipa/en/item/522538/index.do"
+      }
+    ]
   }
 ]
