@@ -35,7 +35,7 @@ jobs:
         run: python3 scripts/validate_data.py
       - name: Build Astro site
         env:
-          PUBLIC_GOOGLE_APPS_SCRIPT_URL: ${{ vars.PUBLIC_GOOGLE_APPS_SCRIPT_URL }}
+          PUBLIC_GOOGLE_APPS_SCRIPT_URL: ${{ vars.PUBLIC_GOOGLE_APPS_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbyTMgJgLsJyC2yo600RULhk8QQgdhv4IuIfGg9M0KetAJyJ0n3dX2y88vuFfAJI5skg7w/exec' }}
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v6
