@@ -68,12 +68,12 @@ function doPost(event) {
 
   // A filled honeypot receives a generic success response and is discarded.
   if (String(parameters.website || "").trim()) {
-    return responsePage_(token, true, false);
+    return responsePage_(true, false);
   }
 
   var startedAt = Number(parameters.startedAt || 0);
   if (!startedAt || Date.now() - startedAt < 900 || Date.now() - startedAt > 86400000) {
-    return responsePage_(token, false, false);
+    return responsePage_(false, false);
   }
 
   try {
@@ -152,10 +152,10 @@ function doPost(event) {
       notificationSent ? "Received — email notification sent" : "Received — email notification failed"
     );
 
-    return responsePage_(token, true, notificationSent);
+    return responsePage_(true, notificationSent);
   } catch (error) {
     console.error("Contact form submission failed: " + error);
-    return responsePage_(token, false, false);
+    return responsePage_(false, false);
   }
 }
 
@@ -212,21 +212,37 @@ function safeSheetText_(value) {
   return /^[\s\u00A0]*[=+\-@]/.test(text) ? "'" + text : text;
 }
 
-function responsePage_(token, ok, notified) {
-  var safeToken = /^[a-f0-9]{32}$/.test(token) ? token : "";
-  var payload = JSON.stringify({
-    type: "ccw-contact-form-response",
-    token: safeToken,
-    ok: Boolean(ok),
-    notified: Boolean(notified)
-  }).replace(/</g, "\\u003c");
+function responsePage_(ok, notified) {
+  var title = ok ? "Message received" : "Message not received";
+  var heading = ok ? "Thank you for getting in touch." : "We could not process your message.";
+  var description = ok
+    ? (notified
+        ? "Your message has been saved, and an email notification was sent to the site owner."
+        : "Your message has been saved. The email notification could not be sent automatically, but the site owner can review the message in the private response sheet.")
+    : "Your message was not saved. Return to the Contact me page and try again. If the problem continues, please try again later.";
 
   var html =
-    "<!doctype html><html><head><meta charset=\"utf-8\"><title>Contact form response</title></head>" +
-    "<body><p>Submission response received.</p>" +
-    "<script>(function(){var message=" + payload + ";try{window.top.postMessage(message, \"https://rrazumov-rrs.github.io\");}catch(error){window.parent.postMessage(message, \"https://rrazumov-rrs.github.io\");}})();</script>" +
-    "</body></html>";
+    "<!doctype html><html lang=\"en\"><head>" +
+    "<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+    "<title>" + title + " | Canadian Cyber Watch</title>" +
+    "<style>" +
+    "body{margin:0;background:#f3f6fa;color:#172334;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:grid;min-height:100vh;place-items:center;padding:24px;box-sizing:border-box}" +
+    "main{max-width:620px;width:100%;background:#fff;border:1px solid #e0e7ef;border-radius:16px;padding:32px;box-shadow:0 8px 28px rgba(20,39,61,.06)}" +
+    ".mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #55c3d5;border-radius:10px;color:#087f91;font-weight:800;margin-bottom:24px}" +
+    ".eyebrow{color:#087f91;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800}" +
+    "h1{font-size:clamp(28px,5vw,40px);line-height:1.1;color:#122238;margin:10px 0 16px}" +
+    "p{color:#536477}.button{display:inline-block;margin-top:14px;background:#123149;color:#fff;text-decoration:none;border-radius:9px;padding:11px 16px;font-weight:700}" +
+    ".note{font-size:13px;border-top:1px solid #e4eaf0;padding-top:16px;margin-top:24px}" +
+    "</style></head><body><main>" +
+    "<div class=\"mark\">CCW</div>" +
+    "<p class=\"eyebrow\">Canadian Cyber Watch</p>" +
+    "<h1>" + heading + "</h1>" +
+    "<p>" + description + "</p>" +
+    "<a class=\"button\" href=\"https://rrazumov-rrs.github.io/canadian-cyber-watch/contact-me/\">Return to Contact me</a>" +
+    "<p class=\"note\">You can close this tab after reading the result. Please do not submit the same message again if this page confirms that it was received.</p>" +
+    "</main></body></html>";
 
-  return HtmlService.createHtmlOutput(html)
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  // Show the result in the new tab opened by the visitor's form submission.
+  // This avoids relying on embedding Apps Script in a third-party iframe.
+  return HtmlService.createHtmlOutput(html).setTitle(title);
 }
