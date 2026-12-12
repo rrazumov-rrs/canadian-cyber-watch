@@ -94,12 +94,16 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
     return Array.from(bytes, (value) => value.toString(16).padStart(2, "0")).join("");
   }
 
+  form?.addEventListener("focusin", () => {
+    if (startedAtInput && !startedAtInput.value) startedAtInput.value = String(Date.now());
+  });
+
   form?.addEventListener("submit", () => {
     if (form.dataset.configured !== "true" || !tokenInput || !startedAtInput || !submitButton || !status) return;
 
     activeToken = makeToken();
     tokenInput.value = activeToken;
-    startedAtInput.value = String(Date.now());
+    if (!startedAtInput.value) startedAtInput.value = String(Date.now() - 1000);
     submitButton.disabled = true;
     status.textContent = "Sending your message…";
 
