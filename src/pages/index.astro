@@ -38,7 +38,7 @@ const areas = [
   <section style="margin-top:38px">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
       <div><p class="eyebrow">Latest reporting</p><h2 style="margin:8px 0 0">What's changed</h2></div>
-      <a href={`${base}incidents/`} style="color:#087f91;font-weight:700">View incident tracker →</a>
+      <a href={`${base}incidents/`} style="color:var(--accent);font-weight:700">View incident tracker →</a>
     </div>
     {articles.length > 0 ? <div class="report-grid">
       {articles.map((article) => <article class="panel report-card">
@@ -60,7 +60,7 @@ const areas = [
         <p class="eyebrow">Technical advisory feed</p>
         <h2 id="advisories-heading" style="margin:8px 0 0">Official alerts & vulnerability notices</h2>
       </div>
-      <a href={`${base}advisories/`} style="color:#087f91;font-weight:700">View all advisories →</a>
+      <a href={`${base}advisories/`} style="color:var(--accent);font-weight:700">View all advisories →</a>
     </div>
     <p class="muted" style="max-width:820px;line-height:1.65">
       Source-linked notices from government and security authorities. These entries are kept separate from original reporting; inclusion does not mean a vulnerability has caused a confirmed Canadian incident.
