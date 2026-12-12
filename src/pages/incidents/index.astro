@@ -15,7 +15,7 @@ const categoryDisplayLabel = (value) => ({
   "data-breach": "Data breach",
   "service-disruption": "Service disruption",
   "cyber-incident": "Cyber incident"
-}[value] ?? value.replaceAll("-", " ").replace(/\\b\\w/g, (character) => character.toUpperCase()));
+}[value] ?? value.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" "));
 const categoryOptionLabel = (value) => `${categoryDisplayLabel(value)} alerts`;
 const categoryTagClass = (value) => ({
   "data-breach": "tag-data-breach",
