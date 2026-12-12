@@ -4,21 +4,48 @@
 
 - Astro static site, deployed through GitHub Pages.
 - Markdown content collection for long-form reports.
-- JSON incident registry for structured tracking.
-- Python validator for the public incident records.
-- SHA-256 manifest generator for content-integrity checks.
-- GitHub Actions for build/deploy and a manual research preflight.
+- JSON incident registry for qualifying, editor-reviewed cyber incidents.
+- JSON advisory feed for source-linked technical advisories.
+- Separate JSON research-candidate queue for official-source leads awaiting review.
+- Python validation for public records, research queue records, and source configuration.
+- GitHub Actions for scheduled collection and static-site build/deploy.
+
+## Collection streams
+
+### Public technical advisories
+
+The scheduled collector reads the Canadian Centre for Cyber Security Atom feed and CISA's Known Exploited Vulnerabilities JSON catalogue. Validated records are deduplicated and written to `data/advisories.json`. CISA entries are global vulnerability intelligence and do not establish a Canadian incident by themselves.
+
+### Research candidates
+
+The same scheduled job checks `research_feeds` and `research_pages` in `data/sources.json`. Feed items and page links are filtered using source-specific keywords and stored in `data/research_candidates.json`, with deduplication state in `data/research_seen_source_items.json` and run results in `data/research_collector_status.json`.
+
+Research matches are leads, not published incident records. They are deliberately kept separate from the public advisory and incident datasets. An editor must open the original source, verify the claim and Canadian relevance, determine whether it meets the editorial policy, and then decide whether to update the Incident Tracker or write an article. Existing review status and notes are preserved when the underlying source item changes.
+
+The Ontario IPC What's New page is monitored by title-link matching rather than an RSS feed because a stable feed endpoint was not confirmed. This is a limited discovery method and may miss relevant items whose titles do not contain configured search terms.
+
+### Publication and review
+
+- `data/incidents.json` contains only qualifying, reviewed incident records.
+- `data/advisories.json` contains technical advisory records from configured public advisory sources.
+- `data/research_candidates.json` contains unreviewed research leads; it is not rendered on the public website.
+- Original editorial articles remain manually reviewed Markdown content.
+- The review queue JSON is in a public GitHub repository. It contains only public-source metadata and must not be used to store confidential notes or personal information.
+
+## Scheduled workflow
+
+GitHub Actions runs the source collector at approximately 8:17 AM America/Toronto. The job updates advisory data, candidate data, deduplication manifests, and collector status files. Changes are committed to GitHub. The site deployment workflow validates the datasets, builds Astro, and deploys the static output to GitHub Pages.
 
 ## Planned research workflow
 
 1. Collect from a reviewed list of official feeds, advisories, status pages, and reputable Canadian media sources.
 2. Normalize source timestamps and record canonical URLs.
-3. Deduplicate by organization, event identifiers, affected service, and incident timeline.
-4. Compare against the existing incident register; detect only material changes.
+3. Deduplicate by source identifiers and canonical links.
+4. Review candidates against the existing incident register.
 5. Corroborate important claims against primary sources or multiple independent reports.
-6. Generate a draft with a plain-language summary and technical context.
-7. Validate schema, evidence links, dates, status labels, and editorial rules.
-8. Publish only items passing all automated gates; hold ambiguous high-impact claims.
+6. Draft plain-language reporting with technical context where warranted.
+7. Validate evidence links, dates, status labels, and editorial rules.
+8. Publish only after editorial review; hold ambiguous high-impact claims.
 9. Update the incident timeline and integrity manifest.
 10. Build and deploy the static site.
 
@@ -28,4 +55,4 @@ External AI-provider credentials, if used, must be stored in GitHub Actions Secr
 
 ## Hosting boundary
 
-GitHub Pages serves static files. It does not provide a persistent server-side database or an always-running research process. Research and publishing jobs run as GitHub Actions workflows and produce versioned static output. A separate backend or paid host may be appropriate if the site later needs live search, user accounts, or a database.
+GitHub Pages serves static files. It does not provide a persistent server-side database or an always-running research process. Research and publishing jobs run as GitHub Actions workflows and produce versioned static output. A separate backend or paid host may be appropriate if the site later needs live search, user accounts, or a private editorial dashboard.
