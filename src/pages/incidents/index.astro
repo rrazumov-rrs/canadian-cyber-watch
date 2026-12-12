@@ -8,6 +8,16 @@ const records = [...incidents].sort((a, b) =>
 const dateLabel = (value) => value
   ? new Date(value).toLocaleDateString("en-CA", { timeZone: "UTC", dateStyle: "medium" })
   : "Date not supplied";
+const categoryTagClass = (value) => ({
+  "data-breach": "tag-data-breach",
+  "service-disruption": "tag-service-disruption",
+  "cyber-incident": "tag-cyber-incident"
+}[value] ?? "tag-neutral");
+const statusTagClass = (value) => ({
+  "confirmed": "tag-confirmed",
+  "officially-reported": "tag-officially-reported",
+  "media-reported": "tag-media-reported"
+}[value] ?? "tag-neutral");
 ---
 <BaseLayout title="Incident tracker | Canadian Cyber Watch">
   <p class="eyebrow">Incident tracker</p>
@@ -38,8 +48,8 @@ const dateLabel = (value) => value
   {records.length === 0 ? <section class="panel"><span class="pill">No records yet</span><h2>Register is ready for verified records</h2><p class="muted">No incidents have been added to the public register. Entries are added only when there is sufficient source material to describe the event responsibly.</p></section> : <div id="incident-list" class="report-grid">
     {records.map((incident) => <article class="panel report-card incident-card" data-search={`${incident.title} ${incident.organization} ${incident.category} ${incident.summary} ${incident.sources.map((source) => source.title).join(" ")}`.toLowerCase()} data-province={incident.province} data-status={incident.confirmation_status} data-category={incident.category}>
       <div class="incident-labels">
-        <span class="pill">{incident.category.replaceAll("-", " ")}</span>
-        <span class="pill">{incident.confirmation_status.replaceAll("-", " ")}</span>
+        <span class={`pill tag ${categoryTagClass(incident.category)}`}>{incident.category.replaceAll("-", " ")}</span>
+        <span class={`pill tag ${statusTagClass(incident.confirmation_status)}`}>{incident.confirmation_status.replaceAll("-", " ")}</span>
       </div>
       <h2>{incident.title}</h2>
       <p>{incident.summary}</p>
