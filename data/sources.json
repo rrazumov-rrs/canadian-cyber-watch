@@ -10,7 +10,10 @@
       "source_page": "https://www.cyber.gc.ca/en/alerts-advisories",
       "format": "atom",
       "source_type": "official",
-      "country": "Canada"
+      "country": "Canada",
+      "usage_terms": "Government of Canada default terms permit non-commercial reproduction with attribution; commercial reproduction requires prior written permission unless specifically licensed otherwise. Review each source page before redistribution.",
+      "attribution": "Canadian Centre for Cyber Security",
+      "commercial_reuse_approved": false
     }
   ],
   "json_catalogs": [
@@ -22,7 +25,7 @@
       "format": "json",
       "source_type": "official",
       "country": "United States",
-      "scope_note": "Global vulnerability intelligence. Canadian relevance should be assessed before using as a Canadian incident report."
+      "scope_note": "Global vulnerability intelligence. Assess Canadian relevance before treating an entry as a Canadian incident. Retain attribution and link to CISA's official catalog."
     }
   ]
 }
