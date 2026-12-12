@@ -34,6 +34,8 @@ jobs:
       - name: Validate incident register
         run: python3 scripts/validate_data.py
       - name: Build Astro site
+        env:
+          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v6
