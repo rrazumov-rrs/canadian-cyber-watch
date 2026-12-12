@@ -67,7 +67,6 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
           <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
         </div>
         <input id="form-started-at" name="startedAt" type="hidden" />
-        <input id="submission-token" name="token" type="hidden" />
 
         <button id="send-message" type="submit" disabled={!contactEndpoint}>Send message</button>
         <p class="form-note" id="contact-status" role="status" aria-live="polite">
@@ -103,24 +102,31 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
 <script>
   const form = document.querySelector<HTMLFormElement>("#contact-form");
   const status = document.querySelector<HTMLElement>("#contact-status");
-  const tokenInput = document.querySelector<HTMLInputElement>("#submission-token");
   const startedAtInput = document.querySelector<HTMLInputElement>("#form-started-at");
+  const submitButton = document.querySelector<HTMLButtonElement>("#send-message");
 
-  function makeToken(): string {
-    const bytes = new Uint8Array(16);
-    window.crypto.getRandomValues(bytes);
-    return Array.from(bytes, (value) => value.toString(16).padStart(2, "0")).join("");
-  }
-
+  // Start the human-completion timer on the visitor's first interaction.
   form?.addEventListener("focusin", () => {
-    if (startedAtInput && !startedAtInput.value) startedAtInput.value = String(Date.now());
+    if (startedAtInput && !startedAtInput.value) {
+      startedAtInput.value = String(Date.now());
+    }
   });
 
-  form?.addEventListener("submit", () => {
-    if (form.dataset.configured !== "true" || !tokenInput || !startedAtInput || !status) return;
+  form?.addEventListener("submit", (event) => {
+    if (form.dataset.configured !== "true") {
+      event.preventDefault();
+      if (status) status.textContent = "The contact service is not configured. Please try again later.";
+      return;
+    }
 
-    tokenInput.value = makeToken();
-    if (!startedAtInput.value) startedAtInput.value = String(Date.now() - 1000);
+    if (!startedAtInput || !status || !submitButton) return;
+
+    // Keyboard submission or autofill may not trigger focusin on every field.
+    if (!startedAtInput.value) {
+      startedAtInput.value = String(Date.now() - 1000);
+    }
+
+    submitButton.disabled = true;
     status.textContent = "Your submission is opening in a new tab. Check that tab for the delivery result before submitting again.";
   });
 </script>
