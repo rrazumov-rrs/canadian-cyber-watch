@@ -1,11 +1,18 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import advisories from "../../data/advisories.json";
 
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const articles = (await getCollection("articles", ({ data }) => data.status === "published"))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 6);
+const latestAdvisories = [...advisories]
+  .sort((a, b) => String(b.published_at ?? "").localeCompare(String(a.published_at ?? "")))
+  .slice(0, 5);
+const advisoryDate = (value) => value
+  ? new Date(value).toLocaleDateString("en-CA", { timeZone: "UTC", dateStyle: "medium" })
+  : "Date not supplied";
 const areas = [
   { title: "Government & public services", text: "Federal, provincial, and municipal systems Canadians rely on." },
   { title: "Critical infrastructure", text: "Healthcare, utilities, telecommunications, finance, and transport." },
@@ -38,10 +45,44 @@ const areas = [
     </section>}
   </section>
 
+  <section style="margin-top:42px" aria-labelledby="advisories-heading">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+      <div>
+        <p class="eyebrow">Technical advisory feed</p>
+        <h2 id="advisories-heading" style="margin:8px 0 0">Official alerts & vulnerability notices</h2>
+      </div>
+      <a href={`${base}advisories/`} style="color:#087f91;font-weight:700">View all advisories →</a>
+    </div>
+    <p class="muted" style="max-width:820px;line-height:1.65">
+      Source-linked notices from government and security authorities. These entries are kept separate from original reporting; inclusion does not mean a vulnerability has caused a confirmed Canadian incident.
+    </p>
+    {latestAdvisories.length > 0 ? <div class="advisory-list">
+      {latestAdvisories.map((item) => <article class="panel advisory-card">
+        <div>
+          <span class="pill">{item.category.replaceAll("-", " ")}</span>
+          <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a></h3>
+          <p class="meta">{item.source_name} · {advisoryDate(item.published_at)}</p>
+        </div>
+        {item.summary && <p class="muted advisory-summary">{item.summary}</p>}
+      </article>)}
+    </div> : <section class="panel">
+      <h3>No advisory notices are currently available.</h3>
+      <p class="muted">The feed will display source-linked notices after a successful collection run.</p>
+    </section>}
+  </section>
+
   <section style="margin-top:42px">
     <p class="eyebrow">Coverage areas</p>
     <div class="grid">
       {areas.map((area) => <article class="panel"><h2>{area.title}</h2><p class="muted">{area.text}</p></article>)}
     </div>
   </section>
+
+  .advisory-list { display:grid; gap:12px; margin-top:18px; }
+  .advisory-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.8fr); gap:22px; align-items:start; }
+  .advisory-card h3 { margin:10px 0 7px; font-size:17px; line-height:1.35; }
+  .advisory-card h3 a:hover { color:#087f91; }
+  .advisory-card p { line-height:1.55; }
+  .advisory-summary { margin:0; font-size:13px; }
+  @media(max-width:800px) { .advisory-card { grid-template-columns:1fr; gap:6px; } }
 </BaseLayout>
