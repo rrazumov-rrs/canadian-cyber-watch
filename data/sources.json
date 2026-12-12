@@ -1,7 +1,9 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "bootstrap_window_days": 21,
   "max_advisories": 500,
+  "research_bootstrap_window_days": 14,
+  "max_research_candidates": 1000,
   "feeds": [
     {
       "id": "canadian-cyber-centre-alerts",
@@ -28,6 +30,257 @@
       "source_type": "official",
       "country": "United States",
       "scope_note": "Global vulnerability intelligence. Assess Canadian relevance before treating an entry as a Canadian incident. Retain attribution and link to CISA's official catalog."
+    }
+  ],
+  "research_feeds": [
+    {
+      "id": "opc-investigations-businesses",
+      "name": "Office of the Privacy Commissioner of Canada — Investigations into Businesses",
+      "url": "https://www.priv.gc.ca/en/rss/pipeda/",
+      "source_page": "https://www.priv.gc.ca/en/rss-feeds/",
+      "category": "privacy-regulator-update",
+      "keywords": [
+        "data breach",
+        "breach",
+        "cyber",
+        "ransomware",
+        "unauthorized access",
+        "unauthorised access",
+        "personal information",
+        "compromised",
+        "exposed",
+        "security incident"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "scope_note": "Regulatory findings under PIPEDA; create review leads only, not incident confirmations."
+    },
+    {
+      "id": "opc-investigations-federal-institutions",
+      "name": "Office of the Privacy Commissioner of Canada — Investigations into Federal Institutions",
+      "url": "https://www.priv.gc.ca/en/rss/pa/",
+      "source_page": "https://www.priv.gc.ca/en/rss-feeds/",
+      "category": "privacy-regulator-update",
+      "keywords": [
+        "data breach",
+        "breach",
+        "cyber",
+        "ransomware",
+        "unauthorized access",
+        "unauthorised access",
+        "personal information",
+        "compromised",
+        "exposed",
+        "security incident"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "scope_note": "Privacy Act investigation findings involving federal institutions; items are review leads only."
+    },
+    {
+      "id": "opc-news-announcements",
+      "name": "Office of the Privacy Commissioner of Canada — News and Announcements",
+      "url": "https://www.priv.gc.ca/en/rss/news/",
+      "source_page": "https://www.priv.gc.ca/en/rss-feeds/",
+      "category": "privacy-regulator-update",
+      "keywords": [
+        "data breach",
+        "breach",
+        "cyber",
+        "ransomware",
+        "unauthorized access",
+        "unauthorised access",
+        "personal information",
+        "compromised",
+        "exposed",
+        "security incident"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "scope_note": "Official news releases and media advisories; keyword matches are review leads only."
+    },
+    {
+      "id": "canada-ontario-government-news",
+      "name": "Government of Canada — Ontario News Feed",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Ontario&format=atom&location=on35&orderBy=desc&pick=100&publishedDate%3E=2021-10-25&sort=publishedDate",
+      "source_page": "https://www.canada.ca/en/news/subscribe-emails.html",
+      "category": "government-update",
+      "keywords": [
+        "cyber",
+        "ransomware",
+        "data breach",
+        "breach",
+        "unauthorized access",
+        "unauthorised access",
+        "personal information",
+        "security incident",
+        "compromised",
+        "exposed",
+        "outage",
+        "service disruption",
+        "malware",
+        "phishing"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "scope_note": "Ontario-related federal news; keyword-matched entries are leads requiring review."
+    },
+    {
+      "id": "cse-government-news",
+      "name": "Communications Security Establishment — Government News Feed",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Communications+Security+Establishment&dept=communicationssecurity&format=atom&orderBy=desc&pick=50&publishedDate%3E=2021-07-23&sort=publishedDate",
+      "source_page": "https://www.canada.ca/en/news/subscribe-emails.html",
+      "category": "government-update",
+      "keywords": [
+        "cyber",
+        "ransomware",
+        "data breach",
+        "breach",
+        "unauthorized access",
+        "unauthorised access",
+        "personal information",
+        "security incident",
+        "compromised",
+        "exposed",
+        "outage",
+        "service disruption",
+        "malware",
+        "phishing"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "scope_note": "CSE department news feed; items are screened by keywords and remain unreviewed leads."
+    },
+    {
+      "id": "shared-services-canada-government-news",
+      "name": "Shared Services Canada — Government News Feed",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Shared+Services+Canada&dept=sharedservices&format=atom&orderBy=desc&pick=50&publishedDate%3E=2021-07-23&sort=publishedDate",
+      "source_page": "https://www.canada.ca/en/news/subscribe-emails.html",
+      "category": "government-update",
+      "keywords": [
+        "cyber",
+        "ransomware",
+        "data breach",
+        "breach",
+        "unauthorized access",
+        "unauthorised access",
+        "personal information",
+        "security incident",
+        "compromised",
+        "exposed",
+        "outage",
+        "service disruption",
+        "malware",
+        "phishing"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "scope_note": "Shared Services Canada department news feed; items are screened by keywords and remain unreviewed leads."
+    },
+    {
+      "id": "cbsa-government-news",
+      "name": "Canada Border Services Agency — Government News Feed",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Canada+Border+Services+Agency&dept=canadaborderservicesagency&format=atom&orderBy=desc&pick=50&publishedDate%3E=2021-07-23&sort=publishedDate",
+      "source_page": "https://www.canada.ca/en/news/subscribe-emails.html",
+      "category": "government-update",
+      "keywords": [
+        "cyber",
+        "ransomware",
+        "data breach",
+        "breach",
+        "unauthorized access",
+        "unauthorised access",
+        "personal information",
+        "security incident",
+        "compromised",
+        "exposed",
+        "outage",
+        "service disruption",
+        "malware",
+        "phishing"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "scope_note": "CBSA department news feed; items are screened by keywords and remain unreviewed leads."
+    },
+    {
+      "id": "cra-government-news",
+      "name": "Canada Revenue Agency — Government News Feed",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Canada+Revenue+Agency&dept=revenueagency&format=atom&orderBy=desc&pick=50&publishedDate%3E=2021-07-23&sort=publishedDate",
+      "source_page": "https://www.canada.ca/en/news/subscribe-emails.html",
+      "category": "government-update",
+      "keywords": [
+        "cyber",
+        "ransomware",
+        "data breach",
+        "breach",
+        "unauthorized access",
+        "unauthorised access",
+        "personal information",
+        "security incident",
+        "compromised",
+        "exposed",
+        "outage",
+        "service disruption",
+        "malware",
+        "phishing"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "scope_note": "CRA department news feed; items are screened by keywords and remain unreviewed leads."
+    },
+    {
+      "id": "ircc-government-news",
+      "name": "Immigration Refugees and Citizenship Canada — Government News Feed",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Immigration%2C+Refugees+and+Citizenship+Canada&dept=departmentofcitizenshipandimmigration&format=atom&orderBy=desc&pick=50&publishedDate%3E=2021-07-23&sort=publishedDate",
+      "source_page": "https://www.canada.ca/en/news/subscribe-emails.html",
+      "category": "government-update",
+      "keywords": [
+        "cyber",
+        "ransomware",
+        "data breach",
+        "breach",
+        "unauthorized access",
+        "unauthorised access",
+        "personal information",
+        "security incident",
+        "compromised",
+        "exposed",
+        "outage",
+        "service disruption",
+        "malware",
+        "phishing"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "scope_note": "IRCC department news feed; items are screened by keywords and remain unreviewed leads."
+    }
+  ],
+  "research_pages": [
+    {
+      "id": "ontario-ipc-whats-new",
+      "name": "Information and Privacy Commissioner of Ontario — What's New",
+      "url": "https://www.ipc.on.ca/en/whats-new",
+      "source_page": "https://www.ipc.on.ca/en/whats-new",
+      "category": "privacy-regulator-update",
+      "allowed_host": "www.ipc.on.ca",
+      "keywords": [
+        "cyberattack",
+        "cyber attack",
+        "cybersecurity incident",
+        "cyber security incident",
+        "data breach",
+        "breach",
+        "ransomware",
+        "unauthorized access",
+        "unauthorised access",
+        "security incident",
+        "personal information"
+      ],
+      "source_type": "official",
+      "country": "Canada",
+      "province": "Ontario",
+      "scope_note": "Monitored as a title-link page because no stable public feed endpoint was confirmed. Page matches create leads only; inspect the underlying item for details."
     }
   ]
 }
