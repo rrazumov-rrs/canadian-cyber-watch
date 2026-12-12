@@ -35,6 +35,7 @@ When source details materially change, the collector refreshes source fields but
 4. Check for an existing incident or article before creating anything new.
 5. Mark the candidate accepted, rejected, or duplicate, and record a short reason.
 6. For an accepted item, manually create or update the relevant record or article using the editorial policy.
+7. To record a decision, edit the candidate JSON fields `review_status` and `review_note` and commit the change. The scheduled collector preserves these fields when it refreshes a source item.
 
 Do not copy confidential evidence, credentials, victim personal information, or sensitive investigative details into this queue.
 
