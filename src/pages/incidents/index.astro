@@ -8,12 +8,15 @@ const records = [...incidents].sort((a, b) =>
 const dateLabel = (value) => value
   ? new Date(value).toLocaleDateString("en-CA", { timeZone: "UTC", dateStyle: "medium" })
   : "Date not supplied";
+// Build the alert-type filter from the categories actually present in the register.
+// A newly introduced, validated category therefore appears automatically.
 const incidentCategories = [...new Set(records.map((record) => record.category).filter(Boolean))].sort();
-const categoryLabel = (value) => ({
-  "data-breach": "Data breach alerts",
-  "service-disruption": "Service disruption alerts",
-  "cyber-incident": "Other cyber-incident alerts"
-}[value] ?? value.replaceAll("-", " "));
+const categoryDisplayLabel = (value) => ({
+  "data-breach": "Data breach",
+  "service-disruption": "Service disruption",
+  "cyber-incident": "Cyber incident"
+}[value] ?? value.replaceAll("-", " ").replace(/\\b\\w/g, (character) => character.toUpperCase()));
+const categoryOptionLabel = (value) => `${categoryDisplayLabel(value)} alerts`;
 const categoryTagClass = (value) => ({
   "data-breach": "tag-data-breach",
   "service-disruption": "tag-service-disruption",
@@ -38,7 +41,7 @@ const statusTagClass = (value) => ({
     </select>
     <select id="category-filter" aria-label="Filter alerts by incident type">
       <option value="">All alerts ({records.length})</option>
-      {incidentCategories.map((category) => <option value={category}>{categoryLabel(category)} ({records.filter((record) => record.category === category).length})</option>)}
+      {incidentCategories.map((category) => <option value={category}>{categoryOptionLabel(category)} ({records.filter((record) => record.category === category).length})</option>)}
     </select>
     <select id="status-filter" aria-label="Filter by confirmation status">
       <option value="">All confirmation statuses</option>
@@ -53,7 +56,7 @@ const statusTagClass = (value) => ({
   {records.length === 0 ? <section class="panel"><span class="pill">No records yet</span><h2>Register is ready for verified records</h2><p class="muted">No incidents have been added to the public register. Entries are added only when there is sufficient source material to describe the event responsibly.</p></section> : <div id="incident-list" class="report-grid">
     {records.map((incident) => <article class="panel report-card incident-card" data-search={`${incident.title} ${incident.organization} ${incident.category} ${incident.summary} ${incident.sources.map((source) => source.title).join(" ")}`.toLowerCase()} data-province={incident.province} data-status={incident.confirmation_status} data-category={incident.category}>
       <div class="incident-labels">
-        <span class={`pill tag ${categoryTagClass(incident.category)}`}>{incident.category.replaceAll("-", " ")}</span>
+        <span class={`pill tag ${categoryTagClass(incident.category)}`}>{categoryDisplayLabel(incident.category)}</span>
         <span class={`pill tag ${statusTagClass(incident.confirmation_status)}`}>{incident.confirmation_status.replaceAll("-", " ")}</span>
       </div>
       <h2>{incident.title}</h2>
