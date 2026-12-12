@@ -12,6 +12,17 @@ A report must explain a material event or development affecting a Canadian organ
 4. A media report is not an official confirmation. Do not upgrade its status without corroboration.
 5. Conflicting or high-impact allegations remain unpublished until sufficiently corroborated.
 
+## Two publication streams
+
+Canadian Cyber Watch maintains two distinct public streams:
+
+1. **Editorial reporting:** Original articles about material cybersecurity incidents, confirmed service disruptions, meaningful government or organizational responses, and developments with clear Canadian relevance. A standalone article must add context or analysis beyond repeating an advisory headline. The article should explain impact, what is confirmed, what remains unknown, and why the development matters.
+2. **Technical advisory feed:** A source-linked record of official vulnerability notices, vendor security announcements, and exploited-vulnerability catalogue updates. Routine notices belong in this feed by default and do not automatically become standalone articles.
+
+Promote an advisory into editorial reporting only when there is a material reason to do so, such as confirmed exploitation with meaningful Canadian exposure, a significant response or remediation deadline affecting Canadian organizations, a material change to affected versions or risk, or a broader event requiring explanation. Avoid duplicating the same facts across multiple articles; link to the advisory entry instead.
+
+CISA KEV catalogue entries describe global vulnerability intelligence. They are not evidence of a Canadian incident or Canadian exploitation unless a separate source establishes that connection. Label source origin and scope clearly.
+
 ## Audience format
 
 Every article should provide:
