@@ -21,7 +21,7 @@ This project powers the Contact me form on Canadian Cyber Watch. It sends submit
 5. Review Google's authorization prompt and allow the script to create a spreadsheet and send email notifications.
 6. Check the execution log. The setup function reports the private response spreadsheet URL it created. Open it from your Google account and keep it private.
 
-The script does not read your Gmail inbox. It only uses Google's mail-sending service to notify you about incoming form submissions. The sender's email is placed in the notification's Reply-To field so you can reply directly.
+The script does not read your Gmail inbox. It only uses Google's mail-sending service to notify you about incoming form submissions. The sender's email is placed in the notification's Reply-To field so you can reply directly. The response page posts its one-time result token to the top-level Canadian Cyber Watch page because Apps Script HTML Service runs inside Google's own sandbox iframe.
 
 ## 3. Deploy as a public web app
 
@@ -53,7 +53,7 @@ Check **Apps Script → Executions** if a test fails. A successful submission is
 
 ## Maintenance and security notes
 
-- If you edit the Apps Script code after deploying it, open **Deploy → Manage deployments**, edit the web app deployment, select **New version**, and deploy again.
+- If you update `Code.gs` in the GitHub repository, copy the complete updated file into your Apps Script editor, save it, then open **Deploy → Manage deployments**, edit the existing web app deployment, select **New version**, and deploy again. Keep the same deployment URL if you edit the existing deployment.
 - The script includes a hidden honeypot field, submission-timing checks, input validation, spreadsheet formula-injection protection, and a best-effort per-sender rate limit. These are basic anti-abuse controls, not a guarantee against spam.
 - Messages are stored in your Google Sheet and emailed to the configured recipient. Set a retention period and periodically delete messages you no longer need.
 - Do not ask visitors to send passwords, authentication codes, financial details, or sensitive personal information.
