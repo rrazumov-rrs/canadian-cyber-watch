@@ -13,6 +13,15 @@ const latestAdvisories = [...advisories]
 const advisoryDate = (value) => value
   ? new Date(value).toLocaleDateString("en-CA", { timeZone: "UTC", dateStyle: "medium" })
   : "Date not supplied";
+const statusTagClass = (value) => ({
+  "confirmed": "tag-confirmed",
+  "officially-reported": "tag-officially-reported",
+  "media-reported": "tag-media-reported"
+}[value] ?? "tag-neutral");
+const advisoryTagClass = (value) => ({
+  "cyber-centre-alert": "tag-cyber-centre-alert",
+  "known-exploited-vulnerability": "tag-known-exploited-vulnerability"
+}[value] ?? "tag-neutral");
 const areas = [
   { title: "Government & public services", text: "Federal, provincial, and municipal systems Canadians rely on." },
   { title: "Critical infrastructure", text: "Healthcare, utilities, telecommunications, finance, and transport." },
@@ -33,7 +42,7 @@ const areas = [
     </div>
     {articles.length > 0 ? <div class="report-grid">
       {articles.map((article) => <article class="panel report-card">
-        <span class="pill">{article.data.confirmationStatus.replaceAll("-", " ")}</span>
+        <span class={`pill tag ${statusTagClass(article.data.confirmationStatus)}`}>{article.data.confirmationStatus.replaceAll("-", " ")}</span>
         <h2><a href={`${base}reports/${article.id}/`}>{article.data.title}</a></h2>
         <p class="muted">{article.data.description}</p>
         <p class="meta">{article.data.organization} · {article.data.province} · {article.data.pubDate.toLocaleDateString("en-CA", { timeZone: "UTC", dateStyle: "medium" })}</p>
@@ -59,7 +68,7 @@ const areas = [
     {latestAdvisories.length > 0 ? <div class="advisory-list">
       {latestAdvisories.map((item) => <article class="panel advisory-card">
         <div>
-          <span class="pill">{item.category.replaceAll("-", " ")}</span>
+          <span class={`pill tag ${advisoryTagClass(item.category)}`}>{item.category.replaceAll("-", " ")}</span>
           <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a></h3>
           <p class="meta">{item.source_name} · {advisoryDate(item.published_at)}</p>
         </div>
