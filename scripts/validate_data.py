@@ -162,6 +162,12 @@ def validate_advisories() -> int:
             raise SystemExit(f"Duplicate advisory id: {advisory_id}")
         seen.add(advisory_id)
 
+        category = record["category"]
+        if not non_empty_string(category) or not INCIDENT_CATEGORY_SLUG.fullmatch(category):
+            raise SystemExit(
+                f"{advisory_id}: category must be a lowercase kebab-case slug"
+            )
+
         if record["confirmation_status"] not in ALLOWED_STATUS:
             raise SystemExit(f"{advisory_id}: invalid confirmation_status")
         for field in ("url", "source_url"):
@@ -193,6 +199,13 @@ def validate_sources() -> int:
             if source_id in seen:
                 raise SystemExit(f"sources.json: duplicate source id {source_id}")
             seen.add(source_id)
+            category = source.get("category")
+            if category is not None and (
+                not non_empty_string(category) or not INCIDENT_CATEGORY_SLUG.fullmatch(category)
+            ):
+                raise SystemExit(
+                    f"sources.json: {source_id} category must be a lowercase kebab-case slug"
+                )
             for field in ("url", "source_page"):
                 if not is_http_url(source.get(field)):
                     raise SystemExit(
