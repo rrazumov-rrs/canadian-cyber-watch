@@ -26,8 +26,8 @@
     "category": "privacy-regulator-update",
     "first_seen_at": "2026-12-12T02:43:12.317201Z",
     "updated_at": "2026-12-12T02:43:12.317201Z",
-    "review_status": "new",
-    "review_note": ""
+    "review_status": "accepted",
+    "review_note": "Accepted for the Incident Tracker and a separate editorial report. Added as kingston-police-ransomware-data-breach-2025; IPC investigation report published December 4, 2026. The article distinguishes the 2025 incident from the 2026 IPC findings."
   },
   {
     "id": "0c370de21bb19d0b0127e2f5",
@@ -41,8 +41,8 @@
     "category": "privacy-regulator-update",
     "first_seen_at": "2026-12-12T02:43:12.317201Z",
     "updated_at": "2026-12-12T02:43:12.317201Z",
-    "review_status": "new",
-    "review_note": ""
+    "review_status": "accepted",
+    "review_note": "Accepted for the Incident Tracker and a separate editorial report. Added as town-of-orangeville-ransomware-data-breach-2025; IPC letter dated November 16, 2026 and public report page published December 2, 2026."
   },
   {
     "id": "f38ded9ba8655ee0cd779585",
@@ -56,8 +56,8 @@
     "category": "privacy-regulator-update",
     "first_seen_at": "2026-12-12T02:43:12.317201Z",
     "updated_at": "2026-12-12T02:43:12.317201Z",
-    "review_status": "new",
-    "review_note": ""
+    "review_status": "rejected",
+    "review_note": "Rejected for the current cyber-incident register. The IPC describes an accidental disclosure caused by human error when 476 recipients were placed in the visible To field of a ferry-service email. No cyberattack, unauthorized system access, or cyber-related service disruption is established. Retain as a privacy-governance reference, not a cyber incident."
   },
   {
     "id": "b4a760ebda601445d0530481",
