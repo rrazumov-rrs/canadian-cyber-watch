@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles", ({ data }) => data.status === "published");
+  return articles.map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={`${article.data.title} | Canadian Cyber Watch`} description={article.data.description}>
+  <p class="eyebrow">Canadian Cyber Watch report</p>
+  <h1>{article.data.title}</h1>
+  <p class="lede">{article.data.description}</p>
+  <div class="meta">{article.data.organization} · {article.data.province} · Published {article.data.pubDate.toLocaleString("en-CA", { timeZone: "UTC" })}{article.data.updatedDate ? ` · Updated ${article.data.updatedDate.toLocaleString("en-CA", { timeZone: "UTC" })}` : ""}</div>
+  <section class="panel" style="margin:24px 0">
+    <span class="pill">{article.data.confirmationStatus.replaceAll("-", " ")}</span>
+    <h2>Sources</h2>
+    <ul>{article.data.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a> <span class="meta">({source.sourceType})</span></li>)}</ul>
+  </section>
+  <article class="prose"><Content /></article>
+  <section class="panel" style="margin-top:32px">
+    <h2>Update history</h2>
+    <ul>{article.data.history.map((item) => <li><strong>{item.date.toLocaleDateString("en-CA", { timeZone: "UTC" })}:</strong> {item.note}</li>)}</ul>
+    <p><a href={`${base}incidents/`}>← Incident tracker</a></p>
+  </section>
+</BaseLayout>
