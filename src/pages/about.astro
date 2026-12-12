@@ -1,18 +1,126 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").trim();
 ---
-<BaseLayout title="About | Canadian Cyber Watch">
-  <p class="eyebrow">About the publication</p>
-  <h1>Clear reporting. Traceable sources.</h1>
-  <p class="lede">Canadian Cyber Watch follows cybersecurity incidents and digital-service disruptions that matter to people, organizations, and public institutions in Canada.</p>
-  <section class="panel" style="margin-top:28px">
-    <h2>How we report</h2>
-    <ul>
-      <li>Primary sources are preferred, including official advisories, service notices, and organizational statements.</li>
-      <li>Media reporting is attributed and distinguished from official confirmation.</li>
-      <li>Technical context is paired with a plain-language explanation of who may be affected.</li>
-      <li>Articles retain publication and update times, source links, status, and correction history.</li>
-      <li>Unverified claims and conflicting high-impact allegations are withheld pending corroboration.</li>
-    </ul>
-  </section>
+<BaseLayout title="About & Contact | Canadian Cyber Watch" description="Learn about Canadian Cyber Watch, its editorial approach, the editor, and how to get in touch.">
+  <p class="eyebrow">About & contact</p>
+  <h1>Clear reporting. Traceable sources. Open communication.</h1>
+  <p class="lede">Canadian Cyber Watch follows cybersecurity incidents, vulnerabilities, and digital-service disruptions that matter to people, organizations, and public institutions across Canada.</p>
+
+  <div class="publication-grid">
+    <section class="panel">
+      <p class="eyebrow">The publication</p>
+      <h2>Why Canadian Cyber Watch exists</h2>
+      <p>Cybersecurity stories can be difficult to follow. Important details are often spread across advisories, service notices, technical reports, and news coverage. Canadian Cyber Watch brings those developments together and explains what is known, what is still uncertain, and why it matters.</p>
+      <p>This is an independent project intended to make Canadian cybersecurity developments easier to understand and follow. Reports link to original material wherever possible so readers can review the underlying information.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Editorial approach</p>
+      <h2>How we report</h2>
+      <ul class="standards-list">
+        <li>Primary sources are preferred, including official advisories, service notices, and organizational statements.</li>
+        <li>Media reporting is attributed and distinguished from official confirmation.</li>
+        <li>Technical context is paired with a plain-language explanation of who may be affected.</li>
+        <li>Reports retain publication and update times, source links, confirmation status, and correction history.</li>
+        <li>Unverified claims and conflicting high-impact allegations are withheld pending corroboration.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="editor-contact-grid">
+    <section class="panel editor-panel">
+      <p class="eyebrow">About the editor</p>
+      <h2>Why I built this</h2>
+      <p>I created Canadian Cyber Watch to make cybersecurity incidents, vulnerabilities, and digital-service disruptions in Canada easier to understand and follow.</p>
+      <p>My interests include cybersecurity, IT systems, and digital resilience. I value careful research, clear explanations, and links readers can use to check the original information.</p>
+      <p>This project aims to distinguish official confirmation from media reporting and unverified claims rather than presenting every allegation as fact.</p>
+    </section>
+
+    <section class="panel contact-panel" aria-labelledby="contact-heading">
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact-heading">Send me a message</h2>
+      <p class="muted">Have a question, a correction, or a source worth reviewing? Send a note using the form.</p>
+
+      <form
+        id="contact-form"
+        action={contactEndpoint || undefined}
+        method="POST"
+        target="_blank"
+        data-configured={contactEndpoint ? "true" : "false"}
+      >
+        <label for="sender-name">Your name</label>
+        <input id="sender-name" name="name" type="text" maxlength="100" autocomplete="name" required />
+
+        <label for="sender-email">Your email</label>
+        <input id="sender-email" name="email" type="email" maxlength="254" autocomplete="email" required />
+
+        <label for="message-subject">Subject</label>
+        <input id="message-subject" name="subject" type="text" maxlength="140" required />
+
+        <label for="message-body">Message</label>
+        <textarea id="message-body" name="message" rows="6" maxlength="5000" required></textarea>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input id="form-started-at" name="startedAt" type="hidden" />
+        <input id="submission-token" name="token" type="hidden" />
+
+        <button id="send-message" type="submit" disabled={!contactEndpoint}>Send message</button>
+        <p class="form-note" id="contact-status" role="status" aria-live="polite">
+          {contactEndpoint
+            ? "Submitting opens a Google confirmation page in a new tab. Check that tab to confirm whether your message was received."
+            : "The Google contact service has not been connected yet. The form will become available after setup."}
+        </p>
+      </form>
+      <p class="privacy-note">Your name, email address, subject, and message are sent to the site owner and saved in a private Google Sheet. Do not include passwords, authentication codes, or other sensitive information.</p>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .publication-grid, .editor-contact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:26px; align-items:start; }
+  .publication-grid p, .editor-panel p { color:#536477; line-height:1.75; }
+  .publication-grid h2, .editor-panel h2, .contact-panel h2 { margin:8px 0 12px; }
+  .standards-list { padding-left:20px; color:#536477; line-height:1.65; }
+  .standards-list li + li { margin-top:8px; }
+  .contact-panel form { display:grid; gap:9px; margin-top:18px; }
+  .contact-panel label { font-size:13px; font-weight:700; color:#263a50; margin-top:5px; }
+  .contact-panel input:not([type="hidden"]), .contact-panel textarea { width:100%; border:1px solid #cad5e1; border-radius:9px; padding:11px 12px; font:inherit; color:#172334; background:#fff; }
+  .contact-panel textarea { resize:vertical; min-height:130px; }
+  .contact-panel input:focus, .contact-panel textarea:focus { outline:2px solid #7ccbd5; outline-offset:1px; border-color:#087f91; }
+  .contact-panel button { justify-self:start; margin-top:8px; border:0; border-radius:9px; background:#123149; color:white; padding:12px 18px; font:inherit; font-weight:700; cursor:pointer; }
+  .contact-panel button:disabled { opacity:.45; cursor:not-allowed; }
+  .form-note, .privacy-note { color:#637489; font-size:12px; line-height:1.5; }
+  .privacy-note { border-top:1px solid #e4eaf0; padding-top:14px; margin-top:16px; }
+  .honeypot { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+  @media(max-width:800px) { .publication-grid, .editor-contact-grid { grid-template-columns:1fr; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const status = document.querySelector<HTMLElement>("#contact-status");
+  const tokenInput = document.querySelector<HTMLInputElement>("#submission-token");
+  const startedAtInput = document.querySelector<HTMLInputElement>("#form-started-at");
+
+  function makeToken(): string {
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes, (value) => value.toString(16).padStart(2, "0")).join("");
+  }
+
+  form?.addEventListener("focusin", () => {
+    if (startedAtInput && !startedAtInput.value) startedAtInput.value = String(Date.now());
+  });
+
+  form?.addEventListener("submit", () => {
+    if (form.dataset.configured !== "true" || !tokenInput || !startedAtInput || !status) return;
+
+    tokenInput.value = makeToken();
+    if (!startedAtInput.value) startedAtInput.value = String(Date.now() - 1000);
+    status.textContent = "Your submission is opening in a new tab. Check that tab for the delivery result before submitting again.";
+  });
+</script>
