@@ -1,13 +1,11 @@
 ---
+import { formatDate } from "../../utils/dates";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import incidents from "../../../data/incidents.json";
 
 const records = [...incidents].sort((a, b) =>
   String(b.first_seen_at ?? "").localeCompare(String(a.first_seen_at ?? ""))
 );
-const dateLabel = (value) => value
-  ? new Date(value).toLocaleDateString("en-CA", { timeZone: "UTC", dateStyle: "medium" })
-  : "Date not supplied";
 // Build the alert-type filter from the categories actually present in the register.
 // A newly introduced, validated category therefore appears automatically.
 const incidentCategories = [...new Set(records.map((record) => record.category).filter(Boolean))].sort();
@@ -61,7 +59,7 @@ const statusTagClass = (value) => ({
       </div>
       <h2>{incident.title}</h2>
       <p>{incident.summary}</p>
-      <p class="meta">{incident.province} · {incident.organization} · First reported {dateLabel(incident.first_seen_at)} · Updated {dateLabel(incident.updated_at)}</p>
+      <p class="meta">{incident.province} · {incident.organization} · First reported {formatDate(incident.first_seen_at)} · Updated {formatDate(incident.updated_at)}</p>
       <ul class="incident-sources">
         {incident.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a></li>)}
       </ul>
