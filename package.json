@@ -9,9 +9,10 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.4.0"
+    "astro": "7.4.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
-  }
+    "typescript": "5.9.3"
+  },
+  "description": "Independent reporting on Canadian cybersecurity and digital-service resilience."
 }

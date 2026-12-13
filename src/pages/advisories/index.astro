@@ -1,11 +1,11 @@
 ---
+import { formatDateTimeUtc } from "../../utils/dates";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import advisories from "../../../data/advisories.json";
 
 const items = [...advisories].sort((a, b) =>
   String(b.published_at ?? "").localeCompare(String(a.published_at ?? ""))
 );
-const dateLabel = (value) => value ? new Date(value).toLocaleString("en-CA", { timeZone: "UTC" }) + " UTC" : "Date not supplied";
 const categories = [...new Set(items.map((item) => item.category).filter(Boolean))].sort();
 const categoryLabel = (value) => ({
   "cyber-centre-alert": "Cyber Centre alerts",
@@ -36,7 +36,7 @@ const categoryTagClass = (value) => ({
         {item.identifiers?.length > 0 && <p class="meta">Identifiers: {item.identifiers.join(", ")}</p>}
         {item.vendor && <p class="meta">Vendor: {item.vendor}{item.product ? ` · Product: ${item.product}` : ""}</p>}
         {item.required_action && <p><strong>Issuing authority's required action:</strong> {item.required_action}</p>}
-        <p class="meta"><a href={item.source_url} target="_blank" rel="noopener noreferrer">{item.source_name}</a> · {dateLabel(item.published_at)}{item.change_type === "material_update" ? " · Material source update" : ""}</p>
+        <p class="meta"><a href={item.source_url} target="_blank" rel="noopener noreferrer">{item.source_name}</a> · {formatDateTimeUtc(item.published_at)}{item.change_type === "material_update" ? " · Material source update" : ""}</p>
       </article>)}
     </div><p class="muted" id="advisory-empty" hidden>No alerts match this type.</p></> : <section class="panel">
       <span class="pill">Collector configured</span>

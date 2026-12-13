@@ -13,11 +13,17 @@ DATA = ROOT / "data"
 INCIDENTS = DATA / "incidents.json"
 ADVISORIES = DATA / "advisories.json"
 SOURCES = DATA / "sources.json"
+PRIVACY_BREACHES = DATA / "privacy_breaches.json"
 
 REQUIRED_INCIDENT_FIELDS = {
     "id", "title", "summary", "organization", "province",
     "category", "confirmation_status", "first_seen_at",
     "updated_at", "sources", "history",
+}
+REQUIRED_PRIVACY_FIELDS = {
+    "id", "title", "organization", "province", "incident_date",
+    "published_at", "severity", "classification", "confirmation_status",
+    "affected_count", "information_exposed", "summary", "response", "sources",
 }
 REQUIRED_ADVISORY_FIELDS = {
     "id", "title", "url", "published_at", "source_id",
@@ -179,6 +185,68 @@ def validate_advisories() -> int:
     return len(records)
 
 
+def parse_iso_date(value, label: str, *, nullable: bool = False):
+    """Validate a calendar date stored as YYYY-MM-DD without timezone conversion."""
+    from datetime import date
+
+    if value is None and nullable:
+        return None
+    if not non_empty_string(value):
+        raise SystemExit(f"{label} must be a YYYY-MM-DD date")
+    try:
+        return date.fromisoformat(value)
+    except ValueError as exc:
+        raise SystemExit(f"{label} must be a valid YYYY-MM-DD date") from exc
+
+
+def validate_privacy_breaches() -> int:
+    """Validate privacy disclosures separately from cyber incident records."""
+    records = read_json(PRIVACY_BREACHES)
+    if not isinstance(records, list):
+        raise SystemExit("privacy_breaches.json must contain a JSON array")
+
+    seen = set()
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            raise SystemExit(f"Privacy record at index {index} must be an object")
+        missing = REQUIRED_PRIVACY_FIELDS - set(record)
+        if missing:
+            raise SystemExit(f"Privacy record {index}: missing fields: {sorted(missing)}")
+
+        record_id = record["id"]
+        if not non_empty_string(record_id) or record_id in seen:
+            raise SystemExit(f"Privacy record {index}: id must be non-empty and unique")
+        seen.add(record_id)
+
+        for field in ("title", "organization", "province", "information_exposed", "summary", "response"):
+            if not non_empty_string(record.get(field)):
+                raise SystemExit(f"{record_id}: {field} must be a non-empty string")
+
+        parse_iso_date(record.get("incident_date"), f"{record_id}.incident_date", nullable=True)
+        parse_iso_date(record.get("published_at"), f"{record_id}.published_at")
+
+        if record.get("confirmation_status") not in {"confirmed", "officially-reported"}:
+            raise SystemExit(f"{record_id}: invalid privacy confirmation_status")
+        if not non_empty_string(record.get("classification")) or not CATEGORY_SLUG.fullmatch(record["classification"]):
+            raise SystemExit(f"{record_id}: classification must be a lowercase kebab-case slug")
+        if record.get("severity") not in {"low", "medium", "high", "not-assessed"}:
+            raise SystemExit(f"{record_id}: invalid privacy severity")
+        affected = record.get("affected_count")
+        if affected is not None and (isinstance(affected, bool) or not isinstance(affected, int) or affected < 0):
+            raise SystemExit(f"{record_id}: affected_count must be a non-negative integer or null")
+
+        sources = record.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise SystemExit(f"{record_id}: at least one source is required")
+        for source_index, source in enumerate(sources):
+            if not isinstance(source, dict) or not non_empty_string(source.get("title")):
+                raise SystemExit(f"{record_id}: source {source_index} needs a title")
+            if not is_http_url(source.get("url")):
+                raise SystemExit(f"{record_id}: source {source_index} URL must be absolute HTTP(S)")
+
+    return len(records)
+
+
 def validate_research_candidates() -> int:
     """Validate the public discovery feed; editorial fields are prohibited."""
     path = DATA / "research_candidates.json"
@@ -263,12 +331,14 @@ def validate_sources() -> int:
 
 def main() -> None:
     incident_count = validate_incidents()
+    privacy_count = validate_privacy_breaches()
     advisory_count = validate_advisories()
     source_count = validate_sources()
     research_candidate_count = validate_research_candidates()
     print(
         "Validated "
         f"{incident_count} qualifying incident(s), "
+        f"{privacy_count} privacy record(s), "
         f"{advisory_count} advisory record(s), "
         f"{research_candidate_count} research candidate(s), and "
         f"{source_count} collector source(s)."
