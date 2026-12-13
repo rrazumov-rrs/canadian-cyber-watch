@@ -330,6 +330,150 @@ def parse_research_page(source: dict) -> list[dict]:
     return items
 
 
+
+class ResearchPageMetadata(HTMLParser):
+    """Extract conservative publication metadata from an official HTML page."""
+    def __init__(self) -> None:
+        super().__init__()
+        self.meta: dict[str, str] = {}
+        self.title_parts: list[str] = []
+        self.jsonld_parts: list[str] = []
+        self._in_title = False
+        self._in_jsonld = False
+        self._script_parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        values = dict(attrs)
+        if tag.lower() == "meta":
+            key = (values.get("property") or values.get("name") or values.get("itemprop") or "").strip().lower()
+            content = (values.get("content") or "").strip()
+            if key and content and key not in self.meta:
+                self.meta[key] = content
+        elif tag.lower() == "title":
+            self._in_title = True
+        elif tag.lower() == "script" and values.get("type", "").lower() == "application/ld+json":
+            self._in_jsonld = True
+            self._script_parts = []
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title:
+            self.title_parts.append(data)
+        if self._in_jsonld:
+            self._script_parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "title":
+            self._in_title = False
+        elif tag.lower() == "script" and self._in_jsonld:
+            value = "".join(self._script_parts).strip()
+            if value:
+                self.jsonld_parts.append(value)
+            self._script_parts = []
+            self._in_jsonld = False
+
+
+def structured_nodes(value):
+    """Yield JSON-LD objects, including objects nested in @graph or arrays."""
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from structured_nodes(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from structured_nodes(child)
+
+
+def structured_name(value) -> str | None:
+    if isinstance(value, str):
+        return clean_text(value, 180) or None
+    if isinstance(value, dict):
+        return clean_text(str(value.get("name") or ""), 180) or None
+    if isinstance(value, list):
+        for item in value:
+            result = structured_name(item)
+            if result:
+                return result
+    return None
+
+
+def enrich_research_page(record: dict, now: datetime) -> dict:
+    """Add source-page metadata; never infer incident facts from keyword matches."""
+    enriched = dict(record)
+    enriched["enriched_at"] = now.isoformat().replace("+00:00", "Z")
+    try:
+        parser = ResearchPageMetadata()
+        parser.feed(fetch_bytes(record["url"]).decode("utf-8", errors="replace"))
+        parser.close()
+
+        meta = parser.meta
+        nodes = []
+        for raw in parser.jsonld_parts:
+            try:
+                nodes.extend(structured_nodes(json.loads(raw)))
+            except (json.JSONDecodeError, TypeError):
+                continue
+
+        def first_meta(*keys: str) -> str:
+            for key in keys:
+                value = meta.get(key.lower())
+                if value:
+                    return clean_text(value, 700)
+            return ""
+
+        page_title = first_meta("og:title", "twitter:title") or clean_text(" ".join(parser.title_parts), 240)
+        page_description = first_meta("og:description", "description", "twitter:description")
+        published_raw = first_meta("article:published_time", "datepublished", "date")
+        modified_raw = first_meta("article:modified_time", "datemodified", "last-modified")
+        author = first_meta("author", "article:author")
+        publisher = first_meta("article:publisher", "publisher")
+
+        for node in nodes:
+            node_type = node.get("@type", [])
+            types = node_type if isinstance(node_type, list) else [node_type]
+            types = [str(item).rsplit("/", 1)[-1].casefold() for item in types]
+            if not page_title:
+                page_title = clean_text(str(node.get("headline") or node.get("name") or ""), 240)
+            if not page_description:
+                page_description = clean_text(str(node.get("description") or ""), 700)
+            if not published_raw:
+                published_raw = str(node.get("datePublished") or node.get("dateCreated") or "")
+            if not modified_raw:
+                modified_raw = str(node.get("dateModified") or "")
+            if not author:
+                author = structured_name(node.get("author")) or ""
+            if not publisher:
+                publisher = structured_name(node.get("publisher")) or ""
+            if "event" in types and not enriched.get("event_start_date"):
+                enriched["event_start_date"] = parse_datetime(str(node.get("startDate") or ""))
+
+        if page_title:
+            enriched["page_title"] = page_title
+        if page_description:
+            enriched["page_description"] = page_description
+            if not enriched.get("summary"):
+                enriched["summary"] = page_description[:500]
+        if author:
+            enriched["page_author"] = author
+        if publisher:
+            enriched["page_publisher"] = publisher
+
+        published_at = parse_datetime(published_raw)
+        modified_at = parse_datetime(modified_raw)
+        if published_at:
+            enriched["page_published_at"] = published_at
+            if not enriched.get("published_at"):
+                enriched["published_at"] = published_at
+        if modified_at:
+            enriched["page_modified_at"] = modified_at
+
+        enriched["enrichment_status"] = "complete"
+        enriched.pop("enrichment_error", None)
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, UnicodeDecodeError) as exc:
+        enriched["enrichment_status"] = "failed"
+        enriched["enrichment_error"] = str(exc)[:240]
+    return enriched
+
+
 def research_fingerprint(record: dict) -> str:
     relevant = {
         key: record.get(key)
@@ -360,6 +504,8 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
     failures: list[dict] = []
     new_count = 0
     updated_count = 0
+    enrichment_limit = max(0, int(config.get("research_enrichment_limit", 10)))
+    enrichment_attempts = 0
 
     for source, parser_fn in sources:
         try:
@@ -378,10 +524,30 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                     if timestamp else None
                 )
                 candidate_id = stable_id(record["source_id"], record.get("external_id") or record["url"])
-                fingerprint = research_fingerprint(record)
                 prior = seen.get(candidate_id)
+                old = existing.get(candidate_id)
                 detected_at = now.isoformat().replace("+00:00", "Z")
 
+                if old is None or old.get("enrichment_status") != "complete":
+                    if enrichment_attempts < enrichment_limit:
+                        record = enrich_research_page(record, now)
+                        enrichment_attempts += 1
+                    elif old is None:
+                        record["enrichment_status"] = "pending"
+                else:
+                    for field in (
+                        "page_title", "page_description", "page_published_at",
+                        "page_modified_at", "page_author", "page_publisher",
+                        "event_start_date", "enrichment_status", "enriched_at",
+                    ):
+                        if old.get(field) is not None:
+                            record[field] = old[field]
+                    if not record.get("summary") and old.get("summary"):
+                        record["summary"] = old["summary"]
+                    if not record.get("published_at") and old.get("published_at"):
+                        record["published_at"] = old["published_at"]
+
+                fingerprint = research_fingerprint(record)
                 if prior is None and parsed_timestamp is not None and parsed_timestamp < cutoff:
                     seen[candidate_id] = {
                         "fingerprint": fingerprint,
@@ -389,8 +555,23 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                     }
                     continue
 
-                old = existing.get(candidate_id)
                 if old and prior and prior.get("fingerprint") == fingerprint:
+                    # Source metadata is retained even when the listing feed is unchanged.
+                    if old.get("enrichment_status") == "complete" or record.get("enrichment_status") != "complete":
+                        continue
+                    candidate = dict(old)
+                    candidate.update({
+                        key: value for key, value in record.items()
+                        if key in {
+                            "summary", "published_at", "page_title", "page_description",
+                            "page_published_at", "page_modified_at", "page_author",
+                            "page_publisher", "event_start_date", "enrichment_status",
+                            "enriched_at", "enrichment_error",
+                        }
+                    })
+                    candidate["updated_at"] = detected_at
+                    existing[candidate_id] = candidate
+                    updated_count += 1
                     continue
 
                 if old:
@@ -405,6 +586,14 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                         "category": record["category"],
                         "updated_at": detected_at,
                     })
+                    for field in (
+                        "page_title", "page_description", "page_published_at",
+                        "page_modified_at", "page_author", "page_publisher",
+                        "event_start_date", "enrichment_status", "enriched_at",
+                        "enrichment_error",
+                    ):
+                        if field in record:
+                            candidate[field] = record[field]
                     candidate.setdefault("review_status", "new")
                     candidate.setdefault("review_note", "")
                     updated_count += 1
@@ -421,6 +610,14 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                         "category": record["category"],
                         "first_seen_at": detected_at,
                         "updated_at": detected_at,
+                        **{
+                            field: record[field] for field in (
+                                "page_title", "page_description", "page_published_at",
+                                "page_modified_at", "page_author", "page_publisher",
+                                "event_start_date", "enrichment_status", "enriched_at",
+                                "enrichment_error",
+                            ) if field in record
+                        },
                         "review_status": "new",
                         "review_note": "",
                     }
@@ -462,7 +659,8 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
     })
     print(
         f"Research sources checked successfully: {successful_sources}/{len(sources)}; "
-        f"new leads: {new_count}; updated leads: {updated_count}"
+        f"new leads: {new_count}; updated leads: {updated_count}; "
+        f"page enrichments attempted: {enrichment_attempts}/{enrichment_limit}"
     )
 
 
