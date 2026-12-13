@@ -12,6 +12,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -118,6 +119,7 @@ def source_category(source: dict, default: str) -> str:
 
 
 def fetch_bytes(url: str) -> bytes:
+    """Fetch a bounded HTTP(S) response with retries for transient failures."""
     if not is_http_url(url):
         raise ValueError(f"Refusing non-HTTP(S) source URL: {url!r}")
 
@@ -128,11 +130,33 @@ def fetch_bytes(url: str) -> bytes:
             "Accept": "application/atom+xml, application/rss+xml, application/xml, application/json, */*",
         },
     )
-    with urllib.request.urlopen(request, timeout=35) as response:
-        body = response.read(MAX_BYTES + 1)
-    if len(body) > MAX_BYTES:
-        raise ValueError(f"Response exceeds {MAX_BYTES} bytes")
-    return body
+    retryable_statuses = {408, 425, 429, 500, 502, 503, 504}
+    last_error = None
+
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=35) as response:
+                body = response.read(MAX_BYTES + 1)
+            if len(body) > MAX_BYTES:
+                raise ValueError(f"Response exceeds {MAX_BYTES} bytes")
+            return body
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in retryable_statuses or attempt == 2:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                delay = min(max(float(retry_after), 0), 10) if retry_after else 2 ** attempt
+            except (TypeError, ValueError):
+                delay = 2 ** attempt
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+    raise last_error or RuntimeError("Source request failed without an error detail")
 
 
 def local_name(tag: str) -> str:
