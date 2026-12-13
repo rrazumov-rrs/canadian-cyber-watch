@@ -518,7 +518,15 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
     existing_records = read_json(RESEARCH_FILE, [])
     if not isinstance(existing_records, list):
         raise SystemExit("research_candidates.json must contain a JSON array")
-    existing = {item.get("id"): item for item in existing_records if isinstance(item, dict) and item.get("id")}
+    existing = {}
+    for item in existing_records:
+        if not isinstance(item, dict) or not item.get("id"):
+            continue
+        # Public discovery data must never carry editorial decisions or notes.
+        public_item = dict(item)
+        public_item.pop("review_status", None)
+        public_item.pop("review_note", None)
+        existing[public_item["id"]] = public_item
     cutoff = now - timedelta(days=int(config.get("research_bootstrap_window_days", 14)))
     sources = [
         *((source, parse_feed) for source in config.get("research_feeds", [])),
@@ -661,8 +669,6 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                     ):
                         if field in record:
                             candidate[field] = record[field]
-                    candidate.setdefault("review_status", "new")
-                    candidate.setdefault("review_note", "")
                     updated_count += 1
                 else:
                     candidate = {
@@ -685,8 +691,6 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                                 "enrichment_error",
                             ) if field in record
                         },
-                        "review_status": "new",
-                        "review_note": "",
                     }
                     new_count += 1
 
@@ -714,6 +718,9 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
             key=lambda item: item.get("published_at") or item.get("first_seen_at", ""),
             reverse=True,
         )[:maximum]
+        for item in ordered:
+            item.pop("review_status", None)
+            item.pop("review_note", None)
         write_json(RESEARCH_FILE, ordered)
         write_json(RESEARCH_SEEN_FILE, {"items": seen})
 
