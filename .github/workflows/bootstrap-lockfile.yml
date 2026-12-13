@@ -29,7 +29,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22
-          cache: npm
       - name: Generate lockfile without running package scripts
         run: npm install --package-lock-only --ignore-scripts
       - name: Commit lockfile
