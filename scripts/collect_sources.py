@@ -556,6 +556,12 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                     if not record.get("published_at") and old.get("published_at"):
                         record["published_at"] = old["published_at"]
 
+                if (
+                    not record.get("published_at")
+                    and isinstance(prior, dict)
+                    and prior.get("page_published_at")
+                ):
+                    record["published_at"] = prior["page_published_at"]
                 timestamp = record.get("published_at")
                 parsed_timestamp = (
                     datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
@@ -568,6 +574,7 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                     seen[candidate_id] = {
                         "fingerprint": fingerprint,
                         "source_fingerprint": source_fingerprint,
+                        "page_published_at": record.get("page_published_at"),
                         "first_seen_at": detected_at,
                     }
                     continue
@@ -646,6 +653,7 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                 seen[candidate_id] = {
                     "fingerprint": fingerprint,
                     "source_fingerprint": source_fingerprint,
+                    "page_published_at": candidate.get("page_published_at"),
                     "first_seen_at": candidate.get("first_seen_at", detected_at),
                 }
 
