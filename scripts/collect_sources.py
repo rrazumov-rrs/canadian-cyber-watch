@@ -537,17 +537,21 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                     )
                 )
 
+                did_enrich = False
                 if needs_enrichment and enrichment_attempts < enrichment_limit:
                     record = enrich_research_page(record, now)
                     enrichment_attempts += 1
-                elif needs_enrichment and old is None:
+                    did_enrich = True
+                elif needs_enrichment:
                     record["enrichment_status"] = "pending"
 
-                if old and not (needs_enrichment and enrichment_attempts <= enrichment_limit):
+                if old and (
+                    not did_enrich or record.get("enrichment_status") != "complete"
+                ):
                     for field in (
                         "page_title", "page_description", "page_published_at",
                         "page_modified_at", "page_author", "page_publisher",
-                        "event_start_date", "enrichment_status", "enriched_at",
+                        "event_start_date",
                     ):
                         if old.get(field) is not None:
                             record[field] = old[field]
