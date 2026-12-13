@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The queue collects keyword-matched items from configured official sources so an editor can investigate them. A queue match is not an incident confirmation and is not published on the public website.
+The public collector emits keyword-matched source leads for import into the private editorial repository. A match is not an incident confirmation and is not published as a public incident.
 
 ## Files
 
@@ -25,7 +25,7 @@ Allowed review statuses:
 | `rejected` | Not relevant, insufficient evidence, or otherwise unsuitable |
 | `duplicate` | Same underlying event already represented elsewhere |
 
-When source details materially change, the collector refreshes source fields but preserves the review status and review note.
+When source details materially change, the private sync refreshes public source fields while preserving all private editorial fields.
 
 ## Review procedure
 
@@ -35,13 +35,13 @@ When source details materially change, the collector refreshes source fields but
 4. Check for an existing incident or article before creating anything new.
 5. Decide the destination as well as the status: incident register, privacy register, follow-up article, source/reference only, or duplicate. A candidate can be rejected for the incident register but accepted for another editorial destination.
 6. Record a short, evidence-based reason. For accepted items, create or update the relevant register record or article using the editorial policy. Do not count follow-up developments as new incidents.
-7. To record a decision, edit the candidate JSON fields `review_status` and `review_note` and commit the change. The scheduled collector preserves these fields when it refreshes a source item.
+7. Record decisions only in the private editorial repository. Never edit or store private review fields in the public repository.
 
 Do not copy confidential evidence, credentials, victim personal information, or sensitive investigative details into this queue.
 
-## Important visibility limitation
+## Visibility and privacy boundary
 
-The GitHub repository is public. The JSON queue is therefore publicly readable even though its records are not rendered on the website. It is suitable only for public-source metadata and non-sensitive review notes. A genuinely private editorial dashboard would require a separate authenticated backend or private repository.
+The public repository and `data/research_candidates.json` are publicly readable. This file is only a machine-readable discovery feed containing public-source metadata. Do not store editorial decisions, internal notes, evidence assessments, review history, personal information, or confidential material here. The private repository `rrazumov-rrs/canadian-cyber-watch-editorial` is the system of record for editorial status, destination, evidence, decision notes, review history, tags, and ownership. The public repository no longer provides an editorial review page.
 
 ## Automated page enrichment
 
