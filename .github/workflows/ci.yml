@@ -1,0 +1,39 @@
+name: Pull request validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install exact npm dependencies
+        run: npm ci
+      - name: Run regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate public data
+        run: python3 scripts/validate_data.py
+      - name: Build static site
+        env:
+          PUBLIC_GOOGLE_APPS_SCRIPT_URL: ${{ vars.PUBLIC_GOOGLE_APPS_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbyTMgJgLsJyC2yo600RULhk8QQgdhv4IuIfGg9M0KetAJyJ0n3dX2y88vuFfAJI5skg7w/exec' }}
+        run: npm run build
