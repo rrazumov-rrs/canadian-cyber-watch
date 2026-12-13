@@ -282,5 +282,6 @@
       "province": "Ontario",
       "scope_note": "Monitored as a title-link page because no stable public feed endpoint was confirmed. Page matches create leads only; inspect the underlying item for details."
     }
-  ]
+  ],
+  "research_enrichment_limit": 10
 }
