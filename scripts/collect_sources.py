@@ -527,14 +527,23 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                 prior = seen.get(candidate_id)
                 old = existing.get(candidate_id)
                 detected_at = now.isoformat().replace("+00:00", "Z")
+                source_fingerprint = research_fingerprint(record)
+                needs_enrichment = (
+                    old is None
+                    or old.get("enrichment_status") != "complete"
+                    or (
+                        isinstance(prior, dict)
+                        and prior.get("fingerprint") != source_fingerprint
+                    )
+                )
 
-                if old is None or old.get("enrichment_status") != "complete":
-                    if enrichment_attempts < enrichment_limit:
-                        record = enrich_research_page(record, now)
-                        enrichment_attempts += 1
-                    elif old is None:
-                        record["enrichment_status"] = "pending"
-                else:
+                if needs_enrichment and enrichment_attempts < enrichment_limit:
+                    record = enrich_research_page(record, now)
+                    enrichment_attempts += 1
+                elif needs_enrichment and old is None:
+                    record["enrichment_status"] = "pending"
+
+                if old and not (needs_enrichment and enrichment_attempts <= enrichment_limit):
                     for field in (
                         "page_title", "page_description", "page_published_at",
                         "page_modified_at", "page_author", "page_publisher",
