@@ -67,8 +67,6 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
           <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
         </div>
         <input id="form-started-at" name="startedAt" type="hidden" />
-        <!-- Legacy compatibility with an older deployed Apps Script version; not an authentication control. -->
-        <input id="submission-token" name="token" type="hidden" />
 
         <button id="send-message" type="submit" disabled={!contactEndpoint}>Send message</button>
         <p class="form-note" id="contact-status" role="status" aria-live="polite">
@@ -106,16 +104,8 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
   const form = document.querySelector<HTMLFormElement>("#contact-form");
   const status = document.querySelector<HTMLElement>("#contact-status");
   const startedAtInput = document.querySelector<HTMLInputElement>("#form-started-at");
-  const legacyTokenInput = document.querySelector<HTMLInputElement>("#submission-token");
   const submitButton = document.querySelector<HTMLButtonElement>("#send-message");
 
-  function makeLegacyCompatibilityValue(): string {
-    // Older live Apps Script deployments checked only this value's format.
-    // This is compatibility scaffolding, not CSRF protection or authentication.
-    const bytes = new Uint8Array(16);
-    window.crypto.getRandomValues(bytes);
-    return Array.from(bytes, (value) => value.toString(16).padStart(2, "0")).join("");
-  }
 
   form?.addEventListener("focusin", () => {
     if (startedAtInput && !startedAtInput.value) {
@@ -131,12 +121,6 @@ const contactEndpoint = (import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL ?? "").tr
     }
 
     if (!startedAtInput || !status || !submitButton) return;
-
-    // Keep the legacy token-shaped field until the separate Apps Script
-    // deployment has been updated. The revised server ignores this field.
-    if (legacyTokenInput) {
-      legacyTokenInput.value = makeLegacyCompatibilityValue();
-    }
 
     // Keyboard submission or autofill may not trigger focusin on every field.
     if (!startedAtInput.value) {
