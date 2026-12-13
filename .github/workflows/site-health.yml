@@ -31,9 +31,8 @@ jobs:
               ("/incidents/", "html"),
               ("/privacy/", "html"),
               ("/advisories/", "html"),
-              ("/data/incidents.json", "json"),
-              ("/data/privacy_breaches.json", "json"),
-              ("/data/advisories.json", "json"),
+              ("/about/", "html"),
+              ("/reports/2026-12-12-powerschool-opc-follow-up/", "html"),
           ]
 
           failures = []
