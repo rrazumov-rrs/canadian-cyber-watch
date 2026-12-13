@@ -6,7 +6,7 @@ Independent coverage of Canadian cybersecurity incidents, vulnerabilities, and d
 
 The public Astro site and GitHub Pages deployment are active. A scheduled GitHub Actions collector imports source-linked notices from the Canadian Centre for Cyber Security and CISA's Known Exploited Vulnerabilities catalogue into the technical advisory feed. The collector does not create standalone news articles or infer that a global vulnerability is a Canadian incident.
 
-Editorial articles are written and reviewed separately. The incident register is maintained independently and should contain only appropriately sourced records.
+Editorial articles are written and reviewed separately. The incident register is maintained independently and should contain only appropriately sourced records. Candidate discovery is exposed only as public-source metadata for synchronization; all editorial decisions and internal review notes are held in a separate private repository. There is no public editorial review interface.
 
 ## Editorial principles
 
@@ -40,8 +40,8 @@ npm run dev
 
 1. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source.
 2. Review the workflow files in `.github/workflows/`.
-3. Add API credentials only as GitHub Actions secrets after the reporting pipeline is implemented.
-4. Run workflows manually before enabling scheduled publication.
+3. Keep credentials in GitHub Actions secrets; never commit them.
+4. Run workflows manually before relying on scheduled collection.
 
 No license has been selected. Until one is added, default copyright rules apply.
 
