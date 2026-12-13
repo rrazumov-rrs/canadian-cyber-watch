@@ -2,395 +2,591 @@
   "items": {
     "08ef7568ce6b4425ea9e0e8f": {
       "fingerprint": "94912fa5945849641d76392d676f9d1120da8eb952273318764bb4c6cde58b5b",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-01-09T05:00:00Z",
+      "source_fingerprint": null
     },
     "45e03a13b407ab338ad12a30": {
       "fingerprint": "e7aa4343616f333604994065c6eccedda7c2fd1054407ef752328f77ab24931c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-11-25T05:00:00Z",
+      "source_fingerprint": null
     },
     "1fa3ae222b33bcc8d61ae7e2": {
       "fingerprint": "cc884009850b61f78b1053d7485e4192f02ae9a092401211617b89abd8a0b0e4",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-03-05T05:00:00Z",
+      "source_fingerprint": null
     },
     "0b4e74122a8a83ef3ff31804": {
       "fingerprint": "8f17453aa4b7d609821d98386564727802d7f7294323c9aaaef1fd622f6ea931",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-06-20T05:00:00Z",
+      "source_fingerprint": null
     },
     "47f8ecbb8f16dee894b54592": {
       "fingerprint": "2400aa5abcbe7a370dff77607cdc14bc886c815dd50e5e1eeb02fa11aca94d24",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-07-31T05:00:00Z",
+      "source_fingerprint": null
     },
     "194b047374053555c83fd58e": {
       "fingerprint": "d50055961c85ac32fcb2f426a0d064916ab5617c662dd3b613a3301aaf662e59",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-07-15T05:00:00Z",
+      "source_fingerprint": null
     },
     "e2ea6348d589f64c654ef227": {
       "fingerprint": "0a447193f1710e9c5a196d7753ae810821a65bfbb2256f980b40b344c4c883d9",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-05-19T05:00:00Z",
+      "source_fingerprint": null
     },
     "cdeaba09d71c95342c1dd784": {
       "fingerprint": "721cbcddfc93560c77ff2fd7bdfa10ee32be8fd0500a40cce48ab1b56021f082",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2021-03-30T05:00:00Z",
+      "source_fingerprint": null
     },
     "ab8db84b4813b6881244e722": {
       "fingerprint": "fb23ef09c20a7a02b6dd2d35fb2b2cfd7c17db6ec0f5cc06412a68a85486bf66",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2020-12-14T05:00:00Z",
+      "source_fingerprint": null
     },
     "1989202946a91f60372db1e9": {
       "fingerprint": "5051b4025e7e6d7f2665b9a7d1c69c074f3d089d4d0ca7bb4533fcf0950fd85c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2020-07-09T05:00:00Z",
+      "source_fingerprint": null
     },
     "a9c07c99da25dca87962a854": {
       "fingerprint": "58d8f087c48e0507dfe63887e22152a8b0c26fe9bb8f3338dfa81819f00073a0",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2020-08-04T05:00:00Z",
+      "source_fingerprint": null
     },
     "3a7e2564559db882f31d4abe": {
       "fingerprint": "1b50f643c35186e84b21fd85b75c5cc444908aafc56c230a2c2d363251bca28d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-03-31T05:00:00Z",
+      "source_fingerprint": null
     },
     "615587f5effcf563696da5ea": {
       "fingerprint": "eff2c88798754a5b94281a48b6ef6501f3da5e518c7cafbcd5880d98ff46c99e",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-03-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "148472527b83c08c11bd68dd": {
       "fingerprint": "959da0e097097e71e8c59d3c9b6212b33121a9960787d694f03526b86e13fcbf",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-02-07T05:00:00Z",
+      "source_fingerprint": null
     },
     "83fcfca4650a558f92da2b96": {
       "fingerprint": "6d7325819f499a42b1e1b7c46024049cae7f35a67095786f8c7080493e9542da",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-04-09T05:00:00Z",
+      "source_fingerprint": null
     },
     "50b240d31729b324e9b935e1": {
       "fingerprint": "a2f246d1f5f3c67f41298b91d4f0f8426a50c3240d3f948f546720f39f54bc30",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-08-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "22a07419044c1fdb779da1dc": {
       "fingerprint": "b68a73f72385c117e092a580d29984f2809783bf209e4566f7a6f57b59b5896c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-11-02T05:00:00Z",
+      "source_fingerprint": null
     },
     "d5e80ccd21084cd18d5d5e48": {
       "fingerprint": "64ee4a017f85faa6bab457a267133a0ce0fd72e63e1271f0f05e2eb894aeed0c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-05-24T05:00:00Z",
+      "source_fingerprint": null
     },
     "d8cc99e8a8bdfd1446dfe113": {
       "fingerprint": "ab63ee98710643b72c9f3c12730c6d03e143ef175da7f427df4a2bce6f904528",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-04-26T05:00:00Z",
+      "source_fingerprint": null
     },
     "4b3e675acea39cebfdc93b22": {
       "fingerprint": "18cc18355e78603bc72755e6372ca9c01dda506aab3bb1700a260bbf184f1e68",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-08-14T05:00:00Z",
+      "source_fingerprint": null
     },
     "c40d6630fbd9226a86c3d1bb": {
       "fingerprint": "c0dd956eee13c17e7915c6cd6f5470a8d89a60137f305e1935cae60277fb9af9",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-02-10T05:00:00Z",
+      "source_fingerprint": null
     },
     "807499565f1e51bd59232cc0": {
       "fingerprint": "b13d3326759b3dc666ff083bf74a3a17b0e06130400205f539d68df46bd33bfc",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-08-27T05:00:00Z",
+      "source_fingerprint": null
     },
     "3b796413037e5154337af05f": {
       "fingerprint": "fc6b037200f66284ca2a6d20251fa6aef3124dd9bdf1cb0532cbb16b0477b5e7",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-08-10T05:00:00Z",
+      "source_fingerprint": null
     },
     "21f6929a93b41e9fc69906a9": {
       "fingerprint": "c9711ffad2f60643a988cc795bf5002bba013085118381d1f50e58e1dba1ab92",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-08-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "2782177264eca05c76b19db7": {
       "fingerprint": "b1385a5a13f7da7dd870c1d156905ff175a65303f06e47c21c7f97eedd7714d1",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-02-18T05:00:00Z",
+      "source_fingerprint": null
     },
     "40b58f5b3991ebfd84a56e4d": {
       "fingerprint": "1cfd5203e47332d601a2be3741cf3efdf148df57af4b91f55fbd3df2309a5bd9",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-06-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "a471cae49b17ea44a355f17a": {
       "fingerprint": "2686e1476dfa27941872d54f77380f21507a5c71a6e7caf7a4b86e08491d16be",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-09-23T05:00:00Z",
+      "source_fingerprint": null
     },
     "7f5f6061191a2f00d7f74783": {
       "fingerprint": "cd946df764424bb2a99cac7944450eb7faba8fc887fe163b03cf048aafdfafa0",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-08-01T05:00:00Z",
+      "source_fingerprint": null
     },
     "3610424e6a035622307d1025": {
       "fingerprint": "5cb1ba1be482387a8fcf361c3f193ddf71f79584368c1703671bdf6df05079aa",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-07-14T05:00:00Z",
+      "source_fingerprint": null
     },
     "ac83e7d2e25ff1e0b49f7256": {
       "fingerprint": "b8d8c8a78046f5282c88950fbaf64a05f6442ac4cdfcdc2ee9e97a75c8f9950c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-02-24T05:00:00Z",
+      "source_fingerprint": null
     },
     "2fcb6ec707b5c60b173ee966": {
       "fingerprint": "cf90162a72770c2d2cf0bb0d3027ea08e8fa695664a459536a9175c6aa2505e7",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-01-25T05:00:00Z",
+      "source_fingerprint": null
     },
     "9f32d951fc6bf5f67d5a5caa": {
       "fingerprint": "df420016645c520b675ab09876ab9c80eb1cf69132253ea6ca7f9932e083fca5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-04-21T05:00:00Z",
+      "source_fingerprint": null
     },
     "6a6680e0348c4bfaf711e44a": {
       "fingerprint": "fc0128da0e1da2fca2efdaa64173333572a9839ddd051bdc6f18ef372b01c51a",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-04-13T05:00:00Z",
+      "source_fingerprint": null
     },
     "c5745f37c84ddcb6a45de8ea": {
       "fingerprint": "735d689eb5eb5a92b247983e1c11e4963a315202714a8b3674cc4b3d8353969d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-04-23T05:00:00Z",
+      "source_fingerprint": null
     },
     "90d7b5ae413e2b3c236ba13a": {
       "fingerprint": "49da705e1d3a19ec479885624318c7366ace388f7260b1c2802448c8bdb3a038",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2014-03-21T05:00:00Z",
+      "source_fingerprint": null
     },
     "ba1ca107ce6c010ea7b5b18c": {
       "fingerprint": "d99b3e0b7c2ec329b3209e59eed907159f8a265d3fe783ee25a0be6acda65593",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2014-04-23T05:00:00Z",
+      "source_fingerprint": null
     },
     "8b311497aa11935f0806235b": {
       "fingerprint": "40d1e42c192964a79c79add6be35b9c0c44201d7e3b23ee47d8fcd25870fb6fd",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2013-12-18T05:00:00Z",
+      "source_fingerprint": null
     },
     "5b84e1da833f2cb21a6d5bd5": {
       "fingerprint": "576de2e07f754c545dc442974c35e97ec54acd50840259757dcdeb40e18d5ac3",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2013-10-02T05:00:00Z",
+      "source_fingerprint": null
     },
     "4ad3c2d2b8a2b12842507941": {
       "fingerprint": "e5186170d909fefa298b4c5862de3a05246b1a5ac85f40cd86fb2e1da39e9a0c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2012-10-31T05:00:00Z",
+      "source_fingerprint": null
     },
     "791f137c2f566397258f6d1e": {
       "fingerprint": "30d0ce066ca242a25846351c5fcbdd5c407f5ed9843d38a2523d0e22926c52f2",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2013-04-15T05:00:00Z",
+      "source_fingerprint": null
     },
     "8972c94888d6be30ab05447b": {
       "fingerprint": "0d40767b0d033a976ef6634055f4d139476c9dc474afb7b401f80e5369976039",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2009-12-21T05:00:00Z",
+      "source_fingerprint": null
     },
     "0939802d1a81cceba0f50f60": {
       "fingerprint": "f9f190b231d644c2aa47a6d60badbfefbe33acafafe0072bd75e5716b221d00f",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2011-06-30T05:00:00Z",
+      "source_fingerprint": null
     },
     "46dc702a17ce0751f2abfa95": {
       "fingerprint": "dfbad106acd31b9674f0a2853361b0f031b7882c2cf6131234da74f407792b14",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2009-07-16T05:00:00Z",
+      "source_fingerprint": null
     },
     "64443b5135b4c03ba88c890f": {
       "fingerprint": "5e5691f6066065878319dd8c9d45a1a9d96853612d6e8cf05b762b8eeff2f102",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2007-11-15T05:00:00Z",
+      "source_fingerprint": null
     },
     "244b85363ae2695a0e9be52a": {
       "fingerprint": "a0b5c680c8cd5fb5758d0ef4e6545acb639cbafdaa59578b202c613467a77b00",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2006-03-06T05:00:00Z",
+      "source_fingerprint": null
     },
     "c77f1fd064c9a799c63d48ee": {
       "fingerprint": "17dfdfd4b107f70ffd4debde60d2006b38f5f1507cfc46b835551f3ac5a1e273",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2006-07-21T05:00:00Z",
+      "source_fingerprint": null
     },
     "7b4fb23aea941507a01794c4": {
       "fingerprint": "29fb15780e476cce197e1483ea7ef84dc1773f8aa440453976cc1b227cb20979",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2006-01-27T05:00:00Z",
+      "source_fingerprint": null
     },
     "4e1d1b5215605bcb58d628bd": {
       "fingerprint": "3873b934d21e91d64edc75fb015c2743c873cb0c5127b06003dd0eb28062fbd5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2005-11-21T05:00:00Z",
+      "source_fingerprint": null
     },
     "e97341338ea94a7fa8e55c68": {
       "fingerprint": "4314b45864f3cce922aa2877d85033043b235540209a92431b97fe95f33f99f5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2005-07-29T05:00:00Z",
+      "source_fingerprint": null
     },
     "5dc3b3a146a3001f067dbfa1": {
       "fingerprint": "649e5b926e56364e37339bd9ca6ae4b96dedf11aeffcf73f0ee09da3136a05eb",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2004-06-05T05:00:00Z",
+      "source_fingerprint": null
     },
     "f7aad2e6208a7074801fc48a": {
       "fingerprint": "3b7ba44a11615c70d15d87cd722ffd7b8df53dbaa6c9a49ce3e49ab3c78e22fd",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2002-10-16T05:00:00Z",
+      "source_fingerprint": null
     },
     "39825d1f2ac1064d8bbb30ea": {
       "fingerprint": "e62ff4db0a4ec9c910f26316c75f015e294ac36af08b20442e96ac8ddca63204",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2002-10-16T05:00:00Z",
+      "source_fingerprint": null
     },
     "8090e3f74fcc9d772624ae98": {
       "fingerprint": "135ddece40ae42cfa68674f44a09606e81a8ec10bc523bc578d566f7ddad40bd",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2001-04-20T05:00:00Z",
+      "source_fingerprint": null
     },
     "970b8486f94ba4fa7a279962": {
       "fingerprint": "8bdaa870b0b170d6b6c5acfc9cbf8a056e3e81fba1753e0e34f0a08a63e2462e",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-02-26T05:00:00Z",
+      "source_fingerprint": null
     },
     "6240dc4c9267616c91096015": {
       "fingerprint": "6fd49e911fa43c334e1fc09f8fc856a7d18957ab2e1f6d02b5f26e9295ad9083",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-03-24T05:00:00Z",
+      "source_fingerprint": null
     },
     "555dde4c1be175be69165545": {
       "fingerprint": "4b56c68725bd421f15f7c9540016c46ee017f0e3b5868f9142d92a68dcd086a7",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-03-25T05:00:00Z",
+      "source_fingerprint": null
     },
     "1c06bc515a5e824508a3012a": {
       "fingerprint": "2a3f02757ba59c5a772d69a2ae3dc1cfd511f82491cb6f408e44865d33aed0ea",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-05-07T05:00:00Z",
+      "source_fingerprint": null
     },
     "fc43be1ded92b0d143a3abe5": {
       "fingerprint": "a0d91d9b10fa22f852abacdadd5ffcc2bba148d707ded33165d4a5a3697c21fd",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-06-26T05:00:00Z",
+      "source_fingerprint": null
     },
     "d3f2d76628ba8c63634c5e51": {
       "fingerprint": "a59475bff3aca283c61e8d134a17a1619c47ef8ee5066a9d2e5e439574d699c1",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-02-26T05:00:00Z",
+      "source_fingerprint": null
     },
     "3cd287cc4f11b9a94a808afa": {
       "fingerprint": "fb02101e9d41b00c58757b8f5b934af769a2184b957011ab2d447c0d029e8dcc",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-04-29T05:00:00Z",
+      "source_fingerprint": null
     },
     "981ded5dff5e7706c4bdb907": {
       "fingerprint": "7698aaefa272d621bf26157516afde2b76fdb9f09086fe098b6a5484438bea3e",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-03-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "c555d1e1a2eb6e27fb219880": {
       "fingerprint": "fa705c412315058880885d0dc132d7270fe4ae26ea6e2a89428115361b32d529",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-03-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "7c20cd2a25d8eff5e3777a82": {
       "fingerprint": "53bbcba13f5c1ffdc9eb374cc603181f4e645b85fe3931b60eaa5d4f976fe91c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-02-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "12d072c5352a32743c38d85f": {
       "fingerprint": "1beca4dd811e46845f56804b700102ef34c96bad5aa3a660ef4550291ed25791",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-09-11T05:00:00Z",
+      "source_fingerprint": null
     },
     "d538ff4b90094278f4922f51": {
       "fingerprint": "144c75c006cad8f5543d111dd81081e5a9fdd554c4edbffcebb5831e133fe4c1",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-01-24T05:00:00Z",
+      "source_fingerprint": null
     },
     "a0475b3a1478459737a9dbbf": {
       "fingerprint": "510d8c696ec62844132a5b70f028a4ae3b13ca453ac016430e6043c29ad1cc80",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-02-15T05:00:00Z",
+      "source_fingerprint": null
     },
     "09e7bad4964fe41d71c779f6": {
       "fingerprint": "d4f8fda89a60fbddd2988ba02cef48cec7545f6bb43edad79a9f4b07f673a0ef",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-12-14T05:00:00Z",
+      "source_fingerprint": null
     },
     "e4d02e7fc3d60b3661596431": {
       "fingerprint": "c464965148a8af9a87f739d4937eedb3da4364c21865970fd03fc9a595dbf535",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-09-19T05:00:00Z",
+      "source_fingerprint": null
     },
     "c70393fd3d69a8b5cf8d7fd8": {
       "fingerprint": "d9ed018bb1478bcf30c438856c212fa26b0c3cc01959d8f01714a7feae0789db",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-02-15T05:00:00Z",
+      "source_fingerprint": null
     },
     "66a82deb6a76979457a1a929": {
       "fingerprint": "570f4bb1fc72a4f77f465e94bdeeb7fbfd6de52d7cd91ae1f585c2ff9ca98cbd",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-04-13T05:00:00Z",
+      "source_fingerprint": null
     },
     "223824748f8fa0f9813b28ae": {
       "fingerprint": "812529ad719efdf21b723010de88f5507ea5f19d6593485a9b78db30577761f8",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-02-23T05:00:00Z",
+      "source_fingerprint": null
     },
     "c4d61177d5d47c79b47c2c60": {
       "fingerprint": "8bba773f988e8cd88aec5d127292bfca379f3103e315739423fce8bec757b5d5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-12-02T05:00:00Z",
+      "source_fingerprint": null
     },
     "bbce4c5c10246e1ca24c364d": {
       "fingerprint": "8acd45a17324fe6dac6ac901a74ede2137e33ae6a6f6fd03dc64e8067c7efa5e",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-05-13T05:00:00Z",
+      "source_fingerprint": null
     },
     "ad3103c9d00ec9c785f8d93d": {
       "fingerprint": "eeefb7f0c9185d4074a4935af41229a4ce08193c5f8b0625e9e45d66c632b839",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-05-20T05:00:00Z",
+      "source_fingerprint": null
     },
     "5e282cc5d94fa5c264ef9d8e": {
       "fingerprint": "897a9ba0f3fa5bb2835fcbcef3946dc462c0e86979c3a719d529dff057c32739",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2020-08-07T05:00:00Z",
+      "source_fingerprint": null
     },
     "2a6607feeca0d04b64117e56": {
       "fingerprint": "820001ca67f32ff8d4eaf5f5fa384b03c3deb8c2e523e7ccfe57ab70a106bbeb",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2020-07-14T05:00:00Z",
+      "source_fingerprint": null
     },
     "e9e44bda68b1b21210c27bf4": {
       "fingerprint": "972e5922056e621fa8fc5d64d64d543fc9ea1306fccb9fed5275fe33479c5eef",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-12-30T05:00:00Z",
+      "source_fingerprint": null
     },
     "156b5a052ffdbb4e4213000c": {
       "fingerprint": "2073dae4141916f433d443f5efdb84a3d8bf23802680befcaa7dfd6d40a56b3f",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-03-29T05:00:00Z",
+      "source_fingerprint": null
     },
     "deb58de5638ed7980708bfe9": {
       "fingerprint": "6d83def581adf925b5c72699f36b18423356e675ac21b0f40894818ebc18052c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-02-11T05:00:00Z",
+      "source_fingerprint": null
     },
     "f9cf35a8b5e51b1e738037bb": {
       "fingerprint": "f8c357c65fae63f66f2fabd6e2dd8a7e7db12524a4f68baf1c4bb7594b7aa67d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-03-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "d9cc3b2b18295187bd071706": {
       "fingerprint": "8a79bdbff1de9781e82d3078165452f96290333c2f2e0bea2ad994cf69e7df68",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-05-15T05:00:00Z",
+      "source_fingerprint": null
     },
     "5cce1102a44bade55e8d4504": {
       "fingerprint": "4e92a54d04b2cc7fdd532c29e04c23f0233487d3327209647228e6ddcc071743",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-06-12T05:00:00Z",
+      "source_fingerprint": null
     },
     "d82cb90048cf80498b47d6da": {
       "fingerprint": "9b817f3a8b782687c29d7bae6f64cfbb78516d05ae591d97bfa6ac28f6ae0237",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-03-12T05:00:00Z",
+      "source_fingerprint": null
     },
     "570c8c5e32d20e84d936a635": {
       "fingerprint": "80db00d64f309792bbc64c32f538e3dbf7a264b43672babfd266217991aa8788",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-06-08T05:00:00Z",
+      "source_fingerprint": null
     },
     "3e36c6defb10a6e866bdd94b": {
       "fingerprint": "97b96cfadd88c0030ccb0e3ca43318ceb33d5bf96c932776a037a8dcae01c355",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-06-08T05:00:00Z",
+      "source_fingerprint": null
     },
     "bf516c482f48db4f0f9f777b": {
       "fingerprint": "d13208578efaab051b32b04a7164bd807a7844ee10ec42ff7010a6c2cb605fb4",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-04-16T05:00:00Z",
+      "source_fingerprint": null
     },
     "7c8da6823c082fe7bf5cf184": {
       "fingerprint": "d6722808b2c4ea39048a5761cdf9de0de76ebc66ac301627a2cf08daa5693ce9",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-04-29T05:00:00Z",
+      "source_fingerprint": null
     },
     "c330e2e463c034a48849b26a": {
       "fingerprint": "6e3155ed56366a580836e2d1a931304d07ad12962ce79facb667d14f565c8c0e",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-07-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "11a1240e814eacc363869c24": {
       "fingerprint": "9b9ebc6705f09a736a62270d3a00dfa74a1de4cae9c0d96021a39a9f890483e0",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-07-30T05:00:00Z",
+      "source_fingerprint": null
     },
     "df6d70bfb4bd477bc99fa158": {
       "fingerprint": "ce2f5eb4afd6500b4eef7bda57f1f6f4e670e07cb83e4049235dfb80bddec146",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-05-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "a9ab273b2fba68a018cbad10": {
       "fingerprint": "fdeefe665048dfdaf343f9fb1e98639b6776d4c1af391a9e211edbd3fd7c89c5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2014-09-05T05:00:00Z",
+      "source_fingerprint": null
     },
     "7f5410e0e310a1de85a69cec": {
       "fingerprint": "fc566d36c313910729dcded5f469869dc66b03499600f4ab2ef5e97983a0b009",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2014-10-30T05:00:00Z",
+      "source_fingerprint": null
     },
     "6992d5076a2bcecf187c4e55": {
       "fingerprint": "f7dfaf85e2256c48c7d4bf7d7d091ed28c33ba3b924f0f461ae0f5972967e763",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2012-10-04T05:00:00Z",
+      "source_fingerprint": null
     },
     "9b2e00b5eb5d2aad9a5100bd": {
       "fingerprint": "65ea7dd0c950f3248cc23f97ee212893194eea8a6cd26540ac62213ceff5b70d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2012-10-04T05:00:00Z",
+      "source_fingerprint": null
     },
     "8586afa9521e7130ec407c53": {
       "fingerprint": "bb95f2867c3184902ac9dc2e88d7f6baa8e4dc93f290f1ad71a9552ab5ab5bce",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2012-10-04T05:00:00Z",
+      "source_fingerprint": null
     },
     "2c00e53a24dab59edb94ad4e": {
       "fingerprint": "0d803aa54048713a306e5f56956e953af3fa90b9b12ea16994a48dc74c91a0d5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2012-10-04T05:00:00Z",
+      "source_fingerprint": null
     },
     "1e42e1f061b629ec779a28ff": {
       "fingerprint": "d18eb10867e708d48368e18e9b2e7458cf66c8f11cda291f95f97b4a884cede7",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2011-11-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "db0f066d95db6d159a95a3d5": {
       "fingerprint": "7753971dd4521efdac1a05eea110f8f790852d9f41d53532283b64706d5f733a",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2009-10-06T05:00:00Z",
+      "source_fingerprint": null
     },
     "3bad4b46e386ead3b0832f1a": {
       "fingerprint": "867036c6355c71771943a546ebba03aeeb45dbeb47d0db1a400cea31e39dac0d",
@@ -398,483 +594,723 @@
     },
     "41a0746db55313d9f7b19a51": {
       "fingerprint": "07f3674a6b54b5486b81f01e2b9f99c084623975fa18437317279ef2bf5ed726",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-11-06T05:00:00Z",
+      "source_fingerprint": null
     },
     "51aa217989d894b08ba1e1cc": {
       "fingerprint": "26125ac1c595d65eb9daa5dac8fe233a4b1325fc4cf5a299cbf1c84e97391763",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-10-27T05:00:00Z",
+      "source_fingerprint": null
     },
     "a233ef848c86804e95010a38": {
       "fingerprint": "385802ef6bbed3b34f12a57bbd93dd6b561cba536943dded360535dacd72d5ee",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-10-26T05:00:00Z",
+      "source_fingerprint": null
     },
     "d345905c93d792e898fd74ea": {
       "fingerprint": "13dca8ea8da6ad566085b46bab5bf71e10760d5c70c55dc755f8002c121e2105",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-10-14T05:00:00Z",
+      "source_fingerprint": null
     },
     "204e15793cc1893835083eb8": {
       "fingerprint": "94dbf8f425b49fe4b9725dc236ee8dd94cfb9c6b484f9b33c87cc9eb5e679535",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-09-21T05:00:00Z",
+      "source_fingerprint": null
     },
     "331eb35c47b7ba7ddde27ae3": {
       "fingerprint": "b98eb4720ae8bbac93206f653366895f7e5d6f9cfad503f5f3c8efc9fabeb18e",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-07-14T05:00:00Z",
+      "source_fingerprint": null
     },
     "7c87ae8a87db9c7cdf2e3b31": {
       "fingerprint": "06631ca6622df085e19809fc2b2a27ec36b92491d7cafcff56ce0131a3f51ba5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-05-22T05:00:00Z",
+      "source_fingerprint": null
     },
     "2a4514514a9d538cd123f73b": {
       "fingerprint": "5ddf8742bd366364bb71dd5e18f4798a6b378cb0cfd88143776d723c8dd9b473",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-05-29T05:00:00Z",
+      "source_fingerprint": null
     },
     "42104c39fae9c0a1f019741a": {
       "fingerprint": "7951071d28aedc01557524c5fd10cfc65cb6c0fb8aba42b0b43870abc540bb0d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-05-07T05:00:00Z",
+      "source_fingerprint": null
     },
     "ba677dfe9585f27db5231e10": {
       "fingerprint": "e9fcbc744fc25f1bce1c9dd7091e779838044576fba5d6afbd493aa28bcf330d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-05-06T05:00:00Z",
+      "source_fingerprint": null
     },
     "e799bf9f4a9d4aca4f5dd5e1": {
       "fingerprint": "fd610bcae71188ed7ee292948091e3b5d7e4c0086bec4f3d635942fd37d29d3e",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-03-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "94021d010dbfe98b4e8e0542": {
       "fingerprint": "032b836177742f2f5e8d59d22bb2df66d63833cf82aa93c5a11cdc2e0b5c2fff",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-09-23T05:00:00Z",
+      "source_fingerprint": null
     },
     "8be6e7bbe5ddff5e9df374f7": {
       "fingerprint": "d91abe9ef3784af3180e75f11131a53be5429d9a6bcbc096605f849c47239297",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-08-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "f50baa77d927f5fc3e4cb6da": {
       "fingerprint": "627fe226d90dff5800e3c24ae2e0efb6497fb9a5bf0340de4b4aa8bc8f7811b6",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-08-05T05:00:00Z",
+      "source_fingerprint": null
     },
     "2172a12227f1525041aadd5a": {
       "fingerprint": "502b449586d66428c7d156fe4a3d4bac8430b053f8ded1deee89cd154127e998",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-07-22T05:00:00Z",
+      "source_fingerprint": null
     },
     "224ef6ecc92bcabce05e2769": {
       "fingerprint": "398b68daa04ff0559cd9caee224f3beaf96a94b7a35d9398a63b7c25e36c251a",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-06-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "b2a2782630ee89040e07e5c2": {
       "fingerprint": "df60d33c44849c86355dae635511a5ecfd6a232396fdca43f71e5837a82c93cd",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-06-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "aa1d38797c91f325d172e8e3": {
       "fingerprint": "a0b11188f68bb6c6bc104da89dc291584863c749f3cd12fdf04790289c24d6c6",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-06-13T05:00:00Z",
+      "source_fingerprint": null
     },
     "8092662e762c7b27a9cdfc9c": {
       "fingerprint": "d9daf2e26eb80e2bc35acd8add6b8885ece144b3c9bb1b512c83e779b4ffd85b",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-05-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "bd0884e28e8fb5a0d0bd63d6": {
       "fingerprint": "8cad8bc87f9664f3dcbb352cb29e78192198798400d2364462b72940e3a1f129",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-05-08T05:00:00Z",
+      "source_fingerprint": null
     },
     "0fa0a1f017f7503b11e1100d": {
       "fingerprint": "163ca9ecf945c8d912c5e7504c8eacc2c66b3616ed3ce0b6a72c5c39fd408a82",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-03-26T05:00:00Z",
+      "source_fingerprint": null
     },
     "42562be9d05e071e1513a0c2": {
       "fingerprint": "04b7bd16e50a19e9d1dfa098b00cfd7ee6401f6f74318a152a7181dbdd63bb2b",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-02-26T05:00:00Z",
+      "source_fingerprint": null
     },
     "e0889b68c96be079defd4ae0": {
       "fingerprint": "9e9cf1172c3be2ef2ee3dec4d04c07f1f39453fe179493263cbada2cf69cc221",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-02-11T05:00:00Z",
+      "source_fingerprint": null
     },
     "c4c6ee7fc99bcfb0da8a34ae": {
       "fingerprint": "b88665afb59ad0caa1710b2afb41abb5f33ca5b0edc6f90b85d4f884a09e931d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-01-20T05:00:00Z",
+      "source_fingerprint": null
     },
     "bbcc36aaf6ae62eff5916285": {
       "fingerprint": "4b9c7e104c802d3cb392a621a36b7fb0b4d4befa74897d823dce678da72a965c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-12-10T05:00:00Z",
+      "source_fingerprint": null
     },
     "5f8228195fb9d8dc322fa789": {
       "fingerprint": "db0ed0634da965c4d2287b138df9f5fc1460dc655b4f6155c9c8bf659714a8b6",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-12-05T05:00:00Z",
+      "source_fingerprint": null
     },
     "cebf7dd97c15d11dbbe6752b": {
       "fingerprint": "aa95b6f54317b0ebaa22dc12466f6da04f54c74de550673bb32b240b650f5350",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-12-05T05:00:00Z",
+      "source_fingerprint": null
     },
     "4c48e20dd6e40621a0e7654a": {
       "fingerprint": "28f74e47f44fc123eebd576c1efdaa1c07311c835b2e7d66f82936eef835f08b",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-11-19T05:00:00Z",
+      "source_fingerprint": null
     },
     "399590dd1e8af9d7638b468c": {
       "fingerprint": "0e25dc40748da781d4078d4770730f0239f702b31688253c2966a026b46873b8",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-11-18T05:00:00Z",
+      "source_fingerprint": null
     },
     "783953c48cc0b5a7c4a46e11": {
       "fingerprint": "307d7fb5abfe88f7b9dc027811a9e30117f5a163da9bbd01a984ef452bacc427",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-11-18T05:00:00Z",
+      "source_fingerprint": null
     },
     "7718a11cb8adb07c43688d5b": {
       "fingerprint": "0677d21e4cce0bf6c47019d049ec6b0d7b0d464cc1862dd0f1b739b54e61e3ed",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-10-29T05:00:00Z",
+      "source_fingerprint": null
     },
     "9ecfa4f0470bb4739d9abc43": {
       "fingerprint": "f39ab13bb2c6c2b70b254c4edab80d34e1afef796ad8eda55a4d05a01cc10ab8",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-09-24T05:00:00Z",
+      "source_fingerprint": null
     },
     "72008e7816a07c18e5d49f71": {
       "fingerprint": "36f26e13f0e61ba6e3e7040a72ac5ae939c9eaeae347ed4c160d9b64338fa73e",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-09-24T05:00:00Z",
+      "source_fingerprint": null
     },
     "98dc1339ff521f5ab606ee42": {
       "fingerprint": "14c9001c1d52bfc7b5c3bc570c9444cc63a590766dc18cb42934abdc57e414aa",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-07-31T05:00:00Z",
+      "source_fingerprint": null
     },
     "0b23f84e392b6c44ddc79ad4": {
       "fingerprint": "03df12fc73b7ad4e3d09cf7ec244f84f75b99f9bdaab1b836ac391f6b3b9ee27",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-06-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "a55e1fd379e120a3541ce1ea": {
       "fingerprint": "2dfa705111aaccc64cdee44bc9ab05cff7aa3c44ab6c10feab292545f61c7617",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-06-10T05:00:00Z",
+      "source_fingerprint": null
     },
     "582154aa3152bb7fb93a0ac8": {
       "fingerprint": "9d4bc302eb1b2976bd2cf1dfaa48f0b4da08a3a5e1ac7899473d74ed58f61d25",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-05-24T05:00:00Z",
+      "source_fingerprint": null
     },
     "59c6fd1ee185a100b6bfd404": {
       "fingerprint": "92394a646be175755cd2d9faac60bd5ea16c3b72b67428a4e6d5c924f944c9eb",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-04-23T05:00:00Z",
+      "source_fingerprint": null
     },
     "ffb54a6e12c3b814a62a7417": {
       "fingerprint": "f55acc1266bcdad27da2cf7d85342aa6ca73441ee8079e1ac336b95ddcc48e04",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-02-26T05:00:00Z",
+      "source_fingerprint": null
     },
     "22a1cc280420a21cdf81a99e": {
       "fingerprint": "17ddea40de7ebe2c248231f431c52f6bf0a18adf24165dd5e8793c78d8f7663f",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-11-23T05:00:00Z",
+      "source_fingerprint": null
     },
     "5ec1cceb9bac1eb108c78041": {
       "fingerprint": "0853e7e6281a92d4993226fdad97d2dab7413a9a5debe341fd16ba052e847fe5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-03-07T05:00:00Z",
+      "source_fingerprint": null
     },
     "e30428f9b41cb7b46d3fdbf7": {
       "fingerprint": "df9fba6088f2f26217548529fee31f1d5aeb73d55d895f5cacdec6816fbd3b1b",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-10-28T05:00:00Z",
+      "source_fingerprint": null
     },
     "7a5f64ef1801b7cc1154e3f2": {
       "fingerprint": "0f603cca00b0644a9e94d691f4798d98b5635ced2a8efd199ba90c86850b62c2",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-07-13T05:00:00Z",
+      "source_fingerprint": null
     },
     "3b77e1bb68119ebbca2f8311": {
       "fingerprint": "3d69acf6a73d8a8514833c1f3c4f860629808bfdf9c66837c78e13d315ee2ced",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2021-06-15T05:00:00Z",
+      "source_fingerprint": null
     },
     "89e38ce7186cfec579f6fe05": {
       "fingerprint": "ae3ca85b41b18a22b30b1e66efc265716b97ffcadccd6425ba213118d315b647",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2020-12-14T05:00:00Z",
+      "source_fingerprint": null
     },
     "6b2f2cfb1993782537ffb8a2": {
       "fingerprint": "a7073ab0cab9aba25908a1c99f8872c705191d228991184576f78878f5c1b540",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2020-12-13T05:00:00Z",
+      "source_fingerprint": null
     },
     "49b1b73f636516288d2abca8": {
       "fingerprint": "4fe0b86b08b5f603e335089729f9754003cdeda2924c338cfe2a6dd19feb87b2",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2020-10-13T05:00:00Z",
+      "source_fingerprint": null
     },
     "fd8dcdd1ef9e175026732a24": {
       "fingerprint": "bdefdac8c0da39710da4a9b5014095e6e3301fae5107a71702b7ff4180a3f243",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2020-09-15T05:00:00Z",
+      "source_fingerprint": null
     },
     "f323bc0e5cea4908dbf4b0e7": {
       "fingerprint": "7cc25f7da3c5dd9e8654b6b6c2e45c7b7f14b03c607ef1c606074add5973a655",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-11-25T05:00:00Z",
+      "source_fingerprint": null
     },
     "38b836bf71392d5277488405": {
       "fingerprint": "d683af569c0962215052b25e662bb7a7803821503dd726d54aed2588b3ad9eac",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-10-31T05:00:00Z",
+      "source_fingerprint": null
     },
     "76b62bfa31bf99577a49b479": {
       "fingerprint": "0a687b3d6005e0d75b9b1741a36a5ecd6c7dc143c83ae580e581b41949606d7b",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-09-18T05:00:00Z",
+      "source_fingerprint": null
     },
     "c60b64345d526156ece0306f": {
       "fingerprint": "9c0d6ba4d25bad86619e0ce238bd4fb2d2eccf8b09079817fafe01a910ab9a93",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-07-31T05:00:00Z",
+      "source_fingerprint": null
     },
     "cbe44491dcf47b2bee5f263e": {
       "fingerprint": "58f65cbef4aeb5e583b3a83010e8f4492a4e8d904e37dadaef367ce7c09813cd",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-07-31T05:00:00Z",
+      "source_fingerprint": null
     },
     "e07a3bca5f4d133d00bb7d0a": {
       "fingerprint": "09c9c821d426a37fd20139d4c9f25531123ee5d9ee90248fa29ceb3b7ef45d36",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-07-08T05:00:00Z",
+      "source_fingerprint": null
     },
     "904a8ec8d6f8819c76752412": {
       "fingerprint": "aaa9e71e4145cf60818cb58037efa2d1baaae3aad5b82aed48797accd39149de",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-05-09T05:00:00Z",
+      "source_fingerprint": null
     },
     "e3916e9a4c0c84a697252d71": {
       "fingerprint": "6151baca80b13e744b787eda771c18ab5a7963020d585a461830d5d20ef849fa",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-04-25T05:00:00Z",
+      "source_fingerprint": null
     },
     "c91225443b4c9b0e51d282bc": {
       "fingerprint": "8ad8076f9d05ddad8a61a79823b95fcdc45b3aeed14fda9d9c20c61e362659ba",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-04-09T05:00:00Z",
+      "source_fingerprint": null
     },
     "4151802fd9beb09bab6d3a34": {
       "fingerprint": "4cf9b7bb7590097369d030504a1d2c08e61b57a7b23761fdcf3bd5a2c35f73c2",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-04-03T05:00:00Z",
+      "source_fingerprint": null
     },
     "44224078490cec9548fbc457": {
       "fingerprint": "c82f411d0af14dd69848aa6163476f4e34327027622e9ac7e28df43878874cf5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2019-04-01T05:00:00Z",
+      "source_fingerprint": null
     },
     "2b5b2fe5b22dc6bc5d8f4466": {
       "fingerprint": "b029feb4cccf4e9d9ed9ec573035da42cc5d555fac1bf1ad067d858d67ab35db",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-12-21T05:00:00Z",
+      "source_fingerprint": null
     },
     "e7a164a9d29510955e21fcc9": {
       "fingerprint": "8ca5336a66dc8e031719c03b724415bed66384c2f7cf7d60f9f8e1e7c19caecc",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-12-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "f2e88a714e98286838ea7aad": {
       "fingerprint": "023783158d2ac8ca4f71809c8314110e9bd2e6e93ec27d57d2041d8705e7ab6f",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-11-01T05:00:00Z",
+      "source_fingerprint": null
     },
     "c4c0fb7726b31ad84df64ae8": {
       "fingerprint": "a2610b58dd6bd580e4404183dc624903c35b51df45b15d9d506c46126b2411a0",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-10-29T05:00:00Z",
+      "source_fingerprint": null
     },
     "6354cba3e6dc400b13ca53c4": {
       "fingerprint": "4691643fa4f151cfc81fc37a43911846494423fb2b29bab7dd730aea80927816",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-09-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "af0cffbf54da458e5ab323ae": {
       "fingerprint": "9498066beac130b76445cc69a913e19d1b1272eda3bcc821b95ac8aa5749b334",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-05-31T05:00:00Z",
+      "source_fingerprint": null
     },
     "b0b806aae0d126698ca4701b": {
       "fingerprint": "19b0b8c5e13ee9c3651f2799e5167e97534d67322e53a3e3abdc25066af1e54d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-04-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "853b230250e9fb438c02fd25": {
       "fingerprint": "c27d3b2e9c32c4ad5b466b4d522d4f580822b092542292e905b6c167bc53417b",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-02-13T05:00:00Z",
+      "source_fingerprint": null
     },
     "b495ddd91d96c63762a6b716": {
       "fingerprint": "dfcf3ac5d8c8f0a62617376559db9e98e9a962ea543fd853f2191a216c96b86a",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2018-01-08T05:00:00Z",
+      "source_fingerprint": null
     },
     "4e0b4a0062cb8967a152a806": {
       "fingerprint": "0f7ce656a83749189522a3d3cf5091f127720dff4d19e91c11e04ec9eee967ed",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-11-02T05:00:00Z",
+      "source_fingerprint": null
     },
     "58fc28af32c237e8732bf1e5": {
       "fingerprint": "a48da126db32ada2ad9c61a1fb7615758390de1bbdcb9856f996076ce2514cad",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-10-19T05:00:00Z",
+      "source_fingerprint": null
     },
     "cfb043116244d1b49f12437f": {
       "fingerprint": "1d6c8f07369058fa4755e8dc73e747ba68ad0a599fd65f72aa7d428af2542975",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-10-10T05:00:00Z",
+      "source_fingerprint": null
     },
     "d76e15a360adcbe215470e4f": {
       "fingerprint": "84913217278284a0dedeac2a3804fd9db0343b65fa0019c1dfd778596923ebf2",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-09-15T05:00:00Z",
+      "source_fingerprint": null
     },
     "5d170a2e4b5efe04d49acaf6": {
       "fingerprint": "20906bfe3aad1b3e92ea27350022b7215493daae0af5105567edb1bd361e0c05",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-09-12T05:00:00Z",
+      "source_fingerprint": null
     },
     "68b9ed516f6361172da619b3": {
       "fingerprint": "1711f28eb639d9d2bb55d9294d8669a79f3564c1655b2b15111cc97ba4a8d210",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-04-18T05:00:00Z",
+      "source_fingerprint": null
     },
     "8c4b6eb7263690158d5a17de": {
       "fingerprint": "3561b0d17d3805797977c1cba4fbc75e125100c525a41225a1628e57e2c181d7",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-03-17T05:00:00Z",
+      "source_fingerprint": null
     },
     "3627fb7758401af41533531b": {
       "fingerprint": "ca9b8955a857709dffa1529b78eb6c206881ea567a97882311dd95ba2b2a4901",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2017-02-16T05:00:00Z",
+      "source_fingerprint": null
     },
     "0048c272309cd36e58404278": {
       "fingerprint": "9518fecc76a4ee113b644ad7ccdff3c674faf8f440c006d9e91d9f9a6b64e78c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-12-14T05:00:00Z",
+      "source_fingerprint": null
     },
     "3c0a291048839b63ff77c66c": {
       "fingerprint": "77eac661d1b7c4d649cef4d348faf5bbe7ec0ed50a06cd14da701024d1fa0590",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-10-19T05:00:00Z",
+      "source_fingerprint": null
     },
     "12d3bef004cf295b077e94e1": {
       "fingerprint": "d69d97a9da115a08d001f4e2e542fc5f2d78345940334583d14517b3506583f6",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2016-09-26T05:00:00Z",
+      "source_fingerprint": null
     },
     "5a5e66b6fc7bf22380af9eb7": {
       "fingerprint": "e71e5909827c59094f577b24fc1b72519f64512b030f39e2b8ae1ac01506c677",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-12-10T05:00:00Z",
+      "source_fingerprint": null
     },
     "99f74fcb861f273c37134578": {
       "fingerprint": "ca17ecad186845b4604c7a172731b9f224b9d98e4dec33af99eb66046e704fbc",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-09-02T05:00:00Z",
+      "source_fingerprint": null
     },
     "781168e09f4cf53133d0d09c": {
       "fingerprint": "8c6804bd0a0a62d74aee28746efe5f5b4e3b8ac32974f792f1c013a87427840d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2015-02-18T05:00:00Z",
+      "source_fingerprint": null
     },
     "774b87baaeb75721e4898f4f": {
       "fingerprint": "9a9172e5c6e9e04803fa793f62146fe8f30e8c205d57d2bae45891e3105f7754",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-10-01T14:12:19Z",
+      "source_fingerprint": null
     },
     "715ca3706a04629cd9d69919": {
       "fingerprint": "62b3fdd71328c6cf8496363f228528e03d49aa9cdba3e9777203500412bf78c9",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-10-01T14:07:40Z",
+      "source_fingerprint": null
     },
     "84da73bffe6c242c1a435740": {
       "fingerprint": "36ce5375944ce14a90f1ce734540a351e6698ae63ccf322edafa3870f654c7d4",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-06-24T17:15:17Z",
+      "source_fingerprint": null
     },
     "a417f12a76f5eecbb0cebc35": {
       "fingerprint": "fe9debf88299a8da0fc54bf12ea85b107e4612fb62d319f8d5fbe89adb6be7e3",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-04-17T15:12:37Z",
+      "source_fingerprint": null
     },
     "0e4f93fa9008a35b834c9596": {
       "fingerprint": "78ba4f753eb4b47a7373b7afb196fe06d384bb1573d7672631f744137c04ef10",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-01-28T16:00:00Z",
+      "source_fingerprint": null
     },
     "c2d871e85c9fb4b4d8c154db": {
       "fingerprint": "b04e619c214a3c5be6bda6aea35f685527e75398f1dbee7221f9b632f11635cc",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-11-26T20:48:32Z",
+      "source_fingerprint": null
     },
     "31bfb0efe259d7a2378c0e06": {
       "fingerprint": "cc8fc28518d87c2cb0478591ec66ea353597695d676e6312ca0a6f3be1ff5fc8",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-11-26T20:48:00Z",
+      "source_fingerprint": null
     },
     "5a8f1cb1ac9df187c457387a": {
       "fingerprint": "c50e8ba51c69c496483ed92bfee15a231394bf3cf8f0896420f8cbb93461eaca",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-10-01T19:39:59Z",
+      "source_fingerprint": null
     },
     "a97d7c3660b0e4cee821912e": {
       "fingerprint": "95ea78518f641000ba2c707ca9505f3187fbb0ce281a695b4bb7a5af5545889d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-10-01T19:20:07Z",
+      "source_fingerprint": null
     },
     "3334a13ac48ff37e4df8caaf": {
       "fingerprint": "76123a06e7b3f2b77c2b785d042d4ab70c942bf0dd22b4b50ee15bda467f2c63",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-03-06T15:15:00Z",
+      "source_fingerprint": null
     },
     "77def454a92873e674ca3b7b": {
       "fingerprint": "274bd6b461eea98c7b1062d332b90c9dfcbbf7009f6d83a47d767d480049b604",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-12-20T14:14:28Z",
+      "source_fingerprint": null
     },
     "0bfa630f175dfc36aa2713b8": {
       "fingerprint": "9e5fd70f47b55b844f0e56a5e264504fb6b8c3913f412d7b6c3bffe190204593",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-11-28T14:00:00Z",
+      "source_fingerprint": null
     },
     "d314783fc62086abd650040a": {
       "fingerprint": "c5b16c74749ef7ec8f1da4f910f6a6aa496891aaef292adc29d20d905d53e4c1",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-10-30T15:07:24Z",
+      "source_fingerprint": null
     },
     "10cb545fb87794905abdf305": {
       "fingerprint": "7c9d63b7be4632ac97b689e49ddae5372bbc61f72fd2e2803c740618c6722241",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-10-29T19:22:38Z",
+      "source_fingerprint": null
     },
     "8876f81bed84aebb3f44234a": {
       "fingerprint": "93fcbe57a0d24838b29cfa7536ed2d2bad4e79f8686866e0fe4b4fde8cb4b5f4",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-10-29T13:53:09Z",
+      "source_fingerprint": null
     },
     "456f11c746a175064b9fedd7": {
       "fingerprint": "bb9d96f3594c1bf58a11b2ff57d70eed6d4745cf0a84d3a689df8924c4d233c7",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-10-01T13:03:11Z",
+      "source_fingerprint": null
     },
     "f3e8a9726bb1027ce9de36f4": {
       "fingerprint": "d46b225bbe1d0633b417726fa1651f85be80c5146768999afa1a9d7cefbca24c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-10-01T13:03:03Z",
+      "source_fingerprint": null
     },
     "4d951d52852a103fbca0c6a9": {
       "fingerprint": "65871d5452f960a31f4674935832403752705385d7e2848e449adae11e3492ff",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-05-31T13:59:49Z",
+      "source_fingerprint": null
     },
     "1daf395a2d75aa75348438c5": {
       "fingerprint": "ef35aa5a4ba2e1315a1b65c07af72aeb752ff435a071f6935743764dd8cc0d5c",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-05-14T13:41:35Z",
+      "source_fingerprint": null
     },
     "11b5b0578ee995a973d24d00": {
       "fingerprint": "653a99bd195501d7ed6449ecf0e6e0c835569ebfbcc9c00be73753d75827b25f",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-12-06T15:58:21Z",
+      "source_fingerprint": null
     },
     "977ac52fe0a0fda1859f21e5": {
       "fingerprint": "6dda6516739cf213f8adffb319e2ad0610659638fc1623da7e68cf53e0b54855",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-12-05T19:59:28Z",
+      "source_fingerprint": null
     },
     "6cb1de031e1d3248ec7a4245": {
       "fingerprint": "76352ae3ae42630f489b4fc4ad19f30e44f2917b75702aa853dfb70a550e0ecb",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-11-20T23:18:34Z",
+      "source_fingerprint": null
     },
     "5cf21a8263f1961e4e100984": {
       "fingerprint": "b78a6a6af5ebc542e597654db0706cb6b46ac9ef527361027132ab9d0605f7e8",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-10-03T13:11:54Z",
+      "source_fingerprint": null
     },
     "7e12aa06d56efc5ac36bf4d1": {
       "fingerprint": "7a59f670fd82d7570997a83b0319d37f73a2ac621eec75846e7215cb3dd537bc",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-10-03T13:11:47Z",
+      "source_fingerprint": null
     },
     "c006da0d7bd0f916a1f2b1ae": {
       "fingerprint": "b5bcde3a1ad023d3ad228eb49a15f2b536ab8308cae906350d0d79bb318bc1d5",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-08-28T14:01:59Z",
+      "source_fingerprint": null
     },
     "8668acaf7b17e37a848efebc": {
       "fingerprint": "6dd0815a703c7065e83137761141f9b0ddb486fcf5bc242ef572159410b470f4",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-08-25T20:31:23Z",
+      "source_fingerprint": null
     },
     "17cc091f715dfa5ce9bf9823": {
       "fingerprint": "21a95ccf99dc573e4414143c7ca446cdfd257709bb9c3e6e9f5adc10cd036a2b",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-07-05T13:00:57Z",
+      "source_fingerprint": null
     },
     "ad555b2eb3016f0ebc3dfee1": {
       "fingerprint": "cdd5a91a8f36c1db88cd4507023b6cb55bb9c35309e42288344c178ba0555b77",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-04-13T18:31:20Z",
+      "source_fingerprint": null
     },
     "25d9f269a8a9c58552c64be5": {
       "fingerprint": "ec8e12b9684695618a4a991ebcbc4ea65d8ee0cb7f8e52a34bd7be7053ff3e74",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-04-13T16:47:15Z",
+      "source_fingerprint": null
     },
     "7f825e5f8f23d0c5edb7e2ff": {
       "fingerprint": "471135ed3d0cd9b2411475020b12afa5e4e1631fb8c34c0b07b40d6c14ab8281",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-10-28T15:03:03Z",
+      "source_fingerprint": null
     },
     "a6b72016bd0d85890bbb47af": {
       "fingerprint": "fcfbf789a4059ece5089e4ebcbbf668159eb08771663dacc72ab7b3c09bf400d",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-10-27T20:01:35Z",
+      "source_fingerprint": null
     },
     "3a12bb432188b3bd7bb3cbe8": {
       "fingerprint": "cf17fbf908f7dfb250e5e9f27f00146e4f6274af814bc215b93bab906d17cdce",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2022-10-01T13:06:00Z",
+      "source_fingerprint": null
     },
     "c453ebaca5f0cab64721a98d": {
       "fingerprint": "777649a07fb16baa9c89183ddd61aa06991b99674a6f54129e8a2f7aaa8406e3",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2021-12-06T16:37:42Z",
+      "source_fingerprint": null
     },
     "739e2fdf0164e6fe254cb23a": {
       "fingerprint": "dc7766aa3489db17a120672575d80da918ad4de000a1cf393e13db03303c8f79",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-03-31T19:01:33Z",
+      "source_fingerprint": null
     },
     "60d166d9ea272e4fada140fa": {
       "fingerprint": "9af21154186d7a024f61ff7009d3e7ccee9dc90d0436571ca80131b3826c4c1f",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2026-03-31T00:28:43Z",
+      "source_fingerprint": null
     },
     "baf96e29799b7083261fdbb7": {
       "fingerprint": "120a4c5479c0d0f1d1ee585c8574109c522218e762ab82f4afb1f7c1c94464b7",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2025-10-21T15:09:35Z",
+      "source_fingerprint": null
     },
     "6a22da169961dcbaf68dd5f3": {
       "fingerprint": "78d62bcd5c8506ceb513531857ba6fe362b9197941c654b93e7d03caf8a70fda",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2024-06-24T18:21:05Z",
+      "source_fingerprint": null
     },
     "489fc87e12003d2e835c8b32": {
       "fingerprint": "19a7559acf376aa4b4335f112df9dcb7f973daa54261a4227a6181ff42f01959",
-      "first_seen_at": "2026-12-13T01:00:52.802991Z"
+      "first_seen_at": "2026-12-13T01:00:52.802991Z",
+      "page_published_at": "2023-11-02T15:30:00Z",
+      "source_fingerprint": null
     },
     "1530d48cf60e12ea46495405": {
       "fingerprint": "d4b933c16ceefd22c42a4246e5e04970551eb56c816be2c2fe3fb30d8495c175",
