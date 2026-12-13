@@ -13,7 +13,7 @@ The queue collects keyword-matched items from configured official sources so an 
 
 ## Candidate fields
 
-Each record includes its source title/link, source identity, optional publication timestamp, first-seen and last material update timestamps, category, review status, and review note.
+Each record includes its source title/link, source identity, optional publication timestamp, first-seen and last material update timestamps, category, review status, and review note. Where available, page enrichment adds `page_title`, `page_description`, `page_published_at`, `page_modified_at`, `page_author`, `page_publisher`, and `event_start_date` (only when an Event date is explicitly represented in structured source metadata). `enrichment_status` is `complete`, `pending`, or `failed`; failures are retried on later runs. A missing field means the source did not expose a reliable value to the collector.
 
 Allowed review statuses:
 
@@ -42,3 +42,7 @@ Do not copy confidential evidence, credentials, victim personal information, or 
 ## Important visibility limitation
 
 The GitHub repository is public. The JSON queue is therefore publicly readable even though its records are not rendered on the website. It is suitable only for public-source metadata and non-sensitive review notes. A genuinely private editorial dashboard would require a separate authenticated backend or private repository.
+
+## Automated page enrichment
+
+The collector attempts to fetch up to 10 linked research pages per run (`research_enrichment_limit` in `data/sources.json`). It extracts standard HTML metadata and JSON-LD fields only. It does not scrape arbitrary page text to guess an affected organization, event date, attack type, victim count, or incident facts. Publication date metadata may fill a missing `published_at`; modified dates remain separate. The original source URL and feed metadata are retained. Failed page requests are marked and retried on a later run; records waiting for the per-run limit are marked `pending`.
