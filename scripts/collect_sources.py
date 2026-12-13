@@ -518,23 +518,19 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                 ):
                     continue
 
-                timestamp = record.get("published_at")
-                parsed_timestamp = (
-                    datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
-                    if timestamp else None
-                )
                 candidate_id = stable_id(record["source_id"], record.get("external_id") or record["url"])
                 prior = seen.get(candidate_id)
                 old = existing.get(candidate_id)
                 detected_at = now.isoformat().replace("+00:00", "Z")
                 source_fingerprint = research_fingerprint(record)
+                prior_source_fingerprint = (
+                    prior.get("source_fingerprint", prior.get("fingerprint"))
+                    if isinstance(prior, dict) else None
+                )
                 needs_enrichment = (
                     old is None
                     or old.get("enrichment_status") != "complete"
-                    or (
-                        isinstance(prior, dict)
-                        and prior.get("fingerprint") != source_fingerprint
-                    )
+                    or prior_source_fingerprint != source_fingerprint
                 )
 
                 did_enrich = False
@@ -560,10 +556,18 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                     if not record.get("published_at") and old.get("published_at"):
                         record["published_at"] = old["published_at"]
 
+                timestamp = record.get("published_at")
+                parsed_timestamp = (
+                    datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+                    if timestamp else None
+                )
                 fingerprint = research_fingerprint(record)
-                if prior is None and parsed_timestamp is not None and parsed_timestamp < cutoff:
+                # Apply the bootstrap window after page enrichment so a missing
+                # feed date can be supplied by the linked official page.
+                if old is None and parsed_timestamp is not None and parsed_timestamp < cutoff:
                     seen[candidate_id] = {
                         "fingerprint": fingerprint,
+                        "source_fingerprint": source_fingerprint,
                         "first_seen_at": detected_at,
                     }
                     continue
@@ -641,6 +645,7 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                 existing[candidate_id] = candidate
                 seen[candidate_id] = {
                     "fingerprint": fingerprint,
+                    "source_fingerprint": source_fingerprint,
                     "first_seen_at": candidate.get("first_seen_at", detected_at),
                 }
 
