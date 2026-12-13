@@ -9,10 +9,16 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "7.4.0"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "typescript": "5.9.3"
   },
-  "description": "Independent reporting on Canadian cybersecurity and digital-service resilience."
+  "description": "Independent reporting on Canadian cybersecurity and digital-service resilience.",
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  }
 }
