@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-12T02:43:12.317201Z",
+  "checked_at": "2026-12-13T01:00:52.802991Z",
   "timezone": "America/Toronto",
   "successful_sources": 10,
   "configured_sources": 10,
-  "new_candidates": 6,
+  "new_candidates": 218,
   "updated_candidates": 0,
   "failed_sources": []
 }
