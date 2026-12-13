@@ -48,5 +48,7 @@ jobs:
             echo "No new advisory records, research leads, or source-status changes."
           else
             git commit -m "Update cybersecurity advisories and research leads"
+            # Rebase on the latest branch tip to avoid stale-run push rejections.
+            git pull --rebase origin main
             git push
           fi
