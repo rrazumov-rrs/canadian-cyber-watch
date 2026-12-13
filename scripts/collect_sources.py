@@ -522,6 +522,25 @@ def collect_research_candidates(config: dict, now: datetime, timezone_name: str)
                 prior = seen.get(candidate_id)
                 old = existing.get(candidate_id)
                 detected_at = now.isoformat().replace("+00:00", "Z")
+
+                # Use previously verified page dates to suppress historical
+                # back-catalogue entries before spending an enrichment request.
+                prior_page_date = (
+                    record.get("published_at")
+                    or (prior.get("page_published_at") if isinstance(prior, dict) else None)
+                )
+                prior_parsed_date = (
+                    datetime.fromisoformat(prior_page_date.replace("Z", "+00:00"))
+                    if prior_page_date else None
+                )
+                if old is None and prior_parsed_date is not None and prior_parsed_date < cutoff:
+                    if isinstance(prior, dict):
+                        seen[candidate_id] = {
+                            **prior,
+                            "first_seen_at": prior.get("first_seen_at", detected_at),
+                        }
+                    continue
+
                 source_fingerprint = research_fingerprint(record)
                 prior_source_fingerprint = (
                     prior.get("source_fingerprint", prior.get("fingerprint"))
