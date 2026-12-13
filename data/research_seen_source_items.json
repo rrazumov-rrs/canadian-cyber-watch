@@ -1313,23 +1313,33 @@
       "source_fingerprint": null
     },
     "1530d48cf60e12ea46495405": {
-      "fingerprint": "d4b933c16ceefd22c42a4246e5e04970551eb56c816be2c2fe3fb30d8495c175",
+      "fingerprint": "9dd64718aef5d8a771910d734c6beafca38703cdc0806d228b1e430245ce4d15",
+      "source_fingerprint": "d4b933c16ceefd22c42a4246e5e04970551eb56c816be2c2fe3fb30d8495c175",
+      "page_published_at": "2025-02-04T15:25:46Z",
       "first_seen_at": "2026-12-12T02:43:12.317201Z"
     },
     "f7e0f634b1d6ffd6ce56cdb8": {
-      "fingerprint": "c7841658ffa54221dfc5df611be8c5fda5e01b5005f2262f80bb49d95d21da6b",
+      "fingerprint": "03fa584691fdfbbc9c51121f09be7d3f43d653a34bca9b6c2f2ee208a2f90b20",
+      "source_fingerprint": "c7841658ffa54221dfc5df611be8c5fda5e01b5005f2262f80bb49d95d21da6b",
+      "page_published_at": "2026-12-04T14:46:30Z",
       "first_seen_at": "2026-12-12T02:43:12.317201Z"
     },
     "0c370de21bb19d0b0127e2f5": {
-      "fingerprint": "195b20fb4e6d09c8504c72c4296292492a7139f81f5e3baee66c9d3792cbd6aa",
+      "fingerprint": "667252e975f5b8e7a28a7df6d1f71e26d1791f1e5cddbbdd35b0360fa4b76b0d",
+      "source_fingerprint": "195b20fb4e6d09c8504c72c4296292492a7139f81f5e3baee66c9d3792cbd6aa",
+      "page_published_at": "2026-12-02T17:55:02Z",
       "first_seen_at": "2026-12-12T02:43:12.317201Z"
     },
     "f38ded9ba8655ee0cd779585": {
-      "fingerprint": "48f58c92105aed8759e595be87d0f753c9bdd9ee275ac354714b2ae5fed828e4",
+      "fingerprint": "316aa7dad79af0d4338daf58a6ee2ae3486f3b2fc953c72b84286c1dcff0d5d5",
+      "source_fingerprint": "48f58c92105aed8759e595be87d0f753c9bdd9ee275ac354714b2ae5fed828e4",
+      "page_published_at": "2026-11-27T16:52:33Z",
       "first_seen_at": "2026-12-12T02:43:12.317201Z"
     },
     "b4a760ebda601445d0530481": {
-      "fingerprint": "5034cff964df0d1bef06e48d12865ee5dda4646a00ac8060d3e0b4fd35f21609",
+      "fingerprint": "037b978c48ba7d68535ebbe84e58edc9912162a1e4541b31d051f0f752857925",
+      "source_fingerprint": "5034cff964df0d1bef06e48d12865ee5dda4646a00ac8060d3e0b4fd35f21609",
+      "page_published_at": "2026-11-02T15:07:11Z",
       "first_seen_at": "2026-12-12T02:43:12.317201Z"
     }
   }
