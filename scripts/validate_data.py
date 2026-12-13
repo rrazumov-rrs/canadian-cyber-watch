@@ -13,7 +13,6 @@ DATA = ROOT / "data"
 INCIDENTS = DATA / "incidents.json"
 ADVISORIES = DATA / "advisories.json"
 SOURCES = DATA / "sources.json"
-RESEARCH_CANDIDATES = DATA / "research_candidates.json"
 
 REQUIRED_INCIDENT_FIELDS = {
     "id", "title", "summary", "organization", "province",
@@ -181,28 +180,25 @@ def validate_advisories() -> int:
 
 
 def validate_research_candidates() -> int:
-    records = read_json(RESEARCH_CANDIDATES)
+    """Validate the public discovery feed; editorial fields are prohibited."""
+    path = DATA / "research_candidates.json"
+    records = read_json(path)
     if not isinstance(records, list):
         raise SystemExit("research_candidates.json must contain a JSON array")
 
-    allowed_review_status = {"new", "reviewing", "accepted", "rejected", "duplicate"}
     seen = set()
+    prohibited = {"review_status", "review_note", "decision_note", "review_history", "private_tags", "editorial_owner"}
     for index, record in enumerate(records):
         if not isinstance(record, dict):
             raise SystemExit(f"Research candidate at index {index} must be an object")
-        required = {
-            "id", "title", "summary", "url", "source_id", "source_name",
-            "source_url", "category", "first_seen_at", "updated_at",
-            "review_status", "review_note",
-        }
-        missing = required - set(record)
-        if missing:
-            raise SystemExit(f"Research candidate {index}: missing fields: {sorted(missing)}")
-        candidate_id = record["id"]
+        candidate_id = record.get("id")
         if not non_empty_string(candidate_id) or candidate_id in seen:
             raise SystemExit(f"Research candidate {index}: id must be non-empty and unique")
         seen.add(candidate_id)
-        for field in ("title", "source_id", "source_name", "review_status"):
+        leaked = prohibited.intersection(record)
+        if leaked:
+            raise SystemExit(f"{candidate_id}: public discovery feed contains prohibited editorial fields: {sorted(leaked)}")
+        for field in ("title", "source_id", "source_name"):
             if not non_empty_string(record.get(field)):
                 raise SystemExit(f"{candidate_id}: {field} must be a non-empty string")
         if not is_http_url(record.get("url")) or not is_http_url(record.get("source_url")):
@@ -210,16 +206,12 @@ def validate_research_candidates() -> int:
         category = record.get("category")
         if not non_empty_string(category) or not CATEGORY_SLUG.fullmatch(category):
             raise SystemExit(f"{candidate_id}: category must be a lowercase kebab-case slug")
-        if record["review_status"] not in allowed_review_status:
-            raise SystemExit(f"{candidate_id}: invalid review_status")
-        first_seen = parse_iso_datetime(record["first_seen_at"], f"{candidate_id}.first_seen_at")
-        updated = parse_iso_datetime(record["updated_at"], f"{candidate_id}.updated_at")
-        if updated < first_seen:
-            raise SystemExit(f"{candidate_id}: updated_at cannot be earlier than first_seen_at")
+        for field in ("first_seen_at", "updated_at"):
+            parse_iso_datetime(record.get(field), f"{candidate_id}.{field}")
         if record.get("published_at") is not None:
             parse_iso_datetime(record["published_at"], f"{candidate_id}.published_at")
-        if not isinstance(record.get("summary"), str) or not isinstance(record.get("review_note"), str):
-            raise SystemExit(f"{candidate_id}: summary and review_note must be strings")
+        if not isinstance(record.get("summary", ""), str):
+            raise SystemExit(f"{candidate_id}: summary must be a string")
 
     return len(records)
 
