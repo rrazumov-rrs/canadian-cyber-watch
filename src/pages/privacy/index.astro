@@ -1,7 +1,7 @@
 ---
+import { formatDate } from "../../utils/dates";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import records from "../../../data/privacy_breaches.json";
-const dateLabel = (value) => value ? new Date(value + "T00:00:00Z").toLocaleDateString("en-CA", { timeZone:"UTC", dateStyle:"medium" }) : "Date not supplied";
 const sorted = [...records].sort((a,b) => String(b.incident_date).localeCompare(String(a.incident_date)));
 ---
 <BaseLayout title="Privacy breach register | Canadian Cyber Watch" description="Source-linked privacy incidents and accidental disclosures affecting Canadian organizations.">
@@ -27,8 +27,8 @@ const sorted = [...records].sort((a,b) => String(b.incident_date).localeCompare(
       <h2>{record.title}</h2><p>{record.summary}</p>
       <dl class="record-details">
         <div><dt>Organization</dt><dd>{record.organization}</dd></div>
-        <div><dt>Incident date</dt><dd>{dateLabel(record.incident_date)}</dd></div>
-        <div><dt>Regulator report</dt><dd>{dateLabel(record.published_at)}</dd></div>
+        <div><dt>Incident date</dt><dd>{formatDate(record.incident_date)}</dd></div>
+        <div><dt>Regulator report</dt><dd>{formatDate(record.published_at)}</dd></div>
         <div><dt>People / recipients</dt><dd>{record.affected_count != null ? record.affected_count.toLocaleString("en-CA") : "Not specified"}</dd></div>
         <div><dt>Information exposed</dt><dd>{record.information_exposed}</dd></div>
         <div><dt>Response</dt><dd>{record.response}</dd></div>
