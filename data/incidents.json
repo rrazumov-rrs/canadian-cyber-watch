@@ -1,5 +1,52 @@
 [
   {
+    "id": "microsoft-azure-storage-multi-region-outage-2026-12-13",
+    "title": "Microsoft Azure Storage Outage Disrupts Services Across Multiple Regions",
+    "summary": "Microsoft reported that a subset of Azure Storage infrastructure across multiple regions failed between approximately 17:20 UTC on 13 December and 04:30 UTC on 14 December 2026. Customers experienced unavailable storage resources, failed storage operations, increased latency and intermittent availability; dependent Azure services, including virtual machines and database services, were also disrupted. Microsoft's status matrix showed warnings for Canada Central and Canada East, but the incident affected only a subset of storage clusters rather than all resources in those regions. Microsoft said its initial investigation found no evidence of a cybersecurity event. Microsoft reported that affected resources had recovered and new failures had returned to expected levels by 04:30 UTC on 14 December.",
+    "organization": "Microsoft Azure",
+    "province": "Multi-region (including Canadian Azure regions listed in Microsoft's status matrix)",
+    "category": "service-outage",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-13T17:20:00Z",
+    "updated_at": "2026-12-14T13:28:00Z",
+    "sources": [
+      {
+        "title": "Microsoft Azure Status History — Tracking ID YG6T-SK8",
+        "url": "https://azure.status.microsoft/status/history/?eventId=11223"
+      },
+      {
+        "title": "Microsoft Azure Status — Current service status",
+        "url": "https://azure.status.microsoft/en-us/status"
+      },
+      {
+        "title": "The Register — Microsoft Azure Storage multi-region outage",
+        "url": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-13T17:20:00Z",
+        "note": "Microsoft reports customer impact began, with storage node failures and data unavailability affecting a subset of storage infrastructure across multiple Azure regions."
+      },
+      {
+        "date": "2026-12-13T19:15:00Z",
+        "note": "Microsoft identified a suspected failure mechanism involving the Host Agent (RDAgent)."
+      },
+      {
+        "date": "2026-12-13T23:46:00Z",
+        "note": "Microsoft expanded a validated recovery procedure across impacted storage infrastructure, improving storage availability and recovery of dependent services."
+      },
+      {
+        "date": "2026-12-14T04:30:00Z",
+        "note": "Microsoft reported the validated recovery procedure had been deployed across remaining affected infrastructure; monitoring confirmed affected resources had recovered and new failures returned to expected levels."
+      },
+      {
+        "date": "2026-12-14T13:28:00Z",
+        "note": "Added to Canadian Cyber Watch as a confirmed multi-region cloud service outage. Canada Central and Canada East appeared as warning regions in Microsoft's status matrix; impact was limited to subsets of storage clusters, not all regional resources. Microsoft reported no evidence of a cybersecurity event."
+      }
+    ]
+  },
+  {
     "id": "interac-data-security-incident-2026",
     "title": "Interac Discloses Unauthorized Access to Administrative Reporting Tools",
     "summary": "Interac says an unauthorized party accessed non-critical administrative reporting tools on November 23, 2026. The company estimates the information related to fewer than 3,600 financial-institution customers and fewer than 4,300 financial-institution employees; accessed information included basic contact details. Interac says the incident was contained within 24 hours and that Interac Debit, Interac e-Transfer, Interac Verified and other customer-facing services were not affected.",
