@@ -1,5 +1,89 @@
 [
   {
+    "id": "cyber-centre-av26-1263-dell-container-storage-modules-2026-12-14",
+    "external_id": "https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1263",
+    "title": "Dell Security Advisory AV26-1263 — Container Storage Modules",
+    "url": "https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1263",
+    "published_at": "2026-12-14T00:00:00Z",
+    "summary": "The Canadian Centre for Cyber Security reported vulnerabilities affecting Dell Container Storage Modules versions prior to 1.18.0. Administrators should review Dell advisory DSA-2026-448 and apply the applicable security update. The Cyber Centre notice does not establish active exploitation or compromise of Canadian organizations.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "change_type": "new_advisory",
+    "vendor": "Dell",
+    "product": "Container Storage Modules",
+    "required_action": "Inventory Dell Container Storage Modules deployments and apply the security update described in Dell DSA-2026-448; verify the installed version is 1.18.0 or later.",
+    "history": [
+      {
+        "date": "2026-12-14",
+        "note": "Published by the Canadian Centre for Cyber Security as AV26-1263; the advisory identifies versions prior to 1.18.0 as affected."
+      }
+    ],
+    "updated_at": "2026-12-15T13:05:00Z",
+    "first_seen_at": "2026-12-15T13:05:00Z",
+    "date_added": "2026-12-14",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1264-redhat-openshift-2026-12-14",
+    "external_id": "https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1264",
+    "title": "Red Hat Security Advisory AV26-1264 — OpenShift Virtualization and Data Foundation",
+    "url": "https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1264",
+    "published_at": "2026-12-14T00:00:00Z",
+    "summary": "The Canadian Centre for Cyber Security reported vulnerabilities affecting all versions of OpenShift Virtualization 4 and 5 and Red Hat OpenShift Data Foundation 4 and 5. The advisory references CVE-2026-123146 and CVE-2026-86329. Organizations should review the Red Hat security advisories for affected components and available fixes. The Cyber Centre notice does not establish active exploitation or compromise of Canadian organizations.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-123146",
+      "CVE-2026-86329"
+    ],
+    "vendor": "Red Hat",
+    "product": "OpenShift Virtualization 4 and 5; OpenShift Data Foundation 4 and 5",
+    "required_action": "Identify affected OpenShift deployments, review Red Hat's advisories for CVE-2026-123146 and CVE-2026-86329, and apply the vendor-recommended updates.",
+    "history": [
+      {
+        "date": "2026-12-14",
+        "note": "Published by the Canadian Centre for Cyber Security as AV26-1264; affected product versions are listed as all versions of the specified product families."
+      }
+    ],
+    "updated_at": "2026-12-15T13:05:00Z",
+    "first_seen_at": "2026-12-15T13:05:00Z",
+    "date_added": "2026-12-14",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1265-progress-sharefile-2026-12-14",
+    "external_id": "https://cyber.gc.ca/en/alerts-advisories/progress-security-advisory-av26-1265",
+    "title": "Progress Security Advisory AV26-1265 — ShareFile Storage Zones Controller",
+    "url": "https://cyber.gc.ca/en/alerts-advisories/progress-security-advisory-av26-1265",
+    "published_at": "2026-12-14T00:00:00Z",
+    "summary": "The Canadian Centre for Cyber Security reported vulnerabilities affecting Progress ShareFile Storage Zones Controller versions at or below 5.12.8 and affected 6.1.x releases. Administrators should review Progress's November 2026 security fix guidance and apply the vendor's applicable update. The Cyber Centre notice does not itself establish active exploitation or compromise of Canadian organizations.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "change_type": "new_advisory",
+    "vendor": "Progress",
+    "product": "ShareFile Storage Zones Controller",
+    "required_action": "Inventory ShareFile Storage Zones Controller deployments, verify affected versions, and apply Progress's applicable security fix and guidance.",
+    "history": [
+      {
+        "date": "2026-12-14",
+        "note": "Published by the Canadian Centre for Cyber Security as AV26-1265."
+      }
+    ],
+    "updated_at": "2026-12-15T13:05:00Z",
+    "first_seen_at": "2026-12-15T13:05:00Z",
+    "date_added": "2026-12-14",
+    "source_type": "official"
+  },
+  {
     "external_id": "https://cyber.gc.ca/en/alerts-advisories/postgresql-security-advisory-av26-1262",
     "title": "PostgreSQL security advisory (AV26-1262)",
     "url": "https://cyber.gc.ca/en/alerts-advisories/postgresql-security-advisory-av26-1262",
