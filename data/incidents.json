@@ -1,5 +1,95 @@
 [
   {
+    "id": "flair-airlines-third-party-reservation-data-access-2026",
+    "title": "Flair Airlines Discloses Unauthorized Access to Passenger Reservation Records",
+    "summary": "Flair Airlines disclosed on 13–14 December 2026 that an unauthorized party accessed passenger reservation records through a vulnerability in a third-party reservation system. Flair's customer notice identified 27 November 2026 as the access date. Depending on the passenger, information may have included names, gender, booking references, dates of birth, email addresses and phone numbers. Flair says payment-card information and account passwords are not believed to have been accessed. The airline says it restricted unauthorized access, added security measures and is investigating with its third-party provider. Fraudulent emails containing real booking details have also been reported. No flight-service disruption was reported in the sources reviewed; the number of affected passengers has not been disclosed.",
+    "organization": "Flair Airlines — third-party passenger reservation system",
+    "province": "Canada-wide passenger records; airline headquartered in Alberta",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-13T22:00:00Z",
+    "updated_at": "2026-12-15T13:05:00Z",
+    "sources": [
+      {
+        "title": "Flair Airlines customer notification, reported by TravelPulse Canada",
+        "url": "https://www.travelpulse.ca/news/airlines-airports/flair-issues-cybersecurity-warnings"
+      },
+      {
+        "title": "The Canadian Press / CityNews — Flair Airlines warns of scam emails after customer data accessed in breach",
+        "url": "https://calgary.citynews.ca/2026/12/14/flair-airlines-scam-emails-breach/"
+      },
+      {
+        "title": "Global News — Flair Airlines says customer data was accessed in recent breach",
+        "url": "https://globalnews.ca/news/12191493/flair-airlines-data-breach/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-27",
+        "note": "Flair's customer notice, as quoted by TravelPulse Canada, identifies this as the date an unauthorized party accessed passenger reservation records through a third-party reservation-system vulnerability."
+      },
+      {
+        "date": "2026-12-13",
+        "note": "Flair sent customers a notice about unauthorized access and warned about fraudulent emails impersonating the airline and using real booking details."
+      },
+      {
+        "date": "2026-12-14",
+        "note": "The Canadian Press and other outlets reported the incident. Flair said payment information and account passwords were not believed to have been accessed, and that it had restricted access and implemented additional security measures."
+      },
+      {
+        "date": "2026-12-15",
+        "note": "Added to the public Incident Tracker based on Flair's customer notification as reported by multiple independent outlets. Affected-person count and final investigation findings remain undisclosed."
+      }
+    ]
+  },
+  {
+    "id": "region-of-waterloo-icreate-calendar-data-breach-2026",
+    "title": "Region of Waterloo Discloses Breach of Former iCreate Website Calendar Database",
+    "summary": "The Region of Waterloo disclosed on 14 December 2026 that unauthorized access had occurred to the subscriber email database of its former iCreate website calendar. The vendor discovered the breach on 3 November and notified the Region on 13 November. The Region's final review concluded that the exposed information was limited to email addresses and usernames; an initial notice had cautioned that names might also have been exposed. The Region says its current GovStack website was not affected, the vulnerability has been eliminated, the investigation is complete, and the Information and Privacy Commissioner of Ontario was notified on 10 December. No disruption to regional services was reported.",
+    "organization": "Region of Waterloo — former iCreate website calendar",
+    "province": "Ontario",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-14T17:29:05Z",
+    "updated_at": "2026-12-15T13:05:00Z",
+    "sources": [
+      {
+        "title": "Region of Waterloo notification, as quoted by CityNews Kitchener",
+        "url": "https://kitchener.citynews.ca/2026/12/14/region-says-email-addresses-may-have-been-exposed-in-calendar-data-breach/"
+      },
+      {
+        "title": "CBC News — Usernames and email addresses may have been exposed in data breach, Region of Waterloo warns",
+        "url": "https://ca.news.yahoo.com/usernames-email-addresses-may-exposed-184435924.html"
+      },
+      {
+        "title": "Cambridge Today — Data breach prompts warning to region's website users",
+        "url": "https://www.cambridgetoday.ca/local-news/data-breach-prompts-warning-to-regions-website-users-13129471"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-03",
+        "note": "The vendor discovered unauthorized access to the former iCreate calendar platform and closed the vulnerability, according to the Region's notice."
+      },
+      {
+        "date": "2026-11-13",
+        "note": "The vendor notified the Region; the vendor's investigation was reported as concluded."
+      },
+      {
+        "date": "2026-12-10",
+        "note": "The Region notified the Information and Privacy Commissioner of Ontario."
+      },
+      {
+        "date": "2026-12-14",
+        "note": "The Region notified subscribers. Its final review concluded that the exposed data was limited to email addresses and usernames; its current GovStack website was not affected."
+      },
+      {
+        "date": "2026-12-15",
+        "note": "Added to the public Incident Tracker after cross-checking the Region's reported notification with multiple independent local and national reports. No operational disruption was reported."
+      }
+    ]
+  },
+  {
     "id": "microsoft-azure-storage-multi-region-outage-2026-12-13",
     "title": "Microsoft Azure Storage Outage Disrupts Services Across Multiple Regions",
     "summary": "Microsoft reported that a subset of Azure Storage infrastructure across multiple regions failed between approximately 17:20 UTC on 13 December and 04:30 UTC on 14 December 2026. Customers experienced unavailable storage resources, failed storage operations, increased latency and intermittent availability; dependent Azure services, including virtual machines and database services, were also disrupted. Microsoft's status matrix showed warnings for Canada Central and Canada East, but the incident affected only a subset of storage clusters rather than all resources in those regions. Microsoft said its initial investigation found no evidence of a cybersecurity event. Microsoft reported that affected resources had recovered and new failures had returned to expected levels by 04:30 UTC on 14 December.",
