@@ -1,5 +1,151 @@
 [
   {
+    "id": "cyber-centre-av26-1203-vmware-cve-2026-123903-kev-update-2026-12-15",
+    "external_id": "https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1203",
+    "title": "VMware Security Advisory AV26-1203 — Update 1: CVE-2026-123903 Added to CISA KEV",
+    "url": "https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1203",
+    "published_at": "2026-11-24T00:00:00Z",
+    "summary": "The Canadian Centre for Cyber Security updated VMware advisory AV26-1203 on 15 December 2026 after CISA added CVE-2026-123903 to its Known Exploited Vulnerabilities catalogue. The vulnerability is an improper authentication flaw in VMware vCenter Server's VMware Directory Service (vmdir); successful exploitation can allow an unauthenticated remote attacker with network access to bypass authentication and perform privileged directory operations. CISA's catalogue indicates exploitation in the wild and sets a federal remediation due date of 18 December 2026. Affected product families include vCenter releases in specified 7.x, 8.x and 9.x branches, VMware Cloud Foundation and VMware Telco Cloud products. No Canadian victim was identified in the reviewed sources.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "known-exploited-vulnerability",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-123903"
+    ],
+    "vendor": "Broadcom / VMware",
+    "product": "VMware vCenter Server and affected VMware Cloud Foundation / Telco Cloud product families",
+    "required_action": "Treat as urgent. Inventory all vCenter deployments, restrict network access to management interfaces, review Broadcom VMSA-2026-0011, apply fixed releases, and investigate for signs of unauthorized vmdir or SSO changes. CISA's 18 December deadline applies to US federal agencies; Canadian organizations should prioritize remediation based on exposure and risk.",
+    "change_type": "material_update",
+    "history": [
+      {
+        "date": "2026-11-24",
+        "note": "Cyber Centre originally published VMware security advisory AV26-1203."
+      },
+      {
+        "date": "2026-12-15",
+        "note": "Cyber Centre published Update 1 after CISA added CVE-2026-123903 to the Known Exploited Vulnerabilities catalogue. The vulnerability is reported exploited in the wild."
+      }
+    ],
+    "updated_at": "2026-12-16T16:29:00Z",
+    "first_seen_at": "2026-12-16T16:29:00Z",
+    "date_added": "2026-11-24",
+    "source_type": "official",
+    "references": [
+      {
+        "title": "Broadcom Security Advisory VMSA-2026-0011",
+        "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "cyber-centre-av26-1266-apple-platform-security-updates-2026-12-15",
+    "external_id": "https://cyber.gc.ca/en/alerts-advisories/apple-security-advisory-av26-1266",
+    "title": "Apple Security Advisory AV26-1266 — Multiple Apple Platforms",
+    "url": "https://cyber.gc.ca/en/alerts-advisories/apple-security-advisory-av26-1266",
+    "published_at": "2026-12-15T00:00:00Z",
+    "summary": "The Canadian Centre for Cyber Security reported vulnerabilities affecting multiple Apple products and operating systems, including iOS/iPadOS, macOS, Safari, tvOS, visionOS, watchOS and XcodeOS. Affected version thresholds vary by product: iOS/iPadOS prior to 26.7.4 or 27.3, macOS Sequoia prior to 15.8.4, macOS Tahoe prior to 26.7.4, and the listed 27.3 product branches. The advisory directs users to Apple's security releases. No specific Canadian exploitation or compromise was established in the reviewed sources.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "vendor": "Apple",
+    "product": "iOS, iPadOS, macOS, Safari, tvOS, visionOS, watchOS and XcodeOS",
+    "required_action": "Inventory Apple endpoints and update each platform to the fixed version specified in AV26-1266 and Apple's security release notes. Verify managed-device update compliance.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-15",
+        "note": "Cyber Centre published AV26-1266, listing affected Apple operating systems and products with product-specific fixed-version thresholds."
+      }
+    ],
+    "updated_at": "2026-12-16T16:29:00Z",
+    "first_seen_at": "2026-12-16T16:29:00Z",
+    "date_added": "2026-12-15",
+    "source_type": "official",
+    "references": [
+      {
+        "title": "Apple Security Releases",
+        "url": "https://support.apple.com/en-ca/100100"
+      }
+    ]
+  },
+  {
+    "id": "cyber-centre-av26-1267-gitlab-critical-patches-2026-12-15",
+    "external_id": "https://cyber.gc.ca/en/alerts-advisories/gitlab-security-advisory-av26-1267",
+    "title": "GitLab Security Advisory AV26-1267 — Critical Patch Release",
+    "url": "https://cyber.gc.ca/en/alerts-advisories/gitlab-security-advisory-av26-1267",
+    "published_at": "2026-12-15T00:00:00Z",
+    "summary": "The Canadian Centre for Cyber Security reported vulnerabilities affecting self-managed GitLab Community Edition and Enterprise Edition releases earlier than 19.6.4, 19.5.11 and 19.4.13. GitLab issued a critical patch release on 15 December and strongly recommends immediate upgrades for self-managed installations. GitLab.com was already running a patched version; GitLab Dedicated customers were told no action was required. The public notice does not establish active exploitation or compromise of Canadian organizations.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "vendor": "GitLab",
+    "product": "GitLab Community Edition and Enterprise Edition",
+    "required_action": "Immediately upgrade self-managed installations to 19.6.4, 19.5.11 or 19.4.13, as appropriate to the deployed release branch. Confirm patch level and review exposed self-managed instances.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-15",
+        "note": "Cyber Centre published AV26-1267. GitLab released critical patch versions 19.6.4, 19.5.11 and 19.4.13 and recommended immediate upgrades for self-managed installations."
+      }
+    ],
+    "updated_at": "2026-12-16T16:29:00Z",
+    "first_seen_at": "2026-12-16T16:29:00Z",
+    "date_added": "2026-12-15",
+    "source_type": "official",
+    "references": [
+      {
+        "title": "GitLab Critical Patch Release: 19.6.4, 19.5.11, 19.4.13",
+        "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/"
+      }
+    ]
+  },
+  {
+    "id": "cyber-centre-av26-1268-mozilla-firefox-2026-12-15",
+    "external_id": "https://cyber.gc.ca/en/alerts-advisories/mozilla-security-advisory-av26-1268",
+    "title": "Mozilla Security Advisory AV26-1268 — Firefox 162.0.1",
+    "url": "https://cyber.gc.ca/en/alerts-advisories/mozilla-security-advisory-av26-1268",
+    "published_at": "2026-12-15T00:00:00Z",
+    "summary": "The Canadian Centre for Cyber Security advised that Firefox versions prior to 162.0.1 are affected by a vulnerability. Mozilla's MFSA 2026-142 identifies CVE-2026-151049, an invalid-pointer vulnerability in the Layout: Generated Content, Lists, and Counters component, with high impact. Mozilla released Firefox 162.0.1 on 15 December 2026. No Canadian exploitation or compromise was identified in the reviewed sources.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-151049"
+    ],
+    "vendor": "Mozilla",
+    "product": "Firefox prior to 162.0.1",
+    "required_action": "Update Firefox to 162.0.1 or later. Prioritize managed endpoints and browser fleets; confirm update deployment through endpoint-management tooling.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-15",
+        "note": "Cyber Centre published AV26-1268. Mozilla lists CVE-2026-151049 with high impact and fixed it in Firefox 162.0.1."
+      }
+    ],
+    "updated_at": "2026-12-16T16:29:00Z",
+    "first_seen_at": "2026-12-16T16:29:00Z",
+    "date_added": "2026-12-15",
+    "source_type": "official",
+    "references": [
+      {
+        "title": "Mozilla Foundation Security Advisory MFSA 2026-142",
+        "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/"
+      }
+    ]
+  },
+  {
     "id": "cyber-centre-av26-1263-dell-container-storage-modules-2026-12-14",
     "external_id": "https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1263",
     "title": "Dell Security Advisory AV26-1263 — Container Storage Modules",
