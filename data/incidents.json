@@ -1,5 +1,52 @@
 [
   {
+    "id": "indigo-yotpo-third-party-customer-data-exposure-2026",
+    "title": "Indigo Discloses Customer Contact Information Exposure Through Yotpo Service Provider",
+    "summary": "Indigo disclosed on 15 December 2026 that some account holders' names, email addresses and phone numbers were accessed in an incident involving Yotpo, the third-party provider used to manage customer product reviews. Yotpo confirmed unauthorized access to Indigo on 12 December; the access is believed to have occurred before 10 December. Indigo says its own systems were not compromised and Indigo.ca accounts, payment information and purchase history were not accessed. Yotpo confirmed that the unauthorized access had been stopped. The number of affected Indigo customers has not been disclosed. No retail or online-service disruption was reported.",
+    "organization": "Indigo Books & Music — third-party Yotpo customer-review service",
+    "province": "Canada-wide customers; Indigo headquartered in Ontario",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-15T23:26:00Z",
+    "updated_at": "2026-12-16T16:29:00Z",
+    "sources": [
+      {
+        "title": "Global News — Indigo says some personal information accessed in recent cyberattack (December 15, 2026)",
+        "url": "https://globalnews.ca/news/12194112/indigo-cyberattack/"
+      },
+      {
+        "title": "CybersecurityNews.ca — Indigo customer contact data accessed through reviews provider Yotpo",
+        "url": "https://cybersecuritynews.ca/breaches/indigo-customer-contact-data-accessed-through-reviews-provider-yotpo"
+      },
+      {
+        "title": "Yotpo Status — service status",
+        "url": "https://status.yotpo.com/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-10",
+        "note": "Yotpo's initial merchant communication reportedly warned that an unauthorized third party claimed to have accessed data from an internal system; investigation was ongoing."
+      },
+      {
+        "date": "2026-12-12",
+        "note": "Yotpo confirmed unauthorized access to Indigo, according to Indigo's customer notification."
+      },
+      {
+        "date": "2026-12-14",
+        "note": "Yotpo's external incident-response experts reportedly confirmed the unauthorized access was contained; Yotpo continued monitoring."
+      },
+      {
+        "date": "2026-12-15",
+        "note": "Indigo notified customers that some names, email addresses and phone numbers were accessed through Yotpo. Indigo said its own systems, customer accounts, payment information and purchase history were not accessed."
+      },
+      {
+        "date": "2026-12-16",
+        "note": "Added to Canadian Cyber Watch as a confirmed third-party customer-data exposure. Affected-customer count remains undisclosed; no operational disruption reported."
+      }
+    ]
+  },
+  {
     "id": "flair-airlines-third-party-reservation-data-access-2026",
     "title": "Flair Airlines Discloses Unauthorized Access to Passenger Reservation Records",
     "summary": "Flair Airlines disclosed on 13–14 December 2026 that an unauthorized party accessed passenger reservation records through a vulnerability in a third-party reservation system. Flair's customer notice identified 27 November 2026 as the access date. Depending on the passenger, information may have included names, gender, booking references, dates of birth, email addresses and phone numbers. Flair says payment-card information and account passwords are not believed to have been accessed. The airline says it restricted unauthorized access, added security measures and is investigating with its third-party provider. Fraudulent emails containing real booking details have also been reported. No flight-service disruption was reported in the sources reviewed; the number of affected passengers has not been disclosed.",
