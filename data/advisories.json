@@ -1,5 +1,277 @@
 [
   {
+    "id": "cyber-centre-av26-1279-vmware-multiple-products-2026-12-17",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279",
+    "title": "VMware Security Advisory AV26-1279 — Multiple Product Security Updates",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": "The Canadian Cyber Centre reports multiple vulnerabilities affecting specified releases of VMware Cloud Foundation, vSphere Foundation, ESX, Workstation, Fusion, Remote Console and Telco Cloud Platform. The advisory references Broadcom VMSA-2026-0012 and CVE-2026-149556 through CVE-2026-149568. Administrators should identify affected product branches and apply the corresponding Broadcom fixed releases. This advisory is distinct from the earlier VMware AV26-1203 exploitation updates.",
+    "source_id": "canadian-cyber-centre",
+    "source_name": "Canadian Centre for Cyber Security",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-149556",
+      "CVE-2026-149557",
+      "CVE-2026-149558",
+      "CVE-2026-149559",
+      "CVE-2026-149560",
+      "CVE-2026-149561",
+      "CVE-2026-149562",
+      "CVE-2026-149563",
+      "CVE-2026-149564",
+      "CVE-2026-149565",
+      "CVE-2026-149566",
+      "CVE-2026-149567",
+      "CVE-2026-149568"
+    ],
+    "vendor": "Broadcom / VMware",
+    "product": "VMware Cloud Foundation, vSphere Foundation, ESX, Workstation, Fusion, Remote Console and Telco Cloud Platform",
+    "required_action": "Review Broadcom VMSA-2026-0012 and update each affected product branch to the applicable fixed release listed in AV26-1279.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-17",
+        "note": "Cyber Centre published AV26-1279, referencing Broadcom VMSA-2026-0012 and multiple CVEs."
+      }
+    ],
+    "updated_at": "2026-12-18T15:05:00Z",
+    "first_seen_at": "2026-12-18T15:05:00Z",
+    "date_added": "2026-12-17",
+    "source_type": "official",
+    "references": [
+      {
+        "title": "Broadcom VMSA-2026-0012",
+        "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+      }
+    ]
+  },
+  {
+    "id": "cyber-centre-av26-1280-apache-traffic-server-2026-12-17",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/apache-software-foundation-security-advisory-av26-1280",
+    "title": "Apache Security Advisory AV26-1280 — Apache Traffic Server",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/apache-software-foundation-security-advisory-av26-1280",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": "The Canadian Cyber Centre reports a vulnerability affecting Apache Traffic Server versions at or below 10.2.1. The Apache project indicates multiple vulnerabilities were fixed in releases 9.2.17 and 10.2.2. Administrators should upgrade to an applicable fixed release. The advisory does not establish active exploitation or compromise of Canadian organizations.",
+    "source_id": "canadian-cyber-centre",
+    "source_name": "Canadian Centre for Cyber Security",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "vendor": "Apache Software Foundation",
+    "product": "Apache Traffic Server",
+    "required_action": "Upgrade affected installations to Apache Traffic Server 9.2.17 or 10.2.2, as applicable, and verify reverse-proxy/cache infrastructure is no longer running affected releases.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-17",
+        "note": "Cyber Centre published AV26-1280; Apache identifies fixes in releases 9.2.17 and 10.2.2."
+      }
+    ],
+    "updated_at": "2026-12-18T15:05:00Z",
+    "first_seen_at": "2026-12-18T15:05:00Z",
+    "date_added": "2026-12-17",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1282-zimbra-collaboration-suite-2026-12-17",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/zimbra-security-advisory-av26-1282",
+    "title": "Zimbra Security Advisory AV26-1282 — Collaboration Suite",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/zimbra-security-advisory-av26-1282",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": "The Canadian Cyber Centre reports vulnerabilities affecting Zimbra Collaboration Suite versions at or below 10.1.23 (Daffodil), based on the advisory's 3 December 2026 product status. Administrators should review Zimbra's release guidance and apply the appropriate security update. The Cyber Centre notice does not establish active exploitation or compromise of Canadian organizations.",
+    "source_id": "canadian-cyber-centre",
+    "source_name": "Canadian Centre for Cyber Security",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "vendor": "Zimbra",
+    "product": "Zimbra Collaboration Suite (ZCS)",
+    "required_action": "Review the Zimbra 10.1.23 security release notes and upgrade to the vendor-designated fixed version. Confirm the installed release and any additional security updates.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-17",
+        "note": "Cyber Centre published AV26-1282; affected ZCS versions are prior to or equal to 10.1.23."
+      }
+    ],
+    "updated_at": "2026-12-18T15:05:00Z",
+    "first_seen_at": "2026-12-18T15:05:00Z",
+    "date_added": "2026-12-17",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1283-tenable-security-center-2026-12-17",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/tenable-security-advisory-av26-1283",
+    "title": "Tenable Security Advisory AV26-1283 — Security Center",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/tenable-security-advisory-av26-1283",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": "The Canadian Cyber Centre reports affected Tenable Security Center versions prior to 6.8.0, 6.9.1 and 6.10.0. Administrators should review Tenable's stand-alone security patch SC-202612.1 and apply the fixed release appropriate to their branch. The advisory does not establish active exploitation or compromise of Canadian organizations.",
+    "source_id": "canadian-cyber-centre",
+    "source_name": "Canadian Centre for Cyber Security",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "vendor": "Tenable",
+    "product": "Security Center",
+    "required_action": "Apply Tenable stand-alone security patch SC-202612.1 and verify that the deployed version is 6.8.0, 6.9.1 or 6.10.0 as appropriate.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-17",
+        "note": "Cyber Centre published AV26-1283 with affected Tenable Security Center release thresholds."
+      }
+    ],
+    "updated_at": "2026-12-18T15:05:00Z",
+    "first_seen_at": "2026-12-18T15:05:00Z",
+    "date_added": "2026-12-17",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1281-acronis-cpanel-whm-cves-2026-12-17",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281",
+    "title": "Acronis Security Advisory AV26-1281 — cPanel & WHM Backup Plugin; Exploitation Reported",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": "The Canadian Cyber Centre reports that Acronis Backup plugin for cPanel & WHM versions prior to 1.9.3.1039 are affected by CVE-2026-152070 and CVE-2026-152079. Acronis indicates both vulnerabilities are exploited in the wild. The issues involve local privilege escalation through improper authorization in system-log collection and OS command injection. Administrators should update to 1.9.3.1039 or later and review affected hosting systems for signs of unauthorized privilege use.",
+    "source_id": "canadian-cyber-centre",
+    "source_name": "Canadian Centre for Cyber Security",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "known-exploited-vulnerability",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-152070",
+      "CVE-2026-152079"
+    ],
+    "vendor": "Acronis",
+    "product": "Acronis Backup plugin for cPanel & WHM",
+    "required_action": "Upgrade to version 1.9.3.1039 or later and investigate affected hosting systems for unexpected privilege escalation, command execution or changes to system logs.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-17",
+        "note": "Cyber Centre AV26-1281 identifies affected versions prior to 1.9.3.1039 and reports both CVEs exploited in the wild."
+      }
+    ],
+    "updated_at": "2026-12-18T15:05:00Z",
+    "first_seen_at": "2026-12-18T15:05:00Z",
+    "date_added": "2026-12-17",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-kev-pingam-cve-2026-133146-2026-12-17",
+    "external_id": "CVE-2026-133146",
+    "title": "CVE-2026-133146 — Ping Identity PingAM Added to CISA KEV",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": "CISA added CVE-2026-133146 to its Known Exploited Vulnerabilities catalogue on 17 December 2026. The vulnerability affects Ping Identity PingAM and specified ForgeOps Platform deployments and concerns incomplete input restrictions in self-service registration that can permit privilege escalation in affected configurations. Treat as actively exploited. Confirm whether self-service registration is exposed in the affected realm/configuration and apply Ping's security guidance.",
+    "source_id": "cisa-kev",
+    "source_name": "CISA Known Exploited Vulnerabilities Catalog",
+    "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "category": "known-exploited-vulnerability",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-133146"
+    ],
+    "vendor": "Ping Identity",
+    "product": "PingAM and specified ForgeOps Platform deployments",
+    "required_action": "Review Ping's security advisory and deployment configuration, especially exposed self-service registration. Apply the vendor's fixed release or mitigation and assess for unauthorized privilege changes.",
+    "change_type": "new_kev",
+    "history": [
+      {
+        "date": "2026-12-17",
+        "note": "CISA added CVE-2026-133146 to KEV; independent security reporting confirms the entry and Ping vendor advisory details."
+      }
+    ],
+    "updated_at": "2026-12-18T15:05:00Z",
+    "first_seen_at": "2026-12-18T15:05:00Z",
+    "date_added": "2026-12-17",
+    "source_type": "official",
+    "references": [
+      {
+        "title": "Ping Identity security advisory",
+        "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+      }
+    ]
+  },
+  {
+    "id": "cyber-centre-av26-1276-drupal-cve-2026-154269-2026-12-17",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1276",
+    "title": "Drupal Security Advisory AV26-1276 — CVE-2026-154269 Exploited in the Wild",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1276",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": "The Canadian Cyber Centre reports that Drupal Core releases before 10.6.24, 11.4.15, 11.5.1 and 12.0.1 are affected by CVE-2026-154269, a missing-authorization vulnerability in JSON:API. Drupal reports exploitation in the wild. Sites using the affected JSON:API functionality may expose information that should be restricted. Apply the fixed release for the installed branch; where immediate patching is not possible, assess disabling the affected JSON:API functionality as a temporary mitigation.",
+    "source_id": "canadian-cyber-centre",
+    "source_name": "Canadian Centre for Cyber Security",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "known-exploited-vulnerability",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-154269"
+    ],
+    "vendor": "Drupal",
+    "product": "Drupal Core JSON:API",
+    "required_action": "Upgrade to Drupal 10.6.24, 11.4.15, 11.5.1 or 12.0.1 as appropriate. Confirm whether JSON:API is enabled and review logs for unauthorized access to restricted content.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-17",
+        "note": "Cyber Centre AV26-1276 states that CVE-2026-154269 is exploited in the wild and identifies affected Drupal Core branches and fixed releases."
+      }
+    ],
+    "updated_at": "2026-12-18T15:05:00Z",
+    "first_seen_at": "2026-12-18T15:05:00Z",
+    "date_added": "2026-12-17",
+    "source_type": "official",
+    "references": [
+      {
+        "title": "Drupal SA-CORE-2026-020",
+        "url": "https://www.drupal.org/sa-core-2026-020"
+      }
+    ]
+  },
+  {
+    "id": "cyber-centre-av26-1275-barracuda-esg-cve-2026-151754-2026-12-17",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275",
+    "title": "Barracuda Security Advisory AV26-1275 — Update 1: CVE-2026-151754 Added to CISA KEV",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": "The Canadian Cyber Centre reports that Barracuda Email Security Gateway versions prior to 9.4.0.033 are affected by CVE-2026-151754, an unauthenticated OS command-injection vulnerability. Barracuda says the vulnerability is exploited in the wild, and CISA added it to the Known Exploited Vulnerabilities catalogue on 17 December 2026. Successful exploitation can allow arbitrary OS command execution and potentially root-level appliance access. Organizations should urgently apply Barracuda's security update and assess appliances for evidence of compromise; patching alone may not remove persistence from an already compromised device.",
+    "source_id": "canadian-cyber-centre",
+    "source_name": "Canadian Centre for Cyber Security",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "known-exploited-vulnerability",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-151754"
+    ],
+    "vendor": "Barracuda",
+    "product": "Email Security Gateway",
+    "required_action": "Upgrade affected appliances to 9.4.0.033 or the vendor-designated fixed release. Review the web interface's exposure and perform forensic triage for unauthorized commands, persistence and log tampering; do not assume patching alone cleans an already compromised appliance.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-17",
+        "note": "Cyber Centre AV26-1275 Update 1 reports exploitation in the wild and CISA KEV addition. Affected ESG versions are prior to 9.4.0.033."
+      }
+    ],
+    "updated_at": "2026-12-18T15:05:00Z",
+    "first_seen_at": "2026-12-18T15:05:00Z",
+    "date_added": "2026-12-17",
+    "source_type": "official",
+    "references": [
+      {
+        "title": "Barracuda security notice",
+        "url": "https://trust.barracuda.com/security/cve-2026-151754"
+      },
+      {
+        "title": "CISA KEV catalogue",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
     "id": "cyber-centre-av26-1203-vmware-cve-2026-123903-kev-update-2026-12-15",
     "external_id": "https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1203",
     "title": "VMware Security Advisory AV26-1203 — Update 1: CVE-2026-123903 Added to CISA KEV",
