@@ -1,5 +1,138 @@
 [
   {
+    "id": "ixica-ontario-bell-upstream-voice-routing-disruption-2026-12-12",
+    "title": "IXICA Reports Continuing Ontario Voice-Routing Disruption Following Fibre Cut",
+    "summary": "IXICA reported an Ontario voice-routing disruption beginning 12 December 2026 after a fibre cut affected upstream carrier routing. Its 17 December update said most affected number ranges were routing normally, while Belleville and St. Catharines Local Interconnection Regions continued to experience issues. Bell was working on routing changes and alternate carriers were bypassing the affected route. This is a provider-specific upstream voice-routing issue, not evidence of a province-wide Bell consumer outage or a cyber incident. No later confirmed restoration update was located by the 18 December morning reporting cutoff.",
+    "organization": "IXICA Communications and affected upstream voice-routing carriers",
+    "province": "Ontario, including Belleville and St. Catharines Local Interconnection Regions",
+    "category": "service-outage",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-12T16:21:00Z",
+    "updated_at": "2026-12-18T15:05:00Z",
+    "sources": [
+      {
+        "title": "IXICA official incident status",
+        "url": "https://status.ixica.com/"
+      },
+      {
+        "title": "IXICA status history and incident updates",
+        "url": "https://status.ixica.com/history"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-12",
+        "note": "IXICA reported a fibre-cut-related upstream voice-routing disruption affecting some Ontario number ranges."
+      },
+      {
+        "date": "2026-12-17",
+        "note": "IXICA reported most affected number ranges routing normally, with continuing issues in Belleville and St. Catharines Local Interconnection Regions. Alternate carriers were bypassing the affected route; repair/routing work remained ongoing."
+      },
+      {
+        "date": "2026-12-18",
+        "note": "Retained as an ongoing provider-specific outage because no later confirmed restoration notice was located by the morning reporting cutoff. Not a cyber incident and not a province-wide Bell outage."
+      }
+    ]
+  },
+  {
+    "id": "government-of-alberta-personal-information-data-release-2026-12",
+    "title": "Government of Alberta Confirms Personal Information Accessed and Released Online",
+    "summary": "The Government of Alberta confirmed on 16–17 December 2026 that an unauthorized party accessed government systems and released some data online. The province's 17 December update says a review confirmed that released data includes personal information that may include names, dates of birth, addresses, Alberta health care numbers and social insurance numbers. The full scope and number of affected people remain under review. The province is working with the Canadian Centre for Cyber Security, has informed the Office of the Information and Privacy Commissioner, is strengthening system security and says some online services may experience brief temporary disruptions. Affected individuals will be notified as required. Threat actor attribution to Azur Group and the group's claimed 523 GB volume and broader dataset contents have not been confirmed by the province.",
+    "organization": "Government of Alberta",
+    "province": "Alberta, Canada",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-16T20:46:00Z",
+    "updated_at": "2026-12-18T15:05:00Z",
+    "sources": [
+      {
+        "title": "Government of Alberta — Update on the Government of Alberta cybersecurity incident (17 December 2026)",
+        "url": "https://www.alberta.ca/release.cfm?xID=9830738BA0264-D60A-7862-A2294DEC3C0F58B6"
+      },
+      {
+        "title": "Government of Alberta — Cybersecurity incident public information page",
+        "url": "https://www.alberta.ca/cybersecurity-incident"
+      },
+      {
+        "title": "Office of the Information and Privacy Commissioner of Alberta — statement on Government of Alberta cyberattack (17 December 2026)",
+        "url": "https://oipc.ab.ca/alberta-information-and-privacy-commissioner-statement-on-the-cyberattack-experienced-by-government-of-alberta/"
+      },
+      {
+        "title": "The Canadian Press / CityNews — Alberta government says personal data accessed (16 December 2026)",
+        "url": "https://edmonton.citynews.ca/2026/12/16/alberta-cybersecurity-breach/"
+      },
+      {
+        "title": "Global News / Canadian Press — Albertans' SINs and health care numbers accessed, province says (18 December 2026)",
+        "url": "https://newsglobalcanada.com/2026/12/18/albertans-sins-health-care-numbers-accessed-criminal-group-government-says/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-12",
+        "note": "Azur Group listed the Government of Alberta and claimed to have obtained 523 GB of data. The listing was unverified."
+      },
+      {
+        "date": "2026-12-16",
+        "note": "Technology Minister Nate Glubish confirmed that some personal information belonging to Albertans had been accessed; the scope and information types were not yet disclosed."
+      },
+      {
+        "date": "2026-12-17",
+        "note": "The province's official update confirmed that unauthorized access occurred and some released online data includes personal information, potentially names, dates of birth, addresses, Alberta health care numbers and social insurance numbers. Full scope remains under review."
+      },
+      {
+        "date": "2026-12-18",
+        "note": "Added to public tracker as a confirmed personal-data incident. Azur attribution, the 523 GB claim and the full contents of the dataset remain unverified by the province. The official page warns some online government services may have brief temporary disruptions during security work."
+      }
+    ]
+  },
+  {
+    "id": "nova-scotia-government-health-iwk-cyberattack-file-access-2026-11-30",
+    "title": "Nova Scotia Government Confirms Cyberattack and Access to 17,007 Government and Health-Authority Files",
+    "summary": "The Government of Nova Scotia disclosed on 17 December 2026 that an unauthorized actor accessed an internal government system on 30 November after impersonating IT support and persuading an employee to click a link. Officials confirmed that 17,007 files associated with multiple government departments, Nova Scotia Health and IWK Health were accessed and taken. The province says the government operational files reviewed to date did not contain personal information; Nova Scotia Health and IWK Health are continuing to assess whether health information was accessed or copied. Nova Scotia Health's CIO said clinical information systems were not compromised and health services were not disrupted. The access method has been closed and containment steps were taken. Individuals claiming to represent a ransomware group contacted the government; their claims about patient data remain unverified.",
+    "organization": "Government of Nova Scotia; Nova Scotia Health; IWK Health",
+    "province": "Nova Scotia, Canada",
+    "category": "cyber-incident",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-17T19:11:00Z",
+    "updated_at": "2026-12-18T15:05:00Z",
+    "sources": [
+      {
+        "title": "Government of Nova Scotia — Government Responding to Cyberattack (17 December 2026)",
+        "url": "https://news.novascotia.ca/en/2026/12/17/government-responding-cyberattack"
+      },
+      {
+        "title": "Global News — Nova Scotia says alleged ransomware group behind cyberattack has made contact (17 December 2026)",
+        "url": "https://globalnews.ca/news/12196743/nova-scotia-health-cyberattack/"
+      },
+      {
+        "title": "The Canadian Press — Nova Scotia officials say no personal information accessed in government cyberattack (17 December 2026)",
+        "url": "https://ca.finance.yahoo.com/news/nova-scotia-officials-no-personal-194800759.html"
+      },
+      {
+        "title": "Haligonia — Province says 17,007 files taken in cyber incident (17 December 2026)",
+        "url": "https://haligonia.ca/province-17007-files-taken-cyber-incident-nova-scotia-health-325488/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-11-30",
+        "note": "An unauthorized actor impersonated IT support and persuaded a public-sector employee to click a link, gaining access to an internal government system, according to the province."
+      },
+      {
+        "date": "2026-12-15",
+        "note": "The province became aware of ransomware-group claims relating to Nova Scotia Health."
+      },
+      {
+        "date": "2026-12-17",
+        "note": "The province publicly confirmed the cyberattack and access to 17,007 files associated with government departments, Nova Scotia Health and IWK Health. The access method was closed and containment steps were taken. Government operational files reviewed to date did not contain personal information; health information review remained ongoing. Clinical information systems were not compromised and services were not disrupted."
+      },
+      {
+        "date": "2026-12-18",
+        "note": "Added to Canadian Cyber Watch as a confirmed cyber incident/file-access event. Threat-actor claims about patient records and exfiltrated health information remain unverified."
+      }
+    ]
+  },
+  {
     "id": "indigo-yotpo-third-party-customer-data-exposure-2026",
     "title": "Indigo Discloses Customer Contact Information Exposure Through Yotpo Service Provider",
     "summary": "Indigo disclosed on 15 December 2026 that some account holders' names, email addresses and phone numbers were accessed in an incident involving Yotpo, the third-party provider used to manage customer product reviews. Yotpo confirmed unauthorized access to Indigo on 12 December; the access is believed to have occurred before 10 December. Indigo says its own systems were not compromised and Indigo.ca accounts, payment information and purchase history were not accessed. Yotpo confirmed that the unauthorized access had been stopped. The number of affected Indigo customers has not been disclosed. No retail or online-service disruption was reported.",
