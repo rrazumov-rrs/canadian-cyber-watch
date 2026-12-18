@@ -8,15 +8,15 @@
     "category": "service-outage",
     "confirmation_status": "confirmed",
     "first_seen_at": "2026-12-12T16:21:00Z",
-    "updated_at": "2026-12-18T15:05:00Z",
+    "updated_at": "2026-12-18T15:15:00Z",
     "sources": [
       {
-        "title": "IXICA official incident status",
-        "url": "https://status.ixica.com/"
+        "title": "IXICA — Ontario Outage incident status and updates",
+        "url": "https://status.ixica.com/incident/1153713"
       },
       {
-        "title": "IXICA status history and incident updates",
-        "url": "https://status.ixica.com/history"
+        "title": "IXICA — current service status",
+        "url": "https://status.ixica.com/"
       }
     ],
     "history": [
@@ -31,6 +31,10 @@
       {
         "date": "2026-12-18",
         "note": "Retained as an ongoing provider-specific outage because no later confirmed restoration notice was located by the morning reporting cutoff. Not a cyber incident and not a province-wide Bell outage."
+      },
+      {
+        "date": "2026-12-18",
+        "note": "IXICA's status page continued to show the Ontario Outage as degraded, with the latest incident-specific update still dated 17 Dec 22:35 UTC. The overall dashboard at 18 Dec 08:49 UTC also showed SIPCONTROL and TRAFFIC ORIGINATION degraded and internal systems/billing down; those component statuses are recorded separately from the original fibre-cut incident and are not evidence of a province-wide Bell outage."
       }
     ]
   },
