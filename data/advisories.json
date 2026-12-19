@@ -97,7 +97,7 @@
     "source_type": "official"
   },
   {
-    "id": "cyber-centre-av26-1286-nodejs-cve-2026-????-2026-12-18",
+    "id": "cyber-centre-av26-1286-nodejs-security-update-2026-12-18",
     "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/nodejs-security-advisory-av26-1286",
     "title": "Node.js Security Advisory AV26-1286 — Critical JSON.parse Vulnerability",
     "url": "https://www.cyber.gc.ca/en/alerts-advisories/nodejs-security-advisory-av26-1286",
