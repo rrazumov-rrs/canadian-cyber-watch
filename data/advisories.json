@@ -189,9 +189,6 @@
     "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
     "category": "cyber-centre-alert",
     "confirmation_status": "officially-reported",
-    "identifiers": [
-      "CVE-2026-????"
-    ],
     "vendor": "SonicWall",
     "product": "SMA1000 models 6210, 7210 and 8200v",
     "required_action": "Apply platform hotfix 12.4.3-04052 or later as directed by SonicWall; restrict management-plane exposure and review access logs.",
