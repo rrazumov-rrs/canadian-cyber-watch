@@ -1,42 +1,5 @@
 [
   {
-    "id": "cyber-centre-av26-1227-mitel-micollab-mivb-svi-update2-2026-12-18",
-    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227",
-    "title": "Mitel Security Advisory AV26-1227 — Update 2; Active Exploitation",
-    "url": "https://www.cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227",
-    "published_at": "2026-12-18T00:00:00Z",
-    "summary": "The Cyber Centre updated its Mitel advisory on 18 December. Mitel reports active exploitation affecting MiCollab and MiVoice Business Solution Virtual Instance deployments. The advisory references multiple vulnerabilities, and CISA added eight related CVEs to its Known Exploited Vulnerabilities catalogue on 18 December. Verify affected versions and apply Mitel's fixed releases and hardening guidance; conduct forensic review where exposure or compromise is suspected.",
-    "source_id": "canadian-cyber-centre-alerts",
-    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
-    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
-    "category": "known-exploited-vulnerability",
-    "confirmation_status": "officially-reported",
-    "vendor": "Mitel",
-    "product": "MiCollab and MiVoice Business Solution Virtual Instance",
-    "required_action": "Immediately inventory and patch affected deployments using Mitel MISA-2026-0015; review logs and conduct forensic triage for exposed or potentially compromised systems.",
-    "change_type": "new_advisory",
-    "history": [
-      {
-        "date": "2026-12-18",
-        "note": "Added from the Cyber Centre advisory published 18 December 2026."
-      }
-    ],
-    "updated_at": "2026-12-19T13:18:00Z",
-    "first_seen_at": "2026-12-19T13:18:00Z",
-    "date_added": "2026-12-18",
-    "source_type": "official",
-    "references": [
-      {
-        "title": "Mitel Product Security Advisory MISA-2026-0015",
-        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-      },
-      {
-        "title": "CISA Known Exploited Vulnerabilities Catalog",
-        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-      }
-    ]
-  },
-  {
     "id": "cyber-centre-av26-1285-servicenow-ai-platform-2026-12-18",
     "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
     "title": "ServiceNow Security Advisory AV26-1285 — AI Platform",
