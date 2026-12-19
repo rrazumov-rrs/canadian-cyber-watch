@@ -1,5 +1,213 @@
 [
   {
+    "id": "cyber-centre-av26-1227-mitel-micollab-mivb-svi-update2-2026-12-18",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227",
+    "title": "Mitel Security Advisory AV26-1227 — Update 2; Active Exploitation",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227",
+    "published_at": "2026-12-18T00:00:00Z",
+    "summary": "The Cyber Centre updated its Mitel advisory on 18 December. Mitel reports active exploitation affecting MiCollab and MiVoice Business Solution Virtual Instance deployments. The advisory references multiple vulnerabilities, and CISA added eight related CVEs to its Known Exploited Vulnerabilities catalogue on 18 December. Verify affected versions and apply Mitel's fixed releases and hardening guidance; conduct forensic review where exposure or compromise is suspected.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "known-exploited-vulnerability",
+    "confirmation_status": "officially-reported",
+    "vendor": "Mitel",
+    "product": "MiCollab and MiVoice Business Solution Virtual Instance",
+    "required_action": "Immediately inventory and patch affected deployments using Mitel MISA-2026-0015; review logs and conduct forensic triage for exposed or potentially compromised systems.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-18",
+        "note": "Added from the Cyber Centre advisory published 18 December 2026."
+      }
+    ],
+    "updated_at": "2026-12-19T13:18:00Z",
+    "first_seen_at": "2026-12-19T13:18:00Z",
+    "date_added": "2026-12-18",
+    "source_type": "official",
+    "references": [
+      {
+        "title": "Mitel Product Security Advisory MISA-2026-0015",
+        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "cyber-centre-av26-1285-servicenow-ai-platform-2026-12-18",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
+    "title": "ServiceNow Security Advisory AV26-1285 — AI Platform",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
+    "published_at": "2026-12-18T00:00:00Z",
+    "summary": "The Cyber Centre published an advisory for CVE-2026-138442 affecting specified ServiceNow AI Platform patch levels across Australia, Brazil and Zurich release families. Review the exact affected build list and apply the corresponding ServiceNow patches. Open-source reporting has indicated exploitation, but the advisory itself does not establish Canadian exploitation.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-138442"
+    ],
+    "vendor": "ServiceNow",
+    "product": "ServiceNow AI Platform",
+    "required_action": "Check the installed release family and patch level against AV26-1285 and apply the applicable fixed patch.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-18",
+        "note": "Added from the Cyber Centre advisory published 18 December 2026."
+      }
+    ],
+    "updated_at": "2026-12-19T13:18:00Z",
+    "first_seen_at": "2026-12-19T13:18:00Z",
+    "date_added": "2026-12-18",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1284-progress-flowmon-2026-12-18",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/progress-security-advisory-av26-1284",
+    "title": "Progress Security Advisory AV26-1284 — Flowmon",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/progress-security-advisory-av26-1284",
+    "published_at": "2026-12-18T00:00:00Z",
+    "summary": "The Cyber Centre reports vulnerabilities affecting Progress Flowmon before 12.5.12, 13.0.17 and 13.1.6. Apply the fixed release appropriate to the installed branch and review exposure of Flowmon management interfaces.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-142106"
+    ],
+    "vendor": "Progress Software",
+    "product": "Flowmon",
+    "required_action": "Upgrade to 12.5.12, 13.0.17 or 13.1.6 as applicable; restrict management interfaces and review vendor guidance.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-18",
+        "note": "Added from the Cyber Centre advisory published 18 December 2026."
+      }
+    ],
+    "updated_at": "2026-12-19T13:18:00Z",
+    "first_seen_at": "2026-12-19T13:18:00Z",
+    "date_added": "2026-12-18",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1286-nodejs-cve-2026-????-2026-12-18",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/nodejs-security-advisory-av26-1286",
+    "title": "Node.js Security Advisory AV26-1286 — Critical JSON.parse Vulnerability",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/nodejs-security-advisory-av26-1286",
+    "published_at": "2026-12-18T00:00:00Z",
+    "summary": "The Cyber Centre identifies a critical vulnerability affecting Node.js before v26.15.1 and specified 27.0.0 alpha builds. The advisory calls for updates to the fixed releases. Verify runtime versions in production services, build agents and developer environments.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "vendor": "OpenJS Foundation",
+    "product": "Node.js",
+    "required_action": "Upgrade to v26.15.1 or the fixed applicable release; inventory runtime deployments and rebuild affected applications.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-18",
+        "note": "Added from the Cyber Centre advisory published 18 December 2026."
+      }
+    ],
+    "updated_at": "2026-12-19T13:18:00Z",
+    "first_seen_at": "2026-12-19T13:18:00Z",
+    "date_added": "2026-12-18",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1287-google-chrome-desktop-2026-12-18",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1287",
+    "title": "Google Security Advisory AV26-1287 — Chrome Desktop Security Updates",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1287",
+    "published_at": "2026-12-18T00:00:00Z",
+    "summary": "The Cyber Centre reports vulnerabilities in Google Chrome for desktop before 159.0.8154.112/.113 on Windows and macOS and before 159.0.8154.112 on Linux. Update managed and unmanaged browsers to the fixed stable-channel release.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "vendor": "Google",
+    "product": "Chrome for Windows, macOS and Linux",
+    "required_action": "Update Chrome to the applicable fixed stable-channel release and confirm version compliance across managed endpoints.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-18",
+        "note": "Added from the Cyber Centre advisory published 18 December 2026."
+      }
+    ],
+    "updated_at": "2026-12-19T13:18:00Z",
+    "first_seen_at": "2026-12-19T13:18:00Z",
+    "date_added": "2026-12-18",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1288-spring-framework-products-2026-12-18",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/spring-security-advisory-av26-1288",
+    "title": "Spring Security Advisory AV26-1288 — Multiple Spring Products",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/spring-security-advisory-av26-1288",
+    "published_at": "2026-12-18T00:00:00Z",
+    "summary": "The Cyber Centre published a security advisory covering Spring AI, Spring Data Elasticsearch, Spring Data Integration, Spring Data Framework, Spring Cloud Commons and Spring LDAP. Affected versions differ by component. Organizations should inventory dependencies and update each component to the fixed version identified in the advisory.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "vendor": "VMware Tanzu / Spring",
+    "product": "Spring AI and Spring Data / Cloud / LDAP components",
+    "required_action": "Review AV26-1288 for component-specific affected and fixed versions; update dependencies and rebuild affected applications.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-18",
+        "note": "Added from the Cyber Centre advisory published 18 December 2026."
+      }
+    ],
+    "updated_at": "2026-12-19T13:18:00Z",
+    "first_seen_at": "2026-12-19T13:18:00Z",
+    "date_added": "2026-12-18",
+    "source_type": "official"
+  },
+  {
+    "id": "cyber-centre-av26-1289-sonicwall-sma1000-2026-12-18",
+    "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1289",
+    "title": "SonicWall Security Advisory AV26-1289 — SMA1000 Management API Authentication Bypass",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1289",
+    "published_at": "2026-12-18T00:00:00Z",
+    "summary": "The Cyber Centre reports a vulnerability affecting SonicWall SMA1000 models 6210, 7210 and 8200v before platform hotfix 12.4.3-04052. The issue involves authentication bypass in the management API. No active exploitation was established in the advisory reviewed. Apply the vendor hotfix and verify management-plane access controls.",
+    "source_id": "canadian-cyber-centre-alerts",
+    "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "category": "cyber-centre-alert",
+    "confirmation_status": "officially-reported",
+    "identifiers": [
+      "CVE-2026-????"
+    ],
+    "vendor": "SonicWall",
+    "product": "SMA1000 models 6210, 7210 and 8200v",
+    "required_action": "Apply platform hotfix 12.4.3-04052 or later as directed by SonicWall; restrict management-plane exposure and review access logs.",
+    "change_type": "new_advisory",
+    "history": [
+      {
+        "date": "2026-12-18",
+        "note": "Added from the Cyber Centre advisory published 18 December 2026."
+      }
+    ],
+    "updated_at": "2026-12-19T13:18:00Z",
+    "first_seen_at": "2026-12-19T13:18:00Z",
+    "date_added": "2026-12-18",
+    "source_type": "official"
+  },
+  {
     "id": "cyber-centre-av26-1279-vmware-multiple-products-2026-12-17",
     "external_id": "https://www.cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279",
     "title": "VMware Security Advisory AV26-1279 — Multiple Product Security Updates",
@@ -147,14 +355,18 @@
     "vendor": "Acronis",
     "product": "Acronis Backup plugin for cPanel & WHM",
     "required_action": "Upgrade to version 1.9.3.1039 or later and investigate affected hosting systems for unexpected privilege escalation, command execution or changes to system logs.",
-    "change_type": "new_advisory",
+    "change_type": "material_update",
     "history": [
       {
         "date": "2026-12-17",
         "note": "Cyber Centre AV26-1281 identifies affected versions prior to 1.9.3.1039 and reports both CVEs exploited in the wild."
+      },
+      {
+        "date": "2026-12-18",
+        "note": "Cyber Centre issued Update 1. Retained as actively exploited; CISA KEV listing reviewed. Patch to 1.9.3.1039 or later and assess potentially affected systems."
       }
     ],
-    "updated_at": "2026-12-18T15:05:00Z",
+    "updated_at": "2026-12-19T13:18:00Z",
     "first_seen_at": "2026-12-18T15:05:00Z",
     "date_added": "2026-12-17",
     "source_type": "official"
@@ -1829,10 +2041,10 @@
   },
   {
     "external_id": "https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227",
-    "title": "Mitel security advisory (AV26-1227)",
+    "title": "Mitel Security Advisory AV26-1227 — Update 2; Active Exploitation",
     "url": "https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227",
     "published_at": "2026-12-03T18:43:38Z",
-    "summary": "Serial number: AV26-1227 Date: December 3, 2026 As of December 2, 2026, Mitel is affected by a vulnerability in the following products: MiCollab Prior to or equal to 10.3 (10.3.0.18) MiVoice Business Solution Virtual Instance (MiVB SVI) Prior to or equal to R2.1.0.9-2 Mitel indicates that vulnerabilities affecting Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) are being exploited in the wild. The Cyber Centre encourages users and administrators to review the provided we",
+    "summary": "The Cyber Centre updated this advisory on 18 December 2026. Mitel reports active exploitation affecting MiCollab and MiVoice Business Solution Virtual Instance deployments. CISA added eight related CVEs to its KEV catalogue on 18 December. Affected organizations should verify exact versions, apply vendor fixes and hardening, and review for prior compromise.",
     "source_id": "canadian-cyber-centre-alerts",
     "source_name": "Canadian Centre for Cyber Security — Alerts and Advisories",
     "source_url": "https://www.cyber.gc.ca/en/alerts-advisories",
@@ -1843,13 +2055,27 @@
       {
         "date": "2026-12-12T01:46:37.729633Z",
         "note": "Material source-field change detected; record refreshed from issuing source."
+      },
+      {
+        "date": "2026-12-18",
+        "note": "Cyber Centre Update 2. CISA KEV added eight related Mitel CVEs on 18 Dec; vendor reports active exploitation. Prioritize patching, hardening and forensic triage."
       }
     ],
-    "updated_at": "2026-12-12T01:46:37.729633Z",
+    "updated_at": "2026-12-19T13:18:00Z",
     "id": "75b34f6a0113260ab9c86cd5",
     "first_seen_at": "2026-12-12T00:44:07.380876Z",
     "date_added": "2026-12-03",
-    "source_type": "official"
+    "source_type": "official",
+    "references": [
+      {
+        "title": "Mitel Product Security Advisory MISA-2026-0015",
+        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
   },
   {
     "external_id": "https://cyber.gc.ca/en/alerts-advisories/vbulletin-security-advisory-av26-1226",
