@@ -1,5 +1,44 @@
 [
   {
+    "id": "rocky-view-county-cybersecurity-incident-service-disruption-2026-12",
+    "title": "Rocky View County Confirms Cybersecurity Incident Disrupting Municipal Services",
+    "summary": "Rocky View County confirmed on 16 December 2026 that a cybersecurity incident affected certain County IT systems, with activity beginning late on 13 December. The County's 19 December update says investigation and recovery work with external specialists is ongoing. General business response times are delayed and the County cannot process payments online or in person. It has temporarily suspended new building and subtrade permit applications and cannot receive, process or schedule Subdivision and Development Appeal Board matters. Tax certificate, title change, tax statement, pet licensing and utility locate request processing may be delayed; utility bills may arrive late, with no penalties for delays caused by the disruption. Public hearings scheduled for 12 and 27 January 2027 were cancelled and will be rescheduled. Building inspections continue; roads, enforcement, fire services, emergency management, waste/recycling transfer sites and customer-care telephone service remain operational. The County has not disclosed a confirmed data breach, ransomware attribution or full technical cause. This is a confirmed cybersecurity incident with material municipal service disruption, not a confirmed data exfiltration event.",
+    "organization": "Rocky View County",
+    "province": "Alberta, Canada",
+    "category": "cyber-incident",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-16T00:00:00Z",
+    "updated_at": "2026-12-20T15:43:00Z",
+    "sources": [
+      {
+        "title": "Rocky View County — Service Disruption / cybersecurity incident updates (19 December 2026)",
+        "url": "https://www.rockyview.ca/alerts/service-disruption"
+      },
+      {
+        "title": "CochraneNow — Rocky View County confirms cybersecurity incident behind service disruptions (16 December 2026)",
+        "url": "https://cochranenow.com/articles/rocky-view-county-confirms-cybersecurity-incident-behind-service-disruptions"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "County later said the cybersecurity incident affecting certain IT systems began late on 13 December."
+      },
+      {
+        "date": "2026-12-14",
+        "note": "County reported service disruption affecting MyBuild, MyRockyview, Rocky View Atlas/planning/maps, aggregate resource map, pet licensing, utilities and planning/development permits."
+      },
+      {
+        "date": "2026-12-16",
+        "note": "County publicly confirmed that a cybersecurity incident was affecting certain IT systems and said external cybersecurity specialists were assisting."
+      },
+      {
+        "date": "2026-12-19",
+        "note": "County reported that payments could not be processed in person or online; general business response times delayed; new building/subtrade permit applications and SDAB matters paused; January public hearings cancelled. Building inspections, roads, enforcement, fire, emergency management and waste/recycling remained operational. No confirmed data exfiltration or ransomware attribution disclosed."
+      }
+    ]
+  },
+  {
     "id": "radiologie-mailloux-cybersecurity-incident-personal-data-2026-12",
     "title": "Radiologie Mailloux Confirms Cybersecurity Incident and Potential Exposure of Patient Personal Information",
     "summary": "Radiologie Mailloux disclosed on 18 December 2026 that it discovered a cybersecurity incident on 20 October 2026. Its investigation found unauthorized access to some systems and encryption of certain systems; first documented unauthorized activity dates to 14 September 2026. Because technical evidence is incomplete, the clinic cannot determine all files accessed or personal information obtained. Potentially affected data includes names, contact details, dates of birth, health insurance numbers or other patient identifiers, appointment and service details, exam requests and other clinical or administrative record information. The clinic says medical images were not affected and payment-card data was not stored in the affected systems. It isolated affected systems, restored from backups, reset credentials and strengthened monitoring and remote access security. The clinic has notified Quebec health authorities, the Commission d'accès à l'information and the Canadian Centre for Cyber Security. The ransomware group attribution seen in threat-intelligence listings is not confirmed in the clinic notice.",
