@@ -1,5 +1,44 @@
 [
   {
+    "id": "radiologie-mailloux-cybersecurity-incident-personal-data-2026-12",
+    "title": "Radiologie Mailloux Confirms Cybersecurity Incident and Potential Exposure of Patient Personal Information",
+    "summary": "Radiologie Mailloux disclosed on 18 December 2026 that it discovered a cybersecurity incident on 20 October 2026. Its investigation found unauthorized access to some systems and encryption of certain systems; first documented unauthorized activity dates to 14 September 2026. Because technical evidence is incomplete, the clinic cannot determine all files accessed or personal information obtained. Potentially affected data includes names, contact details, dates of birth, health insurance numbers or other patient identifiers, appointment and service details, exam requests and other clinical or administrative record information. The clinic says medical images were not affected and payment-card data was not stored in the affected systems. It isolated affected systems, restored from backups, reset credentials and strengthened monitoring and remote access security. The clinic has notified Quebec health authorities, the Commission d'accès à l'information and the Canadian Centre for Cyber Security. The ransomware group attribution seen in threat-intelligence listings is not confirmed in the clinic notice.",
+    "organization": "Radiologie Mailloux",
+    "province": "Québec, Canada",
+    "category": "data-breach",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-18T00:00:00Z",
+    "updated_at": "2026-12-20T12:56:00Z",
+    "sources": [
+      {
+        "title": "Radiologie Mailloux — Avis concernant un incident de cybersécurité (18 December 2026)",
+        "url": "https://radiologiemailloux.com/wp-content/uploads/2026/12/20261218-Avis-Site-Web-Final.pdf"
+      },
+      {
+        "title": "Radiologie Mailloux — official website incident notice",
+        "url": "https://radiologiemailloux.com/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-09-14",
+        "note": "First documented unauthorized activity, according to the clinic's investigation."
+      },
+      {
+        "date": "2026-10-20",
+        "note": "Radiologie Mailloux discovered the incident; certain systems had been encrypted."
+      },
+      {
+        "date": "2026-12-18",
+        "note": "Clinic published a patient notice confirming unauthorized access and possible exposure of personal and clinical/administrative information. Exact file and individual scope remains indeterminate. Medical images and payment-card data were not affected according to the clinic."
+      },
+      {
+        "date": "2026-12-20",
+        "note": "Added to Canadian Cyber Watch after verifying the clinic's official two-page notice. Third-party leak-site attribution is not treated as confirmed."
+      }
+    ]
+  },
+  {
     "id": "ixica-ontario-bell-upstream-voice-routing-disruption-2026-12-12",
     "title": "IXICA Reports Continuing Ontario Voice-Routing Disruption Following Fibre Cut",
     "summary": "IXICA reported an Ontario voice-routing disruption beginning 12 December 2026 after a fibre cut affected upstream carrier routing. Its 17 December update said most affected number ranges were routing normally, while Belleville and St. Catharines Local Interconnection Regions continued to experience issues. Bell was working on routing changes and alternate carriers were bypassing the affected route. This is a provider-specific upstream voice-routing issue, not evidence of a province-wide Bell consumer outage or a cyber incident. No later confirmed restoration update was located by the 18 December morning reporting cutoff.",
@@ -41,13 +80,13 @@
   {
     "id": "government-of-alberta-personal-information-data-release-2026-12",
     "title": "Government of Alberta Confirms Personal Information Accessed and Released Online",
-    "summary": "The Government of Alberta confirmed on 16–17 December 2026 that an unauthorized party accessed government systems and released some data online. The province's 17 December update says a review confirmed that released data includes personal information that may include names, dates of birth, addresses, Alberta health care numbers and social insurance numbers. The full scope and number of affected people remain under review. The province is working with the Canadian Centre for Cyber Security, has informed the Office of the Information and Privacy Commissioner, is strengthening system security and says some online services may experience brief temporary disruptions. Affected individuals will be notified as required. Threat actor attribution to Azur Group and the group's claimed 523 GB volume and broader dataset contents have not been confirmed by the province.",
+    "summary": "The Government of Alberta confirmed unauthorized access to government systems and release of personal information online. On 19 December, the province estimated approximately 350,000 individuals could be impacted, subject to revision as duplicate records and affected individuals are resolved. The exposed information may include names, dates of birth, addresses, Alberta health care numbers and Social Insurance Numbers; not every data type necessarily applies to every person. Alberta will contact confirmed affected individuals directly and offer an estimated $1 million in identity-theft protection/credit monitoring coverage. The full scope remains under review. The province is working with the Canadian Centre for Cyber Security and has informed the Information and Privacy Commissioner. Some online government services may be briefly unavailable during security work. Azur Group attribution and the claimed 523 GB dataset remain unverified.",
     "organization": "Government of Alberta",
     "province": "Alberta, Canada",
     "category": "data-breach",
     "confirmation_status": "confirmed",
     "first_seen_at": "2026-12-16T20:46:00Z",
-    "updated_at": "2026-12-18T15:05:00Z",
+    "updated_at": "2026-12-20T12:56:00Z",
     "sources": [
       {
         "title": "Government of Alberta — Update on the Government of Alberta cybersecurity incident (17 December 2026)",
@@ -68,6 +107,10 @@
       {
         "title": "Global News / Canadian Press — Albertans' SINs and health care numbers accessed, province says (18 December 2026)",
         "url": "https://newsglobalcanada.com/2026/12/18/albertans-sins-health-care-numbers-accessed-criminal-group-government-says/"
+      },
+      {
+        "title": "Government of Alberta — Credit protection to Albertans affected by cybersecurity incident (19 December 2026)",
+        "url": "https://www.alberta.ca/release.cfm?xID=983219E2E41AF-C6D1-5EB0-D06F692D6E24277F"
       }
     ],
     "history": [
@@ -86,6 +129,10 @@
       {
         "date": "2026-12-18",
         "note": "Added to public tracker as a confirmed personal-data incident. Azur attribution, the 523 GB claim and the full contents of the dataset remain unverified by the province. The official page warns some online government services may have brief temporary disruptions during security work."
+      },
+      {
+        "date": "2026-12-19",
+        "note": "Province estimated approximately 350,000 individuals could be impacted, subject to revision; announced estimated $1 million identity-theft protection/credit monitoring for affected individuals, who will be contacted directly. Data types may vary by individual."
       }
     ]
   },
