@@ -1,5 +1,44 @@
 [
   {
+    "id": "strathmore-east-calgary-regional-waterline-break-2026-12",
+    "title": "Strathmore Issues Water-Supply Alert After Break in Sole Regional Waterline",
+    "summary": "A break in the East Calgary Regional Waterline, Strathmore's only incoming water source, was discovered on 17 December 2026. The Town's 19 December 12:30 p.m. update said water use had not fallen sufficiently, reservoir replenishment could not keep up with demand, water haulers were making deliveries, and a temporary bypass line had been installed but was awaiting regulatory testing before it could be placed into service. Stage 4 restrictions remained in effect, with residents asked to limit water to essential needs. A boil-water advisory had not been issued in the latest official notice reviewed. Repair and service restoration were not confirmed by the 20 December reporting cutoff. This is an infrastructure outage, not a cyber incident.",
+    "organization": "Town of Strathmore; East Calgary Regional Waterline / EPCOR",
+    "province": "Strathmore, Alberta, Canada",
+    "category": "critical-infrastructure-outage",
+    "confirmation_status": "confirmed",
+    "first_seen_at": "2026-12-17T11:05:00Z",
+    "updated_at": "2026-12-20T15:43:00Z",
+    "sources": [
+      {
+        "title": "Town of Strathmore — Saturday Water Use Reduction is Critical to Waterline Repair (19 December 2026, 12:30 p.m.)",
+        "url": "https://www.strathmore.ca/news/posts/saturday-water-use-reduction-is-critical-to-waterline-repair/"
+      },
+      {
+        "title": "Alberta Emergency Alert — Water Supply, Strathmore (updated 19 December 2026)",
+        "url": "https://www.alberta.ca/aea/cap/2026/12/19/2026-12-19T09_34_13-06_00%3DTownofStrathmore%3DCDF0E6C2-FE8F-4158-BDCD-E2891DFB6DF1.htm"
+      },
+      {
+        "title": "Global News — Alberta town issues emergency alert following break to its sole waterline (19 December 2026)",
+        "url": "https://globalnews.ca/news/12199537/strathmore-emergency-water-alert/"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-17",
+        "note": "EPCOR discovered a break in the East Calgary Regional Waterline, the Town's only water source. Stage 4 water restrictions activated."
+      },
+      {
+        "date": "2026-12-18",
+        "note": "Town reported repair work underway and estimated two to three days for repairs."
+      },
+      {
+        "date": "2026-12-19",
+        "note": "Alberta Emergency Alert warned of declining reservoir levels. Town's 12:30 p.m. update said water haulers were making deliveries and a temporary bypass was installed but awaiting required test results; water conservation remained critical. No boil-water advisory had been issued in the latest notice reviewed."
+      }
+    ]
+  },
+  {
     "id": "rocky-view-county-cybersecurity-incident-service-disruption-2026-12",
     "title": "Rocky View County Confirms Cybersecurity Incident Disrupting Municipal Services",
     "summary": "Rocky View County confirmed on 16 December 2026 that a cybersecurity incident affected certain County IT systems, with activity beginning late on 13 December. The County's 19 December update says investigation and recovery work with external specialists is ongoing. General business response times are delayed and the County cannot process payments online or in person. It has temporarily suspended new building and subtrade permit applications and cannot receive, process or schedule Subdivision and Development Appeal Board matters. Tax certificate, title change, tax statement, pet licensing and utility locate request processing may be delayed; utility bills may arrive late, with no penalties for delays caused by the disruption. Public hearings scheduled for 12 and 27 January 2027 were cancelled and will be rescheduled. Building inspections continue; roads, enforcement, fire services, emergency management, waste/recycling transfer sites and customer-care telephone service remain operational. The County has not disclosed a confirmed data breach, ransomware attribution or full technical cause. This is a confirmed cybersecurity incident with material municipal service disruption, not a confirmed data exfiltration event.",
@@ -47,7 +86,7 @@
     "category": "data-breach",
     "confirmation_status": "confirmed",
     "first_seen_at": "2026-12-18T00:00:00Z",
-    "updated_at": "2026-12-20T12:56:00Z",
+    "updated_at": "2026-12-20T15:43:00Z",
     "sources": [
       {
         "title": "Radiologie Mailloux — Avis concernant un incident de cybersécurité (18 December 2026)",
@@ -74,6 +113,10 @@
       {
         "date": "2026-12-20",
         "note": "Added to Canadian Cyber Watch after verifying the clinic's official two-page notice. Third-party leak-site attribution is not treated as confirmed."
+      },
+      {
+        "date": "2026-12-20",
+        "note": "Threat-intelligence trackers published conflicting ransomware attributions (MedusaLocker on SOCRadar; Bavacai on Securlabs/RansomLook). The clinic's official notice does not identify a threat actor. Record the breach as confirmed but keep actor attribution unverified."
       }
     ]
   },
