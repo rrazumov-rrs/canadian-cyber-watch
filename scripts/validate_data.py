@@ -135,8 +135,11 @@ def validate_incidents() -> int:
         for history_index, entry in enumerate(history):
             if not isinstance(entry, dict) or not non_empty_string(entry.get("note")):
                 raise SystemExit(f"{incident_id}: history entry {history_index} needs a note")
+            raw_history_date = entry.get("date")
+            if non_empty_string(raw_history_date) and "T" not in raw_history_date:
+                raw_history_date = f"{raw_history_date}T00:00:00Z"
             entry_date = parse_iso_datetime(
-                f"{entry.get('date')}T00:00:00Z" if non_empty_string(entry.get("date")) else None,
+                raw_history_date,
                 f"{incident_id}.history[{history_index}].date",
             )
             if prior_history_date and entry_date < prior_history_date:
