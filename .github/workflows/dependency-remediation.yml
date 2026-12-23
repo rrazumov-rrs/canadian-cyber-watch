@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - security/dependency-remediation-2026-12
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: write
@@ -14,6 +16,7 @@ concurrency:
 
 jobs:
   regenerate-and-verify:
+    if: startsWith(github.head_ref || github.ref_name, 'security/dependency-remediation-')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
